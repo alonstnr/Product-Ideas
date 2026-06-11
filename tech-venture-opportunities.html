@@ -254,14 +254,721 @@
 /* =====================================================================
    DATA — injected after the research phase. Placeholder during build.
    ===================================================================== */
-const DATA = { generated: "PLACEHOLDER", weights: { market: 1.5, moat: 1.5, differentiation: 1, feasibility: 1, timing: 1, founder: 1 }, dimensions: [
+const DATA = { generated: "June 11, 2026", weights: { market: 1.5, moat: 1.5, differentiation: 1, feasibility: 1, timing: 1, founder: 1 }, dimensions: [
     { key: "market", label: "Market size" },
     { key: "moat", label: "Moat strength" },
     { key: "differentiation", label: "Differentiation" },
     { key: "feasibility", label: "Feasibility" },
     { key: "timing", label: "Timing" },
     { key: "founder", label: "Founder-independence" }
-  ], ideas: [] };
+  ], ideas: [
+
+  /* ----------------------------------------------------------------- */
+  { id: "customs",
+    name: "AI-Native Customs Brokerage",
+    pitch: "A licensed, full-stack customs brokerage where AI agents do classification, entry filing, and compliance — taking the brokerage margin, not selling software to brokers.",
+    category: "Trade & Logistics",
+    moatLevel: "Strong", model: "Take rate", tamShort: "$5.5B US", tamNum: 5.5, tamSourced: true, timeToMarket: "9–12 mo",
+    problem: [
+      "Every commercial import into the US requires a customs entry: HTS classification, valuation, origin determination, duty calculation, and filing with CBP. Over 85% of commercial imports flow through licensed customs brokers [3], who handle 9M+ broker-filed entries a year against ~35M total formal entries [3]. The work is done by scarce licensed brokers and clerks re-keying data from PDFs, emails, and commercial invoices.",
+      "The buyer is any importer of record — mid-market brands, manufacturers, e-commerce sellers — plus freight forwarders who resell brokerage. They pay per-entry fees today (typically $50–150 per simple entry, more for complex multi-line entries (est.)) and increasingly pay for tariff-engineering advice on top.",
+      "The pain became acute in 2025: the $800 de minimis exemption was suspended for all countries on August 29, 2025 [1,2], converting over 1.36 billion previously duty-free packages a year [2] into dutiable entries, while tariff schedules now shift within weeks [7]. Brokers report 10× increases in daily filings without proportional fee increases [7]."
+    ],
+    product: [
+      "Become the broker, not the broker's vendor: acquire or sponsor customs broker licenses and operate a full-stack, AI-native brokerage. LLM-based agents read commercial documents, propose HTS classifications with cited rulings, compute layered duties (Section 301/232, country-specific rates, exclusions), assemble and file entries via ABI/ACE, and flag forced-labor and export-control exposure — with licensed brokers supervising by exception.",
+      "Differentiation: incumbents (large forwarder-owned brokerages) run on headcount; software vendors (Digicust, Gaia Dynamics, KlearNow) sell tools into brokers and capture a sliver of the value [4,5,6]. Owning the regulated entity captures the entire per-entry fee at software economics — the same structural move that made AI-native services businesses outperform tool vendors. The Convoy graveyard lesson applies in reverse: in a margin-starved industry, own the margin-bearing node, not a thin layer beside it.",
+      "Wedge product: post-de-minimis e-commerce entry filing (Type 86/Type 11 successors at massive volume, fully automatable) plus a tariff-simulation copilot that importers use during sourcing decisions — which feeds acquisition of the full brokerage relationship."
+    ],
+    moat: [
+      "**Regulatory barrier**: operating requires customs broker licenses, CBP ABI certification, and surety bonds — a 12–18 month wall that pure software competitors and offshore BPOs cannot shortcut. License-holding employees and filer codes are gatekept by CBP [3].",
+      "**Proprietary data flywheel**: every filed entry generates labeled training data — classification decisions, CBP responses, exam/hold outcomes, post-summary corrections. A rulings-plus-outcomes corpus compounds: accuracy and audit-survival rates improve with volume, which wins more volume. Incumbent brokers have the data but not the ML capability or incentive to cannibalize per-hour economics.",
+      "**Switching costs**: the broker holds the importer's bond, CBP power of attorney, product database, and audit history. Importers change brokers rarely; once embedded, churn is structurally low (incumbent brokerages retain clients for decades)."
+    ],
+    market: { rows: [
+      { label: "TAM", value: "$5.5B [3]", why: "US customs brokerage market alone, 2026; excludes adjacent trade-compliance consulting and duty-drawback services." },
+      { label: "SAM", value: "$2B+ (est.)", why: "Entries from mid-market importers and e-commerce/forwarder channels reachable without global office networks; expanded by post-de-minimis volume surge [1,2]." },
+      { label: "SOM", value: "$150–300M (est.)", why: "1–2% share of US entries in 5 years via e-commerce wedge — plausible given incumbent fragmentation (thousands of small brokerages)." }
+    ], note: "Path to $100M ARR needs roughly 1.5–2M entries/year at $50–75 blended revenue per entry plus compliance-advisory subscriptions — about 2% of broker-filed US volume [3]. Tariff volatility is a tailwind for advisory attach." },
+    whyNow: [
+      "Three simultaneous shocks: (1) de minimis suspension converted a billion-plus packages into formal/informal entries overnight (Aug 2025) [1,2]; (2) tariff schedules now change faster than human retraining cycles — layered duties make manual classification error-prone and expensive [7]; (3) document-grade LLMs crossed the accuracy threshold for classification with citations (specialist startups report 92–99% on classification tasks [5,6]).",
+      "The brokerage workforce is aging and licensure throughput is low, while filing volume is surging — capacity must come from automation [8]. Meanwhile venture funding in this niche is still tiny (pre-seed/seed rounds of $1.5–2.5M [5,6]), so the lane is open in a way AI-for-legal or AI-for-sales has not been for years."
+    ],
+    businessModel: [
+      "Revenue: per-entry fees (the existing market-clearing price importers already pay), plus subscription for tariff simulation/compliance monitoring, plus high-margin duty-recovery (drawback) success fees. AI handles 80–90% of entry work, so gross margin approaches software levels (70%+ (est.)) versus ~30–40% for labor-based brokerages (est.).",
+      "Path to $100M ARR: year 1–2, e-commerce and forwarder overflow volume (high entry counts, low complexity); year 2–4, mid-market importers of record with full compliance suite at $25–100K/yr accounts; year 4+, duty optimization and drawback (success-fee revenue on the $100B+ duties now collected annually (est.)).",
+      "Pricing power: tariff chaos makes accuracy existential for importers — penalties and retroactive duties dwarf brokerage fees, supporting premium pricing for audit-defensible filings."
+    ],
+    competitors: [
+      { name: "Forwarder-owned brokerages (Expeditors, C.H. Robinson, DHL)", what: "Dominant share, manual operations at scale", win: "They monetize headcount and protect forwarding margins; an AI-native pure-play wins on cost, speed, and audit trail without channel conflict." },
+      { name: "Flexport", what: "Digital forwarder with in-house brokerage", win: "Brokerage is captive to its own freight; importers who do not ship with Flexport will not broker with Flexport. Independent brokerage serves all freight channels." },
+      { name: "KlearNow.AI", what: "AI customs platform sold to brokers/forwarders [6]", win: "Tool vendor economics — captures license fees while brokers keep the margin. Full-stack model captures both." },
+      { name: "Digicust / Gaia Dynamics", what: "AI classification engines, early-stage [5,6]", win: "Both are software-only and sub-$3M funded; neither holds US licenses or the filing relationship." }
+    ],
+    gtm: [
+      "First customers: DTC brands and 3PLs drowning in post-de-minimis filings — they have urgent volume, no broker loyalty, and standardized products that AI classifies best. Channel: partner with 3PLs/freight marketplaces who need brokerage capacity but do not want to build it.",
+      "Land with free tariff-impact analysis on the prospect's actual import history (entry data is obtainable from the importer's ACE account), showing misclassifications and overpaid duty — a wedge that demonstrates the engine before asking them to switch bonds."
+    ],
+    risks: [
+      "**Tariff normalization**: a future administration could simplify tariffs and restore de minimis, shrinking urgency — though the brokerage market existed at $5B before the chaos [3].",
+      "**Regulatory liability**: misclassification at scale creates penalty exposure; requires licensed-broker review layers and E&O insurance from day one.",
+      "**Incumbent response**: a large forwarder could buy a classification AI vendor and modernize — but channel conflict and labor politics slow them.",
+      "**What must be true**: AI classification with citation-grade audit trails must sustain >98% accuracy on the customer mix (est.), and CBP must continue accepting high-volume automated filers without singling them out for exams."
+    ],
+    scores: {
+      market: { score: 8, why: "$5.5B sourced US brokerage TAM [3] with structural volume growth from de minimis repeal; not a $50B market, but fee pool is expanding and adjacent duty-recovery adds headroom." },
+      moat: { score: 8, why: "License + bond + POA switching costs are real regulatory barriers; entry-outcome data flywheel compounds. Not a 10 because incumbents hold the same licenses." },
+      differentiation: { score: 9, why: "Full-stack regulated-entity strategy is structurally different from every software vendor in the space; captures margin others cannot." },
+      feasibility: { score: 8, why: "ABI/ACE integration, document AI, and a small licensed-broker team are buildable in ~12 months; licenses acquirable by hiring license holders or acquiring a small brokerage." },
+      timing: { score: 10, why: "De minimis suspension (Aug 2025) [1,2] plus weekly tariff shifts is the single strongest demand shock in this research; window is open now and software-only entrants are still tiny." },
+      founder: { score: 8, why: "No insider relationships required; licenses are hireable/acquirable. Domain expertise needed but learnable; the wedge sells on demonstrated savings, not trust networks." }
+    },
+    bearCase: "Trade volatility subsides, CBP modernization (ACE 2.0) commoditizes filing, and the business converges to a low-margin volume game where incumbent brokerages with offshore labor match your pricing while software vendors arm them with good-enough AI. You end up owning a mid-margin services firm, not a software business.",
+    sources: [
+      { title: "U.S. Ends $800 De Minimis Tariff Exemption (Aug 29, 2025)", url: "https://taxcloud.com/sales-tax-radar/us-de-minimis-exemption-ends-2025/", pub: "TaxCloud" },
+      { title: "United States Begins to Restrain Cross-Border E-commerce", url: "https://www.whitecase.com/insight-alert/united-states-begins-restrain-cross-border-e-commerce", pub: "White & Case" },
+      { title: "USA Customs Brokerage Market Share & Size Outlook", url: "https://www.mordorintelligence.com/industry-reports/united-states-customs-brokerage-market", pub: "Mordor Intelligence" },
+      { title: "How Customs Brokers Are Using AI to Cut Tariff Costs", url: "https://www.inc.com/bruce-crumley/how-customs-brokers-are-using-ai-to-cut-tariff-costs/91252517", pub: "Inc." },
+      { title: "Digicust raises €2.3M to automate customs clearance across Europe", url: "https://techstartups.com/2025/12/18/austrian-ai-startup-digicust-raises-e2-3m-to-automate-customs-clearance-across-europe-using-ai/", pub: "Tech Startups" },
+      { title: "Gaia Dynamics: $1.5M pre-seed from AI Fund (tariff classification AI)", url: "https://startupintros.com/orgs/gaia-dynamics", pub: "StartupIntros" },
+      { title: "Ultimate Guide to the End of De Minimis (broker filing surge)", url: "https://www.stord.com/reports/de-minimis-guide", pub: "Stord" },
+      { title: "CBP Should Use AI To Manage Post-De Minimis Inspection Surge", url: "https://datainnovation.org/2025/02/cbp-should-leverage-ai-not-more-staff-to-manage-the-surge-in-inspections-after-partial-end-to-de-minimis-exception/", pub: "Center for Data Innovation" }
+    ]
+  },
+
+  /* ----------------------------------------------------------------- */
+  { id: "grid",
+    name: "Grid Interconnection Automation Platform",
+    pitch: "Software that automates interconnection studies and large-load (datacenter) connection workflows for utilities buried under a 2,000+ GW queue.",
+    category: "Energy & Infrastructure",
+    moatLevel: "Strong", model: "SaaS + usage", tamShort: "$5B+ (est.)", tamNum: 5, tamSourced: false, timeToMarket: "12–18 mo",
+    problem: [
+      "Over 2,060 GW of generation and storage sat in US interconnection queues at end-2025, with average waits beyond five years and over 70% of requests ultimately withdrawn [2,3]. Each request requires power-flow, short-circuit, and stability studies that utility engineering teams run largely by hand in decades-old tools (PSS®E, PSLF) [5].",
+      "A second queue is now forming on the demand side: utilities are flooded with speculative large-load interconnection requests from datacenter developers [8], with no standardized study process at all. IEA projects datacenter electricity consumption will more than double to 945 TWh by 2030 (US +130%) and warns ~20% of planned datacenter projects risk delay on grid connection [4].",
+      "The buyers — transmission providers, RTOs, and utilities — are bound by FERC Order 2023 to run cluster studies on firm deadlines with financial penalties for delay [1], while their study engineers retire faster than they can hire. Developers separately pay millions in study deposits and consultants to predict outcomes."
+    ],
+    product: [
+      "An interconnection operating system for utilities: agentic intake that validates applications and models, automated power-flow/short-circuit study execution across scenario batches, cluster-study orchestration with FERC-deadline tracking, and auto-drafted study reports and system-impact memos. A second module handles large-load (datacenter) requests — screening, phasing analysis, and bring-your-own-generation evaluation, where no incumbent tooling exists.",
+      "Differentiation from Pearl Street (simulation acceleration, used by SPP [5,6,7]) and Nira (developer-side queue intelligence): this is the full workflow layer — intake-to-agreement case management plus the engineering automation — sold as the utility's system of record for interconnection, with the load-side queue as a greenfield wedge. Pearl Street estimates ~80% of study tasks are automatable [6]; nobody yet owns the surrounding workflow where the other 20% and all the deadlines live.",
+      "The agentic layer matters now: study engineering involves judgment steps (model debugging, contingency selection) that 2026-grade reasoning models can draft for engineer sign-off — infeasible with 2023 models."
+    ],
+    moat: [
+      "**Deep workflow integration + switching costs**: becoming the system of record for a regulated, deadline-bound utility process (with FERC penalty exposure [1]) creates Tyler-Technologies-grade stickiness; utilities change core workflow systems roughly never.",
+      "**Proprietary data flywheel**: every study run accumulates validated network models, study assumptions, and outcome data per region. Predicting upgrade costs and study results improves with each cluster cycle — directly monetizable to developers as pre-application intelligence, which no new entrant can replicate without the utility relationships.",
+      "**Regulatory tailwind as barrier**: compliance artifacts (Order 2023 timelines, penalty audit trails) get encoded into the product; certification with each RTO's processes is slow for followers and compounds for the leader."
+    ],
+    market: { rows: [
+      { label: "TAM", value: "$5B+ (est.)", why: "Interconnection study spend (deposits/consultants across 2,060 GW queue [2,3]), utility engineering software, plus load-side connection management; grows with electrification." },
+      { label: "SAM", value: "$1.5B (est.)", why: "US transmission providers, RTOs, and top-150 utilities plus developer-side intelligence subscriptions." },
+      { label: "SOM", value: "$100–200M (est.)", why: "30–50 utility/RTO enterprise contracts at $1–3M plus 500+ developer seats — achievable share given only two niche competitors today [5,6]." }
+    ], note: "Per-study economics support enterprise pricing: a single cluster study cycle involves thousands of engineer-hours and developer deposits in the millions; software that compresses cycle time has utility-side and developer-side willingness to pay simultaneously." },
+    whyNow: [
+      "FERC Order 2023 imposed firm deadlines and penalties on transmission providers [1] exactly as the AI-datacenter boom doubled the problem: load growth turned interconnection from a renewables bottleneck into a national economic-security issue [4,8]. Utilities now have budget, urgency, and regulatory cover to buy automation.",
+      "The DOE has actively funded interconnection software pilots [6], and early movers (Pearl Street with SPP) proved utilities will adopt third-party study tooling [5] — the procurement door is open but the workflow layer is unclaimed. Reasoning-grade LLMs (2025–26) make report drafting and model-debugging automation viable for the first time."
+    ],
+    businessModel: [
+      "Utility-side: $250K–$3M/yr platform contracts (per-RTO scale), with usage pricing per study batch. Developer-side: $50–150K/yr intelligence subscriptions for queue position and upgrade-cost prediction (the Nira model, strengthened by utility-side ground truth). Services kept under 20% of revenue to protect margins.",
+      "Path to $100M ARR: 25 utility/RTO accounts averaging $2M (est.) plus a long tail of developer subscriptions. Concentrated-buyer risk is offset by extreme contract durability and expansion (NERC compliance studies, transmission planning, hosting-capacity analysis are natural adjacent modules).",
+      "Gross margin: classic enterprise SaaS (75%+); compute for power-flow batches is cheap relative to contract value."
+    ],
+    competitors: [
+      { name: "Pearl Street Technologies", what: "SUGAR engine accelerates utility study simulation; customers incl. SPP [5,6,7]", win: "Simulation kernel, not workflow system of record; partner-or-compete via owning intake, case management, deadlines, and the load-side queue they do not address." },
+      { name: "Nira Energy", what: "Developer-side queue/capacity intelligence [6]", win: "Sells to developers only, from public data; utility-side ground truth produces strictly better predictions." },
+      { name: "Siemens PSS®E / GE PSLF", what: "Legacy study tools every utility already runs [5]", win: "Designed for a handful of annual studies, not thousands; they are the runtime this platform orchestrates, not competition for the workflow." },
+      { name: "In-house + consultants (e.g., large T&D consultancies)", what: "Today's default: staff augmentation at hourly rates", win: "Cannot scale to cluster-study volume; consultants have no software margin and no data flywheel." }
+    ],
+    gtm: [
+      "Wedge: the large-load/datacenter queue — a brand-new, politically urgent workflow with no incumbent vendor, shorter procurement than core-grid software, and direct CEO-level pressure on utilities to monetize datacenter demand [4,8]. Land there, expand into generator cluster studies.",
+      "First customers: 2–3 mid-size transmission providers or municipal/co-op joint action agencies (faster procurement than IOUs), plus one RTO lighthouse. Sell developer subscriptions immediately against whatever utility footprint exists — developers pay for any edge in a 5-year queue [3]."
+    ],
+    risks: [
+      "**Utility sales cycles**: 12–24 month procurement is the feasibility risk; mitigated by the datacenter-queue wedge and developer-side revenue that starts immediately.",
+      "**RTO insourcing**: RTOs could build internally or standardize on Pearl Street; speed to the workflow layer matters.",
+      "**Queue reform deflates volume**: if withdrawals and reforms shrink queues dramatically, study volume falls — though load-side growth runs the other way [4].",
+      "**What must be true**: utilities must accept cloud/AI tooling in a NERC-CIP-adjacent process, and automated study outputs must win engineer trust (sign-off workflows, not black boxes)."
+    ],
+    scores: {
+      market: { score: 9, why: "Electrification + AI load growth makes this one of the few infrastructure software markets growing super-linearly [4]; both sides of the market (utility + developer) pay." },
+      moat: { score: 8, why: "System-of-record stickiness in a regulated process plus a per-region model/outcome data flywheel; capped below 9 because RTOs could standardize on a competitor kernel." },
+      differentiation: { score: 8, why: "Workflow + load-side scope is clearly distinct from Pearl Street/Nira's niches; not a wrapper — core value is domain-encoded orchestration of physics tools." },
+      feasibility: { score: 7, why: "Power-systems engineering talent is required and utility pilots take time; 12–18 months to first deployed revenue is realistic, full platform ~24." },
+      timing: { score: 10, why: "FERC deadlines with penalties [1] + datacenter interconnection crisis [4,8] + proven utility willingness to adopt third-party tools [5] — the strongest multi-factor timing story in this set." },
+      founder: { score: 7, why: "No personal utility relationships required (DOE programs and RTO RFPs provide entry), but credibility demands senior power-systems hires early." }
+    },
+    bearCase: "Utility procurement grinds you down for two years while Pearl Street expands from the simulation kernel into workflow; RTOs build intake tooling in-house; you survive on developer subscriptions only — a $20M ARR niche, not a $100M platform. The market is real but the sales motion eats the startup.",
+    sources: [
+      { title: "Explainer on the Interconnection Final Rule (Order No. 2023)", url: "https://www.ferc.gov/explainer-interconnection-final-rule", pub: "FERC" },
+      { title: "Queued Up: Characteristics of Power Plants Seeking Transmission Interconnection", url: "https://emp.lbl.gov/queues", pub: "Lawrence Berkeley National Laboratory" },
+      { title: "How the Interconnection Queue Backlog Is Slowing Energy Growth", url: "https://sustainabilitydialogue.uchicago.edu/news/how-the-interconnection-queue-backlog-is-slowing-energy-growth/", pub: "UChicago Sustainability Dialogue" },
+      { title: "Energy and AI — Executive Summary (945 TWh by 2030)", url: "https://www.iea.org/reports/energy-and-ai/executive-summary", pub: "IEA" },
+      { title: "This DOE-backed software is helping to unclog the grid", url: "https://www.canarymedia.com/articles/transmission/this-doe-backed-software-is-helping-to-unclog-the-grid", pub: "Canary Media" },
+      { title: "It's hard to connect clean power to the grid. New software can help", url: "https://www.canarymedia.com/articles/transmission/its-hard-to-connect-clean-power-to-the-grid-new-software-can-help", pub: "Canary Media" },
+      { title: "Pearl Street Technologies — interconnection backlog software", url: "https://pearlstreettechnologies.com/", pub: "Pearl Street" },
+      { title: "Powering the US Data Center Boom: The Challenge of Forecasting Electricity Needs", url: "https://www.wri.org/insights/us-data-centers-electricity-demand", pub: "World Resources Institute" }
+    ]
+  },
+
+  /* ----------------------------------------------------------------- */
+  { id: "pharmacovigilance",
+    name: "Autonomous Pharmacovigilance Platform",
+    pitch: "GxP-validated AI agents that process adverse-event cases end-to-end, attacking a $5B+ outsourcing market still run on offshore labor.",
+    category: "Life Sciences",
+    moatLevel: "Strong", model: "Per-case + platform", tamShort: "$6.9B→$12B", tamNum: 6.9, tamSourced: true, timeToMarket: "15–24 mo",
+    problem: [
+      "Every adverse-event report (ICSR) a drugmaker receives must be intaken, deduplicated, coded in MedDRA, medically assessed, narrated, and submitted to regulators on strict clocks (15 days for serious cases). Volume grows relentlessly with new products, label expansions, and Phase IV surveillance — India and the Philippines alone processed over 2.4M ICSRs for global sponsors [2].",
+      "The buyers are heads of drug safety at pharma/biotech and the CROs serving them. They pay $5.3–6.9B a year for outsourced pharmacovigilance, projected to roughly double by 2030–34 [1,3] — essentially paying for offshore analyst hours at $30–100+ per case (est.), with quality-review layers on top because every error is a compliance finding.",
+      "Current tooling (Oracle Argus, ArisGlobal LifeSphere) is a database of record, not a worker. The actual cognition — reading a fax from a physician, calling structured fields out of a narrative, writing the case summary — is human labor sold by IQVIA, Accenture, and Cognizant."
+    ],
+    product: [
+      "A validated agentic case-processing platform: multi-modal intake (fax, email, call transcripts, literature, social), automated case validity and duplicate checks, MedDRA/WHODrug coding with confidence-routed human review, auto-drafted narratives, and submission-ready E2B(R3) output into existing safety databases. Sold as regulated software plus a per-case processing service — the customer's auditors see a 21 CFR Part 11 validated system with full decision provenance.",
+      "Differentiation: incumbents are retrofitting AI onto platforms built for human data entry (ArisGlobal NavaX reports up to 65% efficiency gains, IQVIA automates intake [5,6]) — but their business models monetize either software seats or BPO hours, and each protects the other. An AI-native entrant prices per case at 30–50% below BPO rates with software margins, and is not structurally conflicted about eliminating the analyst hour.",
+      "Scope discipline (the Olive AI lesson): one workflow — case processing — with objectively measurable outputs (regulator acceptance, audit findings, turnaround time), not a grab-bag automation platform."
+    ],
+    moat: [
+      "**Regulatory barrier**: GxP validation, audit trails, and health-authority inspection-readiness take 12–18 months to build and are mandatory to sell; generic-LLM competitors cannot enter without re-walking that path. Every customer audit passed compounds credibility that startups behind you lack.",
+      "**Data flywheel**: corrected codings, narrative edits, and regulator feedback per therapeutic area continuously improve extraction and coding accuracy — labeled data that does not exist publicly and that BPOs throw away. Accuracy directly converts to lower human-review rates, i.e., margin expansion with scale.",
+      "**Switching costs**: safety platforms get validated into the sponsor's pharmacovigilance system master file and SOPs; replacing them triggers revalidation and regulatory-change management. Customers stay for a decade once embedded."
+    ],
+    market: { rows: [
+      { label: "TAM", value: "$6.9B (2024) [3]", why: "Pharmacovigilance outsourcing spend; growing 8–10%/yr to ~$12B+ by early 2030s [1,3]. Excludes in-house safety-department budgets of similar magnitude (est.)." },
+      { label: "SAM", value: "$3B (est.)", why: "Case processing and intake — the labor-dominant, most automatable segment of PV outsourcing." },
+      { label: "SOM", value: "$100–250M (est.)", why: "3–5% of case-processing spend in 5–7 years: ~50 mid-size sponsors plus 2–3 anchor top-50 pharma at $2–10M/yr accounts." }
+    ], note: "Per-case pricing makes the path legible: at $25–40/case (vs. $50–100+ BPO (est.)) and software COGS, $100M ARR ≈ 3–4M cases/yr — within reach given >2.4M cases flow through two offshore geographies alone today [2]." },
+    whyNow: [
+      "2024–26 LLMs crossed the threshold on exactly this work: document extraction, medical coding suggestion, and narrative drafting with provenance. The industry knows it — 73% of pharma organizations are planning or deploying agentic AI in 2025–26 [4], and incumbents are publicly racing to retrofit [5,6] — but a validated, AI-native pure-play does not yet exist at scale; venture money has barely touched PV compared to clinical-trial AI.",
+      "Pricing pressure meets volume growth: sponsors face rising ICSR volumes [1] with flat safety budgets, making 40% cost-per-case reductions a CFO-level purchase, while regulator workload-sharing pilots signal authorities will accept AI-assisted processing with proper validation [4]."
+    ],
+    businessModel: [
+      "Per-case processing fees (volume-committed contracts) + platform subscription for intake/triage tooling + premium modules (literature monitoring, signal detection feeds). Gross margin 65–75% at maturity (est.): human QC on a shrinking review slice is the main COGS, declining as the flywheel improves precision.",
+      "Path to $100M ARR: anchor with 2 mid-size pharma (full case-processing outsource, $3–5M/yr each), expand through biotech long tail via CRO partnerships, then displace BPO contracts at renewal in top-50 pharma. Land-and-expand into adjacent regulated document work (aggregate reports/PSURs) once embedded.",
+      "Outcome-aligned pricing (per accepted case, SLA-backed) differentiates against hour-billing incumbents and survives procurement scrutiny."
+    ],
+    competitors: [
+      { name: "IQVIA / Accenture / Cognizant (PV BPO)", what: "Dominant outsourced case processing on offshore labor; IQVIA adding AI intake [5]", win: "Their revenue model is the hour; cannibalizing it is dilutive. A pure-play prices the end state, not the transition." },
+      { name: "ArisGlobal (LifeSphere NavaX)", what: "Safety platform with GenAI case processing; adopted by several top-25 pharma [6]", win: "Sells software to safety departments that still staff the work; an end-to-end processing service with accountability for output is a different product and P&L." },
+      { name: "Oracle Argus", what: "Legacy safety database of record", win: "System of record, not a worker; integrate rather than displace." },
+      { name: "In-house safety teams", what: "Sponsor-employed case processors", win: "Headcount cannot scale with volume; platform sells as capacity relief first, replacement later." }
+    ],
+    gtm: [
+      "Wedge: intake and triage automation (highest volume, lowest medical-judgment step) sold to mid-size sponsors whose BPO contracts are up for renewal — measurable in a 90-day pilot against the incumbent's turnaround time and error rate.",
+      "Channel: partner with 1–2 mid-tier CROs that lack their own PV automation to white-label the engine — they bring sponsor relationships, you keep the platform and the data."
+    ],
+    risks: [
+      "**Validation timeline**: GxP validation and first audits push real revenue to month 15–24; needs patient capital and a design-partner sponsor early.",
+      "**Incumbent bundling**: ArisGlobal/IQVIA could bundle 'good-enough' AI into existing contracts, freezing the market — counter is pricing transparency and accountability for output quality.",
+      "**Liability**: a missed serious case is a regulatory event; insurance, conservative confidence routing, and human sign-off on serious cases are non-negotiable.",
+      "**What must be true**: regulators continue accepting AI-assisted processing under existing validation frameworks; extraction accuracy on messy real-world sources (handwritten faxes, call audio) reaches ~95%+ with routing (est.)."
+    ],
+    scores: {
+      market: { score: 8, why: "Sourced $6.9B outsourcing spend growing to $12B+ [1,3], plus in-house budgets; capped because the buyer universe is concentrated (hundreds, not tens of thousands)." },
+      moat: { score: 9, why: "GxP validation barrier + per-therapeutic-area correction flywheel + decade-long switching costs is the strongest compounding story in this set." },
+      differentiation: { score: 8, why: "AI-native, outcome-priced pure-play vs. conflicted platform/BPO incumbents; the structural-incentive argument is durable even as incumbents add AI." },
+      feasibility: { score: 7, why: "Buildable by a 10-engineer team, but validation + enterprise pharma sales make 24 months to meaningful ARR the honest case." },
+      timing: { score: 8, why: "Model capability and industry intent (73% agentic adoption plans [4]) aligned 2025–26; no regulatory deadline forcing it, hence not a 10." },
+      founder: { score: 6, why: "Pharma sells on credibility: needs a drug-safety-physician co-founder or early hire and design-partner access — acquirable but a real constraint." }
+    },
+    bearCase: "ArisGlobal and IQVIA retrofit fast enough that 'AI case processing' becomes a feature of systems sponsors already own; procurement never lets a startup hold safety-critical workload; you spend 2 years and $5M reaching validation only to find the market buys from auditable incumbents at any price. Mitigant: the same dynamic was predicted for clinical AI scribes, and pure-plays still won the category.",
+    sources: [
+      { title: "Pharmacovigilance Outsourcing Market Worth USD 12.12B by 2034", url: "https://www.globenewswire.com/news-release/2025/09/24/3155546/0/en/Pharmacovigilance-Outsourcing-Market-Size-Worth-USD-12-12-Billion-by-2034-Driven-by-Rising-Clinical-Trials-and-Stringent-Regulations.html", pub: "GlobeNewswire" },
+      { title: "Pharmacovigilance Outsourcing Market Analysis 2025–2030 (2.4M+ ICSRs offshore)", url: "https://www.mordorintelligence.com/industry-reports/pharmacovigilance-outsourcing-market", pub: "Mordor Intelligence" },
+      { title: "Pharmacovigilance Outsourcing Market to ~$13B by 2035", url: "https://www.precedenceresearch.com/pharmacovigilance-outsourcing-market", pub: "Precedence Research" },
+      { title: "AI Agents in Pharmacovigilance: A Technical Overview (73% agentic plans)", url: "https://intuitionlabs.ai/articles/ai-agents-pharmacovigilance", pub: "IntuitionLabs" },
+      { title: "IQVIA Vigilance Intake — AI/ML/NLP adverse-event intake", url: "https://www.iqvia.com/solutions/safety-regulatory-compliance/safety-and-pharmacovigilance/iqvia-vigilance-platform/iqvia-vigilance-intake", pub: "IQVIA" },
+      { title: "Transforming Pharmacovigilance: Advanced Automation Use Cases (NavaX)", url: "https://www.arisglobal.com/blogs/transforming-pharmacovigilance-advanced-automation-use-cases/", pub: "ArisGlobal" }
+    ]
+  },
+
+  /* ----------------------------------------------------------------- */
+  { id: "aeroquality",
+    name: "A&D Supplier Quality Network",
+    pitch: "The compliance and quality-evidence network between aerospace/defense primes and their 10,000+ suppliers — automating FAI, nonconformance, and audit workflows that currently live in PDFs.",
+    category: "Advanced Manufacturing",
+    moatLevel: "Strong", model: "Network SaaS", tamShort: "$10B+ (est.)", tamNum: 10, tamSourced: false, timeToMarket: "12–18 mo",
+    problem: [
+      "Aerospace and defense production is supply-chain-constrained at historic backlogs: Boeing alone holds a $636B backlog with over 5,900 commercial aircraft [1], and Airbus cut its 2025 delivery target from ~820 to ~790 aircraft specifically because of a supplier quality deviation (fuselage-skin thickness) [2,3]. Defense programs face the same surge as budgets ramp across the US and Europe.",
+      "Every part introduction or process change requires First Article Inspection documentation under AS9102 — characteristic-by-characteristic verification reports [4] — plus ongoing nonconformance reports, corrective actions (8D/CAPA), and supplier audits. This evidence flows between primes and suppliers as PDFs, Excel forms, and portal uploads, re-keyed at both ends. Quality escapes traced to improperly controlled changes still ground fleets [4].",
+      "The buyers: VPs of supplier quality at primes and tier-1s (who employ armies of supplier-quality engineers traveling to audit suppliers) and quality managers at thousands of machine shops drowning in each customer's bespoke paperwork. Both sides pay today — in headcount, delayed PPAP/FAI approvals that gate revenue, and scrapped lots."
+    ],
+    product: [
+      "A two-sided quality network: suppliers author FAI packages, nonconformance reports, and CAPAs once — AI extracts characteristics from drawings/CMM outputs, drafts the AS9102 forms, and validates completeness — and primes receive structured, instantly reviewable submissions mapped to their flow-down requirements. AI triages incoming nonconformances and drafts dispositions for engineer approval.",
+      "Differentiation: incumbent QMS software (Ideagen, ETQ, Intelex) is single-company workflow — forms inside one factory's walls. The unsolved problem is the *seam between companies*: requirement flow-down, evidence exchange, and approval loops. Building the network, not another QMS, is the structural difference — closer to what Anduril did to defense primes' hardware, applied to Exostar-era B2B plumbing.",
+      "Drawing-native AI is the enabler: extracting GD&T characteristics from engineering drawings and matching them to inspection results was impossible to automate before multimodal models; it is the single most labor-intensive step of FAI authoring (est.)."
+    ],
+    moat: [
+      "**Network effects**: each prime that mandates the network pulls hundreds of suppliers on; each onboarded supplier makes the next prime integration more valuable. Quality evidence exchange is a many-to-many problem — the defining moat type for B2B networks (cf. Exostar's two-decade incumbency despite being hated).",
+      "**Data flywheel**: structured characteristic-level quality data across thousands of suppliers — defect rates by process, supplier capability signatures — feeds risk models primes will pay for separately. This dataset exists nowhere today; it compounds with volume and is unreplicable by single-company QMS vendors.",
+      "**Switching costs + certification**: flow-down requirement mappings per prime, AS9100/Nadcap-aligned audit trails, and integration into primes' supplier portals make displacement a multi-year program once embedded."
+    ],
+    market: { rows: [
+      { label: "TAM", value: "$10B+ (est.)", why: "Global QMS software (double-digit growth; supplier-quality segment at 13.05% CAGR to 2030 [5]) plus the larger supplier-quality labor spend (SQE headcount, audits, expediting) it substitutes." },
+      { label: "SAM", value: "$2.5B (est.)", why: "A&D and adjacent regulated discrete manufacturing (space, defense electronics) in US/EU: ~30 primes/tier-1s and ~30–50K suppliers (est.)." },
+      { label: "SOM", value: "$100–200M (est.)", why: "3–5 prime/tier-1 anchor deployments at $1–5M/yr plus 5–10K supplier subscriptions at $5–20K/yr within 6 years." }
+    ], note: "Pricing leverages gated revenue: an unapproved FAI blocks shipment and payment, so suppliers pay for speed and primes pay for visibility — both sides monetizable without taxing the relationship." },
+    whyNow: [
+      "Production surge + quality crisis simultaneously: record backlogs [1,2] mean every supplier-quality bottleneck is now a delivery bottleneck with board-level visibility (Airbus's 2025 cut [3], Boeing's FAA-supervised quality regime with 737 rates gated at 38→42/month [6]). Primes are actively re-architecting supplier oversight, creating a rare procurement window in a conservative industry.",
+      "Defense ramp adds urgency: US and European rearmament floods lower-tier suppliers with new part introductions — exactly the FAI-heavy event the current paper process handles worst. Multimodal AI capable of reading engineering drawings emerged only in 2024–25, making the authoring automation feasible now."
+    ],
+    businessModel: [
+      "Prime-side enterprise contracts ($1–5M/yr) for the network, risk analytics, and audit automation; supplier-side subscriptions ($5–20K/yr) for authoring tools that pay for themselves in one avoided FAI rejection cycle (est.). 80%+ software gross margins; AI authoring compute is trivial against contract value.",
+      "Path to $100M ARR: 2 anchor tier-1s (more accessible than primes) in year 1–2 → their supplier bases (500–1,500 shops each) → prime adoption driven by demonstrated cycle-time data → analytics upsell. $100M ≈ 8 enterprise anchors + ~6K supplier subscriptions (est.).",
+      "The supplier side is self-serve SaaS motion (shops adopt tools that get them paid faster), keeping CAC low while enterprise deals mature."
+    ],
+    competitors: [
+      { name: "Ideagen / ETQ / Intelex (QMS)", what: "Single-company quality management incl. AS9102 form support [5]", win: "Forms software inside one company; no network, no cross-party automation, legacy UX. They become integration points, not blockers." },
+      { name: "Exostar", what: "A&D supply-chain identity/collaboration portal incumbent", win: "Universally disliked document plumbing from the 2000s; no AI, no structured quality data. Its persistence proves the network position's value — and its age proves the opening." },
+      { name: "SAP / Oracle supplier quality modules", what: "ERP-attached supplier quality", win: "Deployed at primes, ignored by small suppliers; no drawing-native AI; networks beat modules at many-to-many problems." },
+      { name: "Net-Inspect", what: "Legacy web FAI/SPC tool used by some primes", win: "Closest incumbent — validates demand — but pre-AI, form-filling UX with no authoring automation or analytics layer; displaceable on 10× authoring speed." }
+    ],
+    gtm: [
+      "Wedge: AI FAI-package authoring sold directly to machine shops (bottom-up, $5–20K self-serve) — immediate ROI, no enterprise sale needed, and it seeds the supplier graph. In parallel, one design-partner tier-1 mandates structured submissions from its supplier base.",
+      "First customers: precision machine shops serving multiple primes (highest paperwork burden per part) and one space/defense tier-1 with a young supply chain (new-space primes move faster than legacy A&D)."
+    ],
+    risks: [
+      "**Two-sided cold start**: supplier tools must be valuable standalone before any prime signs; the design avoids pure chicken-and-egg but network value is delayed.",
+      "**Prime conservatism**: A&D primes move slowly and may demand on-prem/ITAR-compliant hosting; CMMC/ITAR-grade infrastructure is table stakes (and a barrier to later entrants).",
+      "**Incumbent mandate risk**: a prime could mandate Net-Inspect or an internal portal instead; counter is being radically better for suppliers, who influence prime tooling choices more than vendors admit.",
+      "**What must be true**: drawing/GD&T extraction reaches engineer-trustworthy accuracy (~95%+ with review routing (est.)), and at least one tier-1 agrees structured FAI exchange is a 2026–27 priority."
+    ],
+    scores: {
+      market: { score: 7, why: "QMS + supplier-quality labor pool is large and growing 13%/yr [5], but the A&D-focused SAM is mid-size; expansion to auto/medical device manufacturing is the upside case." },
+      moat: { score: 9, why: "Genuine two-sided network effects plus a unique cross-supplier quality dataset — the most durable moat structure available to software; Exostar proves position longevity." },
+      differentiation: { score: 8, why: "Network-between-companies framing vs. incumbent single-company QMS is a real category difference; drawing-native AI authoring is new capability, not repackaging." },
+      feasibility: { score: 7, why: "Supplier-side tool ships in <12 months; the network and prime integrations take 18–24. ITAR-compliant infra adds cost but is manageable at seed scale." },
+      timing: { score: 9, why: "Record backlogs with quality-caused delivery cuts [1,2,3] + defense ramp + multimodal drawing AI arriving simultaneously; the procurement window in a conservative industry is open unusually wide." },
+      founder: { score: 6, why: "A&D quality credibility (ex-prime SQE leadership hire) is needed for the enterprise side; supplier-side wedge is fully founder-independent, which rescues the score." }
+    },
+    bearCase: "Suppliers adopt the authoring tool but primes never mandate the network — you plateau as a $15M ARR point solution. Or a prime consortium revives an Exostar-style internal standard with a big SI, freezing independents out. The supplier-side business survives either way, but the venture-scale outcome requires winning at least one prime mandate within ~3 years.",
+    sources: [
+      { title: "Boeing Q3 2025 8-K: backlog $636B incl. 5,900+ commercial airplanes", url: "https://www.sec.gov/Archives/edgar/data/0000012927/000162828025046915/a202509sep308kprex991.htm", pub: "SEC / Boeing" },
+      { title: "Airbus hits 793 deliveries in 2025 with record backlog (target cut on supplier quality)", url: "https://www.aerotime.aero/articles/airbus-delivers-793-jets-in-2025-as-a320-checks-and-boeing-results-loom", pub: "AeroTime" },
+      { title: "Airbus Faces Supply Chain Challenges in 2025 Deliveries (fuselage-skin deviation)", url: "https://www.eplaneai.com/news/airbus-faces-supply-chain-challenges-in-2025-deliveries", pub: "ePlaneAI" },
+      { title: "AS9102: Aerospace First Article Inspection Requirement", url: "https://www.sae.org/standards/as9102-aerospace-first-article-inspection-requirement", pub: "SAE International" },
+      { title: "US Quality Management Software Market (supplier quality 13.05% CAGR)", url: "https://www.mordorintelligence.com/industry-reports/united-states-quality-management-software-market", pub: "Mordor Intelligence" },
+      { title: "How Airbus and Boeing shared spoils through 2025's highs and lows (737 rate 38→42)", url: "https://www.flightglobal.com/airframers/how-airbus-and-boeing-shared-spoils-through-2025s-commercial-highs-and-lows/166065.article", pub: "FlightGlobal" }
+    ]
+  },
+
+  /* ----------------------------------------------------------------- */
+  { id: "stablecoin",
+    name: "Stablecoin Treasury OS for Regulated Institutions",
+    pitch: "The orchestration, compliance, and treasury layer that lets banks and multinationals actually use stablecoin rails post-GENIUS Act — without becoming crypto companies.",
+    category: "Fintech",
+    moatLevel: "Solid", model: "Volume fees", tamShort: "$20B+ (est.)", tamNum: 20, tamSourced: false, timeToMarket: "12–18 mo",
+    problem: [
+      "The GENIUS Act (signed July 18, 2025) created the first federal stablecoin framework — 1:1 reserves, BSA/AML obligations, and a path for insured banks to issue through subsidiaries [1,2], with OCC implementation rulemaking underway [3]. Corporates and regional banks now face board-level pressure to use 24/7 dollar rails: B2B stablecoin volumes grew from under $100M/month in early 2023 to over $6B/month by mid-2025 [5], and USD stablecoins outstanding reached ~$280B [7].",
+      "But actually using the rails is an operational nightmare for a regulated institution: choosing issuers, managing on/off-ramps and FX, wallet custody and key governance, sanctions screening on-chain, accounting/reconciliation, and proving all of it to examiners. Mid-market banks and corporate treasurers have no Goldman-grade digital-asset desk to build this.",
+      "Today they either stay out (losing cross-border revenue and float to fintechs), or stitch together issuer APIs, custodians, and consultants. The payers: corporate treasury (cross-border AP/AR at $25–50 per wire plus 1–3% FX (est.)) and regional/mid-size banks watching deposits and payments revenue leak to stablecoin-native competitors."
+    ],
+    product: [
+      "A bank-grade stablecoin operating layer: multi-issuer orchestration (USDC/PYUSD/bank-issued tokens), smart routing between stablecoin and traditional rails by cost/speed/counterparty, integrated custody policy controls, on-chain AML/sanctions screening with audit-ready reporting mapped to examiner expectations, and ERP/core-banking integration for reconciliation and accounting treatment.",
+      "Differentiation: infrastructure players (BVNK, Bridge/Stripe) sell payment APIs to fintechs and PSPs [4,6]; this product sells *compliance-wrapped treasury workflow* to institutions whose binding constraint is the examiner, not the API. The product is the audit trail, the policy engine, and the bank-core integration — boring, regulated, sticky surface area the crypto-native players underweight.",
+      "Includes a 'deposit-defense' module for banks: white-label stablecoin send/receive for their commercial clients, so the bank keeps the relationship instead of losing it to a fintech."
+    ],
+    moat: [
+      "**Regulatory/compliance barrier**: state MTLs or trust-charter partnerships, SOC2/bank-vendor-management onboarding, and examiner-credible compliance tooling take years and capital; each bank integration survives diligence cycles competitors must repeat from scratch.",
+      "**Switching costs**: embedded in treasury workstations, ERP ledgers, and bank cores with policy/approval workflows; payments infrastructure with compliance state is among the stickiest enterprise software that exists.",
+      "**Scale economics in routing**: liquidity relationships and corridor-level FX/on-ramp pricing improve with volume, letting the leader quote better all-in rates — a Visa-like volume moat in miniature. Honest caveat: no proprietary data flywheel comparable to ideas #3/#4; moat is integration depth + licensing, rated accordingly."
+    ],
+    market: { rows: [
+      { label: "TAM", value: "$20B+ (est.)", why: "Software/fee pool on B2B cross-border flows: stablecoin volumes already $33T gross in 2025 (+72% YoY) [6]; even 10–20bps orchestration fees on single-digit-trillion institutional B2B flows by 2030 supports this (est.)." },
+      { label: "SAM", value: "$3–5B (est.)", why: "US/EU mid-market banks (~4,000 institutions) and multinationals with $10M+ annual cross-border AP — segments unserved by both money-center banks' internal builds and crypto-native PSP infra." },
+      { label: "SOM", value: "$100–250M (est.)", why: "200–400 institutional accounts blending platform fees ($100–500K/yr) and volume take (5–15bps) within 6 years." }
+    ], note: "Volume-linked revenue scales with a market growing >70%/yr [6]; the institutional segment is where GENIUS Act compliance creates the highest willingness to pay for packaged trust." },
+    whyNow: [
+      "Regulatory clarity arrived in one stroke: GENIUS (July 2025) ended the legal ambiguity freezing institutional adoption [1,2]; OCC conditionally chartered nonbank issuers in December 2025 and rulemaking continues [3,8]. Banks moved from 'forbidden' to 'expected to have a strategy' in under a year — Citi and Visa invested in stablecoin infrastructure within months [4].",
+      "Survey data shows the demand stack: majorities of corporate non-users expect to adopt stablecoins for supplier payments within 12 months, projecting 5–10% of cross-border payments by 2030 [5,6]. The infrastructure layer (issuance, custody) is funded and built; the institution-facing workflow/compliance layer is the gap this fills — the classic second-wave opportunity after rails get laid."
+    ],
+    businessModel: [
+      "Platform subscription ($100–500K/yr per institution) + 5–15bps on orchestrated volume + FX/on-ramp spread share. Gross margin 70%+ (est.): software plus pass-through partner costs; no balance-sheet risk taken on reserves or FX.",
+      "Path to $100M ARR: 20 corporate design partners (treasury wedge) → 50 bank white-label deployments by year 3–4 → volume take dominates as corridors mature. $100M ≈ 250 accounts at $400K blended (est.), consistent with mid-market banking software comparables.",
+      "Defensible pricing: alternatives are correspondent banking ($25–50/wire, days of float) or building against raw issuer APIs (compliance burden the institution cannot staff)."
+    ],
+    competitors: [
+      { name: "BVNK", what: "Enterprise stablecoin payments infra; $30B annualized volume; Visa/Citi-backed [4,6]", win: "Serves PSPs/fintechs with payment APIs; the regulated-institution treasury/compliance workflow is a different buyer and product surface. Risk: they move upmarket — speed matters." },
+      { name: "Bridge (Stripe)", what: "Stablecoin issuance/orchestration APIs, acquired ~$1.1B", win: "Stripe's center of gravity is internet businesses, not regional-bank vendor management; banks distrust buying rails from a competitor for merchant relationships." },
+      { name: "Circle (issuer)", what: "USDC issuer with developer APIs, OCC trust charter [3]", win: "Issuer-neutral orchestration is the structural counter — institutions will not single-source to one coin's issuer." },
+      { name: "Fireblocks / custody tech", what: "Digital-asset custody and transfer infra", win: "Key management, not treasury workflow or examiner-grade compliance packaging; an integration partner more than a competitor." }
+    ],
+    gtm: [
+      "Wedge: multinational mid-caps with painful corridors (LatAm, Africa, SE Asia supplier payments) — measurable savings (days→minutes, 1–3%→<0.5% all-in (est.)) in a 60-day pilot on real AP flows.",
+      "Bank channel: partner with 2–3 bankers' banks / core providers (Jack Henry/Fiserv ecosystems) to reach hundreds of community/regional banks through one integration — the distribution shortcut crypto-native firms have not pursued."
+    ],
+    risks: [
+      "**Big-player squeeze**: Stripe/Bridge, BVNK, or Circle could productize the institutional layer; the defense is the unglamorous bank-vendor-management and examiner surface they keep deprioritizing.",
+      "**Regulatory reversal or scandal**: a major depeg/AML event could re-freeze bank adoption for years.",
+      "**Adoption pace**: corporate treasury moves slowly; survey intent [5] may convert slower than projected, stretching the volume-fee model.",
+      "**What must be true**: GENIUS implementing rules land roughly as proposed [3]; banks choose partner-vendors over waiting for core providers to bundle it."
+    ],
+    scores: {
+      market: { score: 9, why: "Cross-border B2B is a multi-trillion flow with documented 70%+ stablecoin volume growth [6] and regulatory unlock; among the largest honest TAMs in this set even with estimate-heavy fee math." },
+      moat: { score: 7, why: "Licensing + integration depth + routing scale are real but lack a proprietary data flywheel; well-funded adjacent players could converge. Strong, not exceptional." },
+      differentiation: { score: 7, why: "Clear buyer/product wedge vs. PSP-focused infra, but the boundary erodes as incumbents move upmarket; differentiation is positional more than technical." },
+      feasibility: { score: 7, why: "Buildable on existing custody/issuer infra in 12–18 months; licensing/partnerships add calendar time and $1–2M cost." },
+      timing: { score: 9, why: "Post-GENIUS window is sharply defined [1,3]; institutions are budgeting strategies now, and the workflow layer is visibly unbuilt — 12–18 months before the lane crowds." },
+      founder: { score: 7, why: "Payments/compliance credibility accelerates bank sales but bankers'-bank channels substitute for personal networks; no insider access strictly required." }
+    },
+    bearCase: "Stablecoin B2B adoption follows the 'faster horse' problem — corporates stay on improving SWIFT gpi rails, banks wait for Fiserv to bundle something, and the institutional layer consolidates around Stripe and BVNK before you reach scale. You exit as an acqui-hire to a core provider rather than building the Visa of stablecoin treasury.",
+    sources: [
+      { title: "Fact Sheet: President Trump Signs GENIUS Act into Law", url: "https://www.whitehouse.gov/fact-sheets/2025/07/fact-sheet-president-donald-j-trump-signs-genius-act-into-law/", pub: "White House" },
+      { title: "GENIUS Act Signed into Law: US Enacts Federal Stablecoin Legislation", url: "https://www.mayerbrown.com/en/insights/publications/2025/07/genius-act-signed-into-law-us-enacts-federal-stablecoin-legislation", pub: "Mayer Brown" },
+      { title: "OCC Bulletin 2026-3: GENIUS Act Implementation NPRM", url: "https://occ.treas.gov/news-issuances/bulletins/2026/bulletin-2026-3.html", pub: "OCC" },
+      { title: "Citi backs stablecoin firm BVNK as big banks warm to crypto", url: "https://www.cnbc.com/2025/10/09/biti-bvnk-stablecoin-banks-crypto.html", pub: "CNBC" },
+      { title: "Blockchain Cross-Border Payments in 2026: B2B volumes <$100M→$6B+/mo", url: "https://alphapoint.com/blog/blockchain-cross-border-payments-in-2026-b2b", pub: "AlphaPoint" },
+      { title: "Stablecoins became core financial infrastructure in 2025 ($33T volume, +72%)", url: "https://bvnk.com/blog/stablecoins-core-financial-infrastructure-2025", pub: "BVNK" },
+      { title: "Next steps for GENIUS payment stablecoins (~$280B outstanding)", url: "https://www.brookings.edu/articles/next-steps-for-genius-payment-stablecoins/", pub: "Brookings" },
+      { title: "The GENIUS Act: How New Federal Oversight is Redrawing Digital Finance (OCC conditional charters)", url: "https://markets.financialcontent.com/stocks/article/marketminute-2026-1-27-the-genius-act-how-new-federal-oversight-is-redrawing-the-lines-of-digital-finance", pub: "FinancialContent" }
+    ]
+  },
+
+  /* ----------------------------------------------------------------- */
+  { id: "cmmc",
+    name: "CUI Enclave + CMMC Compliance Platform",
+    pitch: "A managed, pre-certified environment where small defense contractors do their CUI work — compressing CMMC Level 2 from a 12-month consulting project to a product subscription.",
+    category: "Defense & Security",
+    moatLevel: "Strong", model: "SaaS + enclave", tamShort: "$4B+ (est.)", tamNum: 4, tamSourced: false, timeToMarket: "9–12 mo",
+    problem: [
+      "CMMC enforcement began: requirements entered new DoD solicitations on November 10, 2025 (Phase 1), with mandatory third-party (C3PAO) assessments for Level 2 contracts from November 2026, and full phase-in by 2028 [1,3,4]. Roughly 220,000+ defense industrial base companies need some certification level, ~80,000 need Level 2 [3].",
+      "For a 50-person machine shop or engineering firm, Level 2 means implementing 110 NIST SP 800-171 controls across whatever IT they have — typically 6–12 months of consultants, new tooling, and six-figure cost [3]. DefenseScoop reports persistent readiness gaps as enforcement begins [1]. Non-compliance is existential: no certification, no contract eligibility [2].",
+      "Buyers: owners/GMs of SMB defense suppliers (the long tail primes depend on), spending today on MSPs, GRC consultants, and ad-hoc GCC High migrations — fragmented services averaging $50–150K upfront plus ongoing cost (est.), with no accountability for actually passing the assessment."
+    ],
+    product: [
+      "A productized CUI enclave: a managed, pre-hardened workspace (virtual desktops, file storage, email, CAD/CAM app streaming) where all CUI work happens, with the 110 controls implemented *inside the boundary* — plus continuous evidence collection, SSP/POA&M generation, and C3PAO assessment-prep tooling. The contractor's corporate IT stays out of scope; the enclave shrinks the assessment boundary to something a product can actually certify.",
+      "Differentiation: GRC tools (Vanta's CMMC product [5,6]) automate *documentation* of whatever environment exists — the customer still owns implementing controls across messy infrastructure. Enclave services (PreVeil, MSP-built GCC High migrations) are bespoke and labor-priced. Productizing the enclave + evidence + assessment-prep as one subscription, purpose-built for 20–500-person manufacturers (CAD files, CNC programs, ITAR data), is the unclaimed middle.",
+      "AI layer: automated SSP authoring from observed configuration, control-drift detection, and assessor-question rehearsal — cutting prep labor that consultants bill by the hour."
+    ],
+    moat: [
+      "**Regulatory barrier + standardization asset**: a pre-assessed enclave architecture that C3PAOs have certified dozens of times becomes self-reinforcing — assessors trust it, assessments get faster/cheaper, which wins more customers (the FedRAMP-authorization dynamic in miniature).",
+      "**Extreme switching costs**: once a contractor's CUI, CAD vaults, and certified boundary live in the enclave, leaving means re-certification — a multi-month, contract-risking event. Compliance infrastructure churn is near zero by construction.",
+      "**Economies of scale**: hardened-environment engineering, FedRAMP-baseline hosting, and assessor relationships amortize across thousands of identical tenants; MSP competitors rebuild per client at labor cost. Price falls as the fleet grows, widening the gap."
+    ],
+    market: { rows: [
+      { label: "TAM", value: "$4B+ (est.)", why: "~80K Level 2 contractors [3] × $30–60K/yr blended (enclave + compliance + assessment prep), plus 140K Level 1 companies at lower price points." },
+      { label: "SAM", value: "$1.5B (est.)", why: "The 30–50K SMB contractors (10–500 employees) without internal security teams — the segment where productized beats bespoke (est.)." },
+      { label: "SOM", value: "$100–150M (est.)", why: "3,000–4,000 enclave tenants at ~$35K/yr in 5 years — ~10% of the addressable SMB segment (est.)." }
+    ], note: "The buyer's alternative math: lose DoD revenue entirely, or pay consultants $100K+ once plus an MSP forever. A $2–4K/month all-in subscription is priced inside the no-brainer band for any shop with $1M+ of defense revenue (est.)." },
+    whyNow: [
+      "The enforcement clock turned demand from elective to mandatory: Phase 1 requirements in contracts now, C3PAO assessments required for new Level 2 awards November 2026, all relevant contracts by 2027–28 [1,3,4]. Tens of thousands of companies must certify in a 24-month window against limited C3PAO capacity — a structural surge a product (not consultants) scales to meet.",
+      "Primes are flowing requirements down supply chains now [2], and European rearmament is pulling new manufacturers into defense work who have zero legacy compliance — greenfield customers who prefer an enclave to retrofitting. Vanta's $4.15B-valuation expansion into CMMC [5,6] validates spend without solving the implement-the-controls problem."
+    ],
+    businessModel: [
+      "Per-tenant subscription: $24–60K/yr (seats + enclave resources + compliance platform), assessment-prep package as one-time attach, MSP/MSSP channel margin built in. Gross margin 65–75% (est.) — cloud hosting is the COGS; automation keeps support ratios high.",
+      "Path to $100M ARR: ~3,000 tenants at $35K blended (est.). Funnel: 80K companies facing a hard deadline [3], reachable through prime supplier-portals, C3PAO referrals, and manufacturing associations — concentrated, urgent demand rare in SMB software.",
+      "Expansion: ITAR export-control modules, FedRAMP-lite for civilian agencies, UK/AUS equivalents (AUKUS pull), insurance partnerships priced off the enclave's loss data."
+    ],
+    competitors: [
+      { name: "Vanta / Secureframe (GRC)", what: "Compliance documentation automation incl. CMMC modules [5,6]", win: "They document your environment; they do not give you a compliant one. For SMBs without IT teams, the enclave IS the product. Possible partners downstream." },
+      { name: "PreVeil", what: "Encrypted email/files for CUI, compliance-accelerator docs", win: "Point solution for comms; doesn't host CAD/engineering workflows or the full boundary. Enclave subsumes it." },
+      { name: "Summit 7 / MSP ecosystem", what: "GCC High migrations + managed CMMC services", win: "Bespoke labor at $100K+ per client with multi-month backlogs; a multi-tenant product undercuts on price and time-to-certify, and recruits hungry second-tier MSPs as channel." },
+      { name: "Microsoft GCC High (direct)", what: "The underlying compliant cloud", win: "Licensing maze SMBs cannot navigate alone; this is the platform's substrate, not its substitute — the value is the certified configuration + evidence layer on top." }
+    ],
+    gtm: [
+      "Wedge: 'assessment-ready in 90 days' offer aimed at the November 2026 Phase 2 deadline panic [3,4], sold through C3PAOs (who profit from faster assessments, not implementation) and prime supplier-quality portals pushing flow-down compliance.",
+      "First customers: precision machining/electronics shops in defense corridors (Huntsville, Wichita, New England) via manufacturing extension partnerships (MEPs) — trusted local channels to exactly this buyer."
+    ],
+    risks: [
+      "**Timeline slip**: DoD has delayed CMMC before; another slip stretches the urgency window (mitigant: Phase 1 is already in contracts [1]).",
+      "**Microsoft bundling**: a turnkey Microsoft SMB enclave SKU would compress the space; the counter is workflow depth (CAD/CNC, ITAR data handling) Microsoft will not build for 80K small manufacturers.",
+      "**Services gravity**: enclave migrations tempt you into consulting revenue; must hold the product line at <20% services or margins and multiples collapse.",
+      "**What must be true**: C3PAOs accept standardized enclave boundaries with streamlined evidence (early signals say yes — assessors prefer clean scopes (est.))."
+    ],
+    scores: {
+      market: { score: 7, why: "$4B est. TAM with a hard-deadline demand surge [3]; capped because per-seat economics and the SMB segment limit the ceiling absent international/civilian expansion." },
+      moat: { score: 8, why: "Certification-anchored switching costs + multi-tenant scale economics vs. labor-priced MSPs; the standardized-boundary trust asset compounds with each assessment passed." },
+      differentiation: { score: 7, why: "Clear gap between GRC documentation tools and bespoke MSP services; 'productized enclave' is a real category distinction, though components exist scattered across incumbents." },
+      feasibility: { score: 8, why: "Built from proven primitives (VDI, GCC High, policy-as-code) in 9–12 months by a strong infra team; no novel science, mostly hardening + evidence engineering." },
+      timing: { score: 9, why: "Enforcement began Nov 2025; mandatory third-party assessments Nov 2026 [1,3,4] — a dated, legally binding demand cliff with C3PAO capacity scarcity amplifying urgency." },
+      founder: { score: 7, why: "No clearances or insider networks required; channel (C3PAOs, MEPs, primes' portals) is institutionally accessible. FedGov-adjacent credibility helps close." }
+    },
+    bearCase: "DoD slips Phase 2 again, panic demand deflates into 2028, and meanwhile Microsoft + a top MSP ship a 'CMMC-in-a-box' bundle through the existing GCC High channel. You win the segment too small to afford the bundle — a decent $20–30M ARR business that never escapes the SMB price ceiling.",
+    sources: [
+      { title: "Pentagon begins enforcing CMMC compliance, but readiness gaps remain", url: "https://defensescoop.com/2025/11/10/cmmc-compliance-dod-enforcement-defense-industry-readiness-gaps/", pub: "DefenseScoop" },
+      { title: "CMMC: New Era of Cybersecurity Compliance for Defense Contractors", url: "https://www.alston.com/en/insights/publications/2025/11/cmmc-cybersecurity-compliance-defense", pub: "Alston & Bird" },
+      { title: "CMMC Compliance in 2026: What Contractors Must Know (220K DIB, 80K Level 2)", url: "https://m2.technology/cmmc-compliance-2026/", pub: "M2 Technology" },
+      { title: "CMMC 2.0 Timeline: Key Dates & Deadlines Explained", url: "https://secureframe.com/hub/cmmc/proposed-final-rule", pub: "Secureframe" },
+      { title: "Vanta: $150M Series D at $4.15B valuation (July 2025)", url: "https://en.wikipedia.org/wiki/Vanta_(company)", pub: "Wikipedia" },
+      { title: "Top CMMC Compliance Software Solutions for Small Defense Contractors", url: "https://www.kiteworks.com/cmmc-compliance/cmmc-compliance-software-solution-vendors-small-contractors/", pub: "Kiteworks" }
+    ]
+  },
+
+  /* ----------------------------------------------------------------- */
+  { id: "subrogation",
+    name: "Contingency-Fee Subrogation Recovery AI",
+    pitch: "AI agents that find and pursue the $15B+ in subrogation recoveries P&C insurers leave on the table every year — paid only on dollars recovered.",
+    category: "Insurance",
+    moatLevel: "Strong", model: "Success fee", tamShort: "$15B+ pool", tamNum: 15, tamSourced: true, timeToMarket: "6–12 mo",
+    problem: [
+      "When an insurer pays a claim caused by a third party (the at-fault driver, the negligent contractor, the defective appliance), it has the right to recover from that party — subrogation. US carriers recover ~$9B annually, yet 20–30% of eligible claims are never pursued [2]; industry estimates put uncollected recoverable dollars at $15–25B/year [2,3], with missed referrals alone costing $1.8–2.7B [1].",
+      "Why: identifying subrogation potential requires reading the full claim file — adjuster notes, photos, police reports — and adjusters under volume pressure miss signals; recovery units then hit capacity limits and work only the largest files [2,3]. Recovery rates vary wildly (25–45% of subrogable paid losses; top quartile 55–65% [2]) — the gap is operational, not legal.",
+      "Buyers: heads of claims/subrogation at P&C carriers (US direct written premium: $1.07T [1]), self-insureds, and TPAs. They already pay contingency fees of 15–25% (est.) to subrogation law firms and recovery vendors for overflow files — the commercial pattern exists; the detection and capacity problem persists."
+    ],
+    product: [
+      "An end-to-end recovery engine: ingest closed and open claim files, detect subrogation potential with evidence-cited liability theories, assemble demand packages, identify counterparty carriers/insureds, and run the pursuit workflow — demand letters, negotiation correspondence, arbitration filings (inter-company arbitration is structured and rules-based, ideal for automation) — with licensed staff handling calls and contested files.",
+      "Differentiation: claims-AI vendors sell software that scores files and hands work back to the same capacity-constrained team. This is a *capacity business priced on outcomes*: zero-integration start (closed-file audit), no software seat to sell, revenue only when dollars land in the carrier's account. EvolutionIQ proved claims-guidance AI compounds into strategic value ($730M exit to CCC [5]); applying the playbook to recovery, on contingency, removes the adoption friction that throttles software sales to carriers.",
+      "Wedge product: the closed-file audit — run 3 years of closed files, surface missed recoveries with evidence, get paid on what's collected. No risk, instant CFO math."
+    ],
+    moat: [
+      "**Outcome data flywheel**: every pursued file generates ground truth — which fact patterns recover, at what rate, against which carriers, in which jurisdictions. Recovery-probability and optimal-demand models improve with each case; competitors starting later price blind. This is the same loop that made EvolutionIQ valuable [5], applied where the outcome is cash.",
+      "**Switching costs via results**: carriers route referrals to whoever recovers most per file; the performance gap compounds as the model learns. Embedded referral integrations and arbitration track records create institutional stickiness.",
+      "**Contingency economics as barrier**: software-only competitors cannot match 'free until we recover'; matching it requires building the full pursuit operation, not shipping a model. Capital-light for a startup because revenue is collections-linked, heavy to copy because the workflow operation is the product."
+    ],
+    market: { rows: [
+      { label: "TAM", value: "$15–25B/yr value pool [2,3]", why: "Uncollected recoverable dollars across US P&C; at 20–25% contingency, a $3–5B annual fee pool (est.)." },
+      { label: "SAM", value: "$1.5B (est.)", why: "Auto and property lines at mid-size carriers, self-insureds, and TPAs — segments without elite in-house recovery units." },
+      { label: "SOM", value: "$100–200M (est.)", why: "Capturing 3–4% of the fee pool in 5–6 years — $400–800M of annual recoveries at 25% fee — concentrated in mid-market carriers (est.)." }
+    ], note: "Path to $100M ARR is collections math: recover ~$500M/yr for clients at ~20% blended fee. Against a $15B+ annual missed pool [2,3], that requires winning ~3% of the miss — aggressive but not heroic." },
+    whyNow: [
+      "LLMs changed the unit economics of file review: detecting subrogation signals across unstructured claim files (notes, photos, police reports) at near-zero marginal cost was impossible in the rules/RPA era — the 280× fall in inference costs since 2022 [6] makes full-portfolio review economical for the first time.",
+      "Carriers are under combined-ratio pressure and actively buying AI that touches loss dollars rather than expense dollars [4]; CCC's acquisitions of Safekeep and EvolutionIQ [5] signal incumbent platforms consolidating claims AI — and validate that recovery AI is strategic, while leaving the independent, contingency-priced lane open (CCC sells software to carriers; it does not run recovery operations at risk)."
+    ],
+    businessModel: [
+      "Pure success fee: 15–25% of recovered dollars (matching existing market rates for overflow vendors (est.)), with volume tiers. Gross margin 60–70% at maturity (est.): AI does detection/drafting; licensed adjusters and arbitration specialists handle the human slice, shrinking per file as automation deepens.",
+      "Revenue quality improves with mix: closed-file audits (one-time surges) fund the land; open-file referral flow (recurring, predictable) is the expand. Add a software tier later for carriers wanting in-house detection — after the data advantage is unassailable.",
+      "No insurance-license barrier to entry for recovery work in most states (est.), but arbitration forum memberships (Arbitration Forums, Inc.) and state-by-state practice rules need early legal architecture."
+    ],
+    competitors: [
+      { name: "CCC (Safekeep) ", what: "Subrogation software inside the dominant auto-claims platform [5]", win: "Sells software seats to carriers' existing teams; doesn't expand capacity or take risk. Coexists — and its presence educates the market." },
+      { name: "Subrogation law firms / recovery vendors", what: "Contingency pursuit of referred (mostly large) files", win: "They depend on carrier referrals of already-identified files; the detection engine originates files they never see, and works the small-balance volume they ignore." },
+      { name: "EvolutionIQ (CCC)", what: "Claims guidance AI for disability/injury [5]", win: "Adjacent line of business; validates the data-flywheel playbook rather than contesting this niche." },
+      { name: "In-house recovery units", what: "Carrier-employed subrogation teams", win: "Capacity-capped and focused on large files [2,3]; the pitch is incremental dollars they currently write off, not replacement." }
+    ],
+    gtm: [
+      "First customers: 3–5 mid-size auto/property carriers ($500M–5B DWP) via the closed-file audit — sold to the CFO/chief claims officer as found money with zero integration (file export + NDA). Regional carriers and insurance-focused TPAs follow the same motion.",
+      "Channel accelerant: reinsurance brokers and claims consultancies who advise mid-market carriers and get paid in goodwill for bringing found money to clients."
+    ],
+    risks: [
+      "**Services-margin gravity**: if automation rates stall, this becomes a tech-enabled collections agency with 35% margins — the difference between venture and lifestyle outcomes is the automation curve.",
+      "**Carrier data sensitivity**: claim files are PII-heavy; SOC2 + state privacy compliance from day one, and some carriers will never externalize files (ceiling on SAM).",
+      "**Incumbent counter**: CCC could bolt recovery services onto Safekeep; defense is the head start on outcome data and the conflict CCC faces selling services against its software customers' own teams.",
+      "**What must be true**: detection precision must keep false-positive pursuit costs low (wasted demand letters erode margins and reputation), and recovery counterparties must not systematically stonewall AI-originated demands (arbitration forums mitigate)."
+    ],
+    scores: {
+      market: { score: 7, why: "Fee pool of $3–5B (est. off a sourced $15–25B value pool [2,3]) is solid but not enormous; expansion into adjacent recovery domains (healthcare subro, workers' comp) lifts the ceiling." },
+      moat: { score: 8, why: "Outcome-data flywheel with cash ground truth plus contingency economics software rivals can't match; rated under 9 because claim files aren't exclusive — a determined incumbent could assemble similar data." },
+      differentiation: { score: 8, why: "Outcome-priced capacity vs. seat-priced software is a structural difference, validated by the EvolutionIQ/Safekeep consolidation happening one lane over [5]." },
+      feasibility: { score: 8, why: "Closed-file audit pilot is shippable in 6–9 months; no regulatory gauntlet; the operational build (arbitration desk) is staged behind revenue." },
+      timing: { score: 7, why: "Driven by inference-cost collapse [6] and carrier AI appetite [4] rather than a dated regulatory trigger — a genuine window, but without a forcing deadline." },
+      founder: { score: 8, why: "The wedge sells on demonstrated found money, not relationships; insurance-domain hires needed for credibility but the CFO math does the selling." }
+    },
+    bearCase: "Detection turns out to be the easy 20% — actual recovery requires negotiation muscle and legal presence that automates slowly, so margins stay services-grade while CCC bundles 'good enough' detection into software carriers already own. You build a profitable $30M recovery shop that VCs misjudged as software.",
+    sources: [
+      { title: "Automate Insurance Subrogation Recovery Tracking (III studies: $1.8–2.7B missed; $1.07T DWP)", url: "https://ustechautomations.com/resources/blog/automate-insurance-subrogation-recovery-tracking-2026", pub: "US Tech Automations" },
+      { title: "AI Subrogation Recovery for Insurance Carriers ($15–25B uncollected; $9B recovered; rates)", url: "https://peakflo.co/blog/ai-subrogation-recovery-automation-insurance-carriers", pub: "Peakflo" },
+      { title: "Subrogation Detection Challenges and How AI Can Help ($20B+ missed)", url: "https://claraanalytics.com/blog/subrogation-detection-challenges-in-the-insurance-industry-and-how-ai-can-help/", pub: "CLARA Analytics" },
+      { title: "Recover More with AI-Powered Subrogation (+7% claim value, ~2pt combined ratio)", url: "https://www.shift-technology.com/resources/reports-and-insights/recover-more-with-ai-powered-subrogation", pub: "Shift Technology" },
+      { title: "CCC Acquires EvolutionIQ for $730M (Jan 2025)", url: "https://www.privsource.com/acquisitions/deal/ccc-intelligent-solutions-acquires-evolutioniq-for-730-million-ZoS72p", pub: "PrivSource" },
+      { title: "AI Index 2025: inference cost fell 280× in 18 months", url: "https://hai.stanford.edu/ai-index/2025-ai-index-report", pub: "Stanford HAI" }
+    ]
+  },
+
+  /* ----------------------------------------------------------------- */
+  { id: "taxprovision",
+    name: "AI Tax Provision & Compliance Platform",
+    pitch: "Agentic ASC 740 provision, workpapers, and compliance for mid-market companies priced out of Big 4 service — riding the collapse of the CPA pipeline.",
+    category: "Professional Services",
+    moatLevel: "Moderate", model: "SaaS + filings", tamShort: "$10B+ (est.)", tamNum: 10, tamSourced: false, timeToMarket: "12–18 mo",
+    problem: [
+      "Every US company with audited financials must compute its income-tax provision under ASC 740 — deferred taxes, valuation allowances, uncertain positions, multi-state and international layers — typically quarterly, under audit scrutiny [4,5]. Mid-market companies ($50M–2B revenue) lack the in-house tax depth and outsource to Big 4/regional firms at $75–500K+/yr (est.), or muscle through in Excel and get audit findings.",
+      "The labor supply is collapsing underneath this: 75% of CPAs are near retirement age, 300,000+ accountants left the profession in three years, and the workforce has shrunk 17% since 2020 [1,2,6]. 80% of firms plan fee increases in 2026 — and fees still lag their own cost inflation [3]. Tax and audit specializations are the most acutely short [1].",
+      "The result: mid-market CFOs face rising fees, longer turnarounds, and partner attention rationed to the biggest clients — paying more for less on a deadline-bound, materially risky workflow."
+    ],
+    product: [
+      "An agentic provision platform: ingests trial balances, prior workpapers, and state/international footprints; computes the full provision with audit-ready workpapers and footnote disclosures; drafts uncertain-tax-position memos; and rolls into compliance (federal/state returns, estimated payments) on the same data spine. Every number traces to source documents and authoritative citations — built for auditor scrutiny, not just preparer speed.",
+      "Differentiation: incumbent provision software (Thomson Reuters ONESOURCE, Bloomberg Tax Provision [5]) is a calculation container the customer's scarce experts must drive. AI bookkeeping startups stop at the close. This sits in the gap — judgment-heavy, citation-dependent, quarterly-deadline work currently bought as professional service, delivered as software with CPA review built in (the platform employs/partners reviewing CPAs, becoming the named preparer where needed).",
+      "The 2025 tax-law churn (OBBBA-era provisions, evolving state conformity) makes maintained logic a product feature firms struggle to staff for (est.)."
+    ],
+    moat: [
+      "**Switching costs**: the provision is cumulative — deferred-tax rollforwards, historical positions, and entity structures live in the platform; displacement means rebuilding tax history. System-of-record dynamics akin to payroll: annoying to adopt, brutal to leave.",
+      "**Data/precedent flywheel**: anonymized patterns across thousands of provisions (state apportionment positions, audit-challenged items, disclosure language that survives review) sharpen defaults and risk flags in ways per-client firms cannot aggregate. Honest assessment: this flywheel is real but weaker than ideas #3/#7 — tax law is public; the proprietary layer is workpaper-level practice data. Hence the Moderate badge.",
+      "**Supply-shortage barrier**: competitors must also find scarce senior tax talent to encode judgment; the labor shortage that creates the market also raises the cost of copying it [1,2]."
+    ],
+    market: { rows: [
+      { label: "TAM", value: "$10B+ (est.)", why: "US corporate tax compliance/provision spend across ~60K mid-market companies at $75–500K each (est.), plus provision software (~$1B (est.)) and the CPA-firm tooling market." },
+      { label: "SAM", value: "$3B (est.)", why: "Mid-market companies with audit requirements but sub-scale tax departments, plus regional CPA firms needing leverage for capacity they cannot hire [1,3]." },
+      { label: "SOM", value: "$100–200M (est.)", why: "1,500–2,500 corporate accounts at $50–100K/yr blended within 6 years — ~3% penetration of the segment (est.)." }
+    ], note: "Pricing anchors to the displaced service fee, not software comparables: replacing a $150K Big 4 provision engagement at $60K with faster turnaround is a CFO-legible trade, supporting service-anchored ACVs unusual for mid-market SaaS." },
+    whyNow: [
+      "A demographic cliff with a dated curve: 75% of CPAs near retirement and a 17% workforce decline already [1,6] mean the capacity gap widens every busy season regardless of AI progress — while 2025 reasoning models crossed the threshold on citation-grounded, multi-step quantitative work (the actual content of a provision). Both curves point the same direction through 2030 [1].",
+      "Fee escalation is radicalizing buyers now: 80% of firms raising 2026 fees while cutting entry-level hiring [3] pushes mid-market clients to seek structural alternatives — historically the moment categories flip (cf. payroll bureaus → software in the 1990s)."
+    ],
+    businessModel: [
+      "Platform subscription ($40–120K/yr by entity count/complexity) + per-filing fees + reviewed-provision tier with CPA sign-off. Sell both direct to corporates and as leverage tooling to regional firms (white-label), hedging channel conflict by making firms customers rather than only victims.",
+      "Gross margin 70%+ on software tiers; reviewed tiers ~55–60% (est.) trending up as automation deepens review throughput. Path to $100M ARR: ~1,800 accounts at $55K blended (est.) — comparable to Avalara's mid-market arc in indirect tax.",
+      "Wedge revenue arrives fast: a Q3 pilot provision run in parallel with the incumbent's, judged on speed, audit adjustments, and fee — measurable inside one quarter."
+    ],
+    competitors: [
+      { name: "Big 4 / regional firm tax practices", what: "The default service provider, now capacity-rationed [1,3]", win: "Not by out-crediblizing them — by serving clients they are repricing out of partner attention; the labor shortage is the wedge they cannot close." },
+      { name: "Thomson Reuters ONESOURCE / Bloomberg Tax Provision", what: "Provision calculation software for in-house teams [5]", win: "Tools that require the expert the customer doesn't have; agentic preparation + review is a service-replacement, not a better calculator." },
+      { name: "AI accounting startups (close/bookkeeping wave)", what: "Automating the close at smaller companies", win: "Provision/ASC 740 requires tax-specialist depth they lack; their success educates the buyer and leaves this layer open." },
+      { name: "Exactera / niche provision tools", what: "Mid-market provision point solutions", win: "Pre-agentic, form-driven; no compliance integration or reviewed-output tier; displaceable on workflow breadth." }
+    ],
+    gtm: [
+      "First customers: PE-backed mid-market portfolio companies — recurring audits, lean finance teams, cost discipline, and a repeatable buyer (the PE ops group standardizes vendors across 20+ portcos at once).",
+      "Channel: audit firms that don't sell tax (conflict-free referrals), PE operating partners, and fractional-CFO networks. Land with the parallel-provision pilot each Q3–Q4 budget season."
+    ],
+    risks: [
+      "**Liability and sign-off**: provision errors trigger restatements; the reviewed tier needs E&O coverage, conservative escalation, and named CPA accountability from day one.",
+      "**Incumbent software response**: Thomson Reuters bolting agents onto ONESOURCE is the obvious counter — the defense is serving the *unstaffed* buyer (service replacement) rather than the staffed one (tool upgrade).",
+      "**Moat ceiling**: public law + replicable workflows means defensibility rests on switching costs and execution speed more than structural exclusivity — reflected in the Moderate badge.",
+      "**What must be true**: auditors accept platform-produced workpapers (early Big 4 audit-side AI adoption suggests yes (est.)), and citation-grounded models hold accuracy through annual law changes."
+    ],
+    scores: {
+      market: { score: 8, why: "Service-displacement TAM (est. $10B+) with ACVs anchored to professional fees; the CPA shortage guarantees demand growth independent of AI sentiment [1,3]." },
+      moat: { score: 6, why: "Cumulative-data switching costs are real but the underlying knowledge is public and incumbents are armed; the weakest moat among the ten — carried by market and timing." },
+      differentiation: { score: 7, why: "Service-replacement-with-review positioning is distinct from both calculation software and bookkeeping AI, but the lane will attract entrants fast." },
+      feasibility: { score: 8, why: "Core provision engine + workpaper generation is a 12-month build for a strong team with 2–3 senior tax hires; no regulatory gauntlet to sell." },
+      timing: { score: 9, why: "Demographic cliff is dated and irreversible this decade [1,6]; fee shock is radicalizing buyers in the 2026 budget cycle [3]; reasoning models just crossed the capability bar." },
+      founder: { score: 8, why: "PE-channel GTM and parallel-run pilots sell on measurable outcomes; tax credibility is hired, not founder-required." }
+    },
+    bearCase: "Thomson Reuters and the Big 4 (with their own AI programs) sandwich you: incumbant software gets agentic, firms use AI to restore their own margins and stop ceding the mid-market. Auditor acceptance of startup-produced workpapers comes slower than modeled, and you grind as a $15M ARR tool for progressive controllers rather than a service-displacement platform.",
+    sources: [
+      { title: "The Accountant Shortage in 2026 (75% near retirement; 136,400 openings/yr; -17% workforce)", url: "https://ramp.com/blog/accountant-shortage", pub: "Ramp" },
+      { title: "The Big CPA Shortage Problem in Accounting", url: "https://www.kiplinger.com/taxes/the-cpa-shortage-problem", pub: "Kiplinger" },
+      { title: "Why Accounting Firm Margins Are Shrinking in 2026 (80% raising fees)", url: "https://hybridhero.com/blog-industries/accounting/accounting-firm-margins-2026", pub: "HybridHero" },
+      { title: "ASC 740: Year-End Tax Provision Considerations for 2025", url: "https://rsmus.com/insights/services/business-tax/asc-year-end-tax-provision-considerations.html", pub: "RSM US" },
+      { title: "ASC 740: Overview & FAQs (provision software landscape)", url: "https://tax.thomsonreuters.com/en/glossary/asc-740", pub: "Thomson Reuters" },
+      { title: "The Accountant Shortage Explained (300K+ departures)", url: "https://careery.pro/blog/accountant-careers/accountant-shortage-explained-2026", pub: "Careery" }
+    ]
+  },
+
+  /* ----------------------------------------------------------------- */
+  { id: "priorauth",
+    name: "Prior-Auth Clearinghouse on CMS-0057 Rails",
+    pitch: "Provider-side automation that rides the federally mandated payer FHIR APIs landing January 2027 — turning a fax-and-phone ordeal into straight-through processing.",
+    category: "Healthcare",
+    moatLevel: "Solid", model: "Per-transaction", tamShort: "$8B+ (est.)", tamNum: 8, tamSourced: false, timeToMarket: "12–15 mo",
+    problem: [
+      "Prior authorization is healthcare's most hated workflow: physicians complete ~43 PAs per week, consuming ~14 hours of physician/staff time weekly [3,4]; manual transactions cost providers $10.97 each vs. $5.79 electronic [4], and the all-in cost per PA (rework, delays, abandonment) runs $50–150 (est.) [4]. Multiplied across hundreds of millions of annual transactions, provider-side PA burden is a multi-billion-dollar labor sink [2,4].",
+      "The buyers: revenue-cycle and clinical-operations leaders at health systems, specialty practices (oncology, imaging, MSK), and the RCM/billing companies serving them. They staff entire PA departments and pay outsourcers per case today.",
+      "The structural blocker has been payer-side opacity — every payer a different portal, fax form, and criteria set. That blocker has a federally mandated expiration date: CMS-0057-F requires Medicare Advantage, Medicaid/CHIP, and exchange payers to expose FHIR Prior Authorization APIs (with documented decisions and denial reasons) by January 1, 2027, with operational provisions starting January 2026 [1]."
+    ],
+    product: [
+      "A provider-side PA clearinghouse: detects auth requirements at order entry, assembles clinical evidence from the EHR against payer criteria, submits via the new FHIR APIs (falling back to portal/fax robotics during transition), tracks status, and drafts appeals on denials — one pipe for all payers, priced per transaction like a clearinghouse, not per seat.",
+      "Differentiation: the funded incumbents are payer-side (Cohere processes for the plans [5]) or health-system enterprise sales (Humata [6]). The CMS-0057 rails reset the architecture: when every covered payer must expose the same API, the winning provider-side play is a *standardized transaction network* — the Availity/Change-Healthcare pattern — not bespoke RPA per portal. Nobody owns that network position yet because the rails don't exist until 2027; building the on-ramp now is the move.",
+      "Graveyard discipline: Olive AI died selling broad automation with unverifiable ROI [7]. This is one transaction type, with per-transaction pricing and a baseline (turnaround time, denial rate, staff minutes) measured before/after."
+    ],
+    moat: [
+      "**Network effects (the real prize)**: each connected payer endpoint and each provider feeds one routing/criteria graph; clearinghouses exhibit winner-take-most dynamics because both sides standardize on the dominant pipe. First credible network on the new rails inherits the position.",
+      "**Payer-rules data flywheel**: every submission outcome labels payer criteria in practice (what evidence gets approval, per payer per CPT) — a continuously refreshed map no single provider or new entrant possesses. Approval-rate advantage compounds referrals.",
+      "**Workflow depth**: embedded at order entry inside EHR workflows (Epic/athena marketplaces), with PA history as compliance record — high friction to rip out. Caveat: Epic itself is the looming platform risk, scored accordingly."
+    ],
+    market: { rows: [
+      { label: "TAM", value: "$8B+ (est.)", why: "Provider-side PA administration labor + outsourcing across US providers, derived from per-transaction costs [4] times volume; payer-side automation spend is additional." },
+      { label: "SAM", value: "$2.5B (est.)", why: "PA-intensive specialties and mid-size health systems reachable without 18-month enterprise cycles; RCM partners extend reach." },
+      { label: "SOM", value: "$100–150M (est.)", why: "~25–40M transactions/yr at $3–5 blended (est.) within 6 years — low-single-digit share of national PA volume." }
+    ], note: "Clearinghouse pricing ($2–7/transaction (est.)) is self-justifying against $10.97 manual cost [4] — adoption math requires no ROI study, just a unit-price comparison." },
+    whyNow: [
+      "A dated federal forcing function: payer APIs must be live January 1, 2027 [1] — building 2026 means arriving exactly as the rails energize, with fallback robotics bridging the gap. Operational provisions (decision timelines, denial-reason transparency) start January 2026, already raising payer cooperation [1].",
+      "The political climate compounds it: post-2024 insurer backlash made PA reform a CEO-level commitment for payers (voluntary pledges to cut PA volume and speed decisions), meaning payers now *want* clean electronic submission channels. Meanwhile electronic PA adoption remains low [2,4] — the gap between mandated capability and actual workflow is precisely the startup's surface."
+    ],
+    businessModel: [
+      "Per-transaction fees ($2–7 by complexity (est.)) + appeals success fees + analytics subscriptions for groups optimizing denial rates. Gross margin 75%+ at scale: straight-through transactions cost cents; human-in-loop clinical review on the hard slice shrinks with the criteria graph.",
+      "Path to $100M ARR: specialty-pharmacy and imaging chains first (highest PA density, centralized buying), then health systems via RCM channel partnerships, then payer-side delegated-review contracts once volume proves the network (payers pay to receive clean submissions — both sides monetize, like clearinghouses).",
+      "Capital plan fits constraints: FHIR integration + EHR marketplace apps + evidence-assembly AI is a 10–15 engineer build; clinical-informatics hires are the scarce input."
+    ],
+    competitors: [
+      { name: "Cohere Health", what: "Payer-side PA platform; $90M Series C, $200M total [5]", win: "Sells to plans (the PA gatekeeper); a provider-side network is its complement and counterparty, not its lane — and providers distrust payer-owned intermediaries." },
+      { name: "Humata Health", what: "Provider/health-system PA automation; $25M round, ex-Olive tech [6]", win: "Enterprise health-system sales motion; the clearinghouse model wins the long tail via per-transaction pricing and RCM channels, then meets them upmarket with network advantages." },
+      { name: "Availity / Optum (legacy clearinghouses)", what: "Eligibility/claims pipes adding PA features", win: "Strongest natural competitors; their innovation pace is glacial and PA evidence-assembly needs clinical AI they don't build — but acquisition interest from them is the realistic exit floor." },
+      { name: "Epic (Payer Platform)", what: "EHR adding native payer connectivity", win: "The real threat (see risks); the counter is multi-EHR coverage, specialty depth, and the appeals/criteria intelligence layer Epic historically leaves to partners." }
+    ],
+    gtm: [
+      "Wedge: oncology and advanced-imaging groups — highest PA volume and denial pain per physician, fastest measurable win (days-to-treatment is a clinical metric, not just financial). Land via specialty-society relationships and RCM vendors who embed the pipe.",
+      "Sequence the network: sign 3–5 regional payers as cooperative endpoints during their 2026 API buildout (they need submission-side testing partners to meet the mandate [1]) — turning the compliance deadline into co-development distribution."
+    ],
+    risks: [
+      "**Platform risk — Epic**: if Epic ships good-enough native PA on the new APIs, the standalone network compresses to non-Epic providers and complex specialties; mitigant is depth (appeals, criteria intelligence) and the multi-payer graph Epic won't curate.",
+      "**Mandate slippage/weak APIs**: payers may ship minimally compliant, low-quality APIs in 2027 [1]; fallback robotics preserve service but at worse margins.",
+      "**Crowded perception**: PA attracts funding waves [5,6]; differentiation must stay on the network/clearinghouse position, not generic 'AI for PA'.",
+      "**What must be true**: providers adopt per-transaction pricing through RCM channels at clearinghouse speed, and at least a handful of payers treat the mandate as a real channel rather than checkbox compliance."
+    ],
+    scores: {
+      market: { score: 9, why: "PA touches nearly every US specialty encounter; provider burden is documented in the tens of billions all-in [2,3,4]; both sides of the transaction eventually pay." },
+      moat: { score: 7, why: "Clearinghouse network effects are powerful *if achieved*, and the criteria graph compounds — but the position must be won against legacy pipes and Epic before it defends itself." },
+      differentiation: { score: 6, why: "The clearinghouse-on-new-rails thesis is sharper than the crowded 'AI for PA' field it sits in; still the most contested space among the ten [5,6]." },
+      feasibility: { score: 7, why: "FHIR + EHR marketplace + evidence AI is squarely buildable by 2027; healthcare sales cycles and payer cooperation add the friction." },
+      timing: { score: 9, why: "January 2027 API mandate [1] is a dated infrastructure reset — the rare moment a network position in healthcare transactions reopens; 2026 is exactly when to build the on-ramp." },
+      founder: { score: 6, why: "Healthcare GTM benefits heavily from insider channels (RCM execs, specialty societies); achievable through hires but a real drag coefficient for outsiders." }
+    },
+    bearCase: "Payers ship checkbox APIs, Epic bundles the basics, and the PA-reform pledges reduce PA volume enough to shrink urgency while three funded competitors discount into the same hospitals. The criteria-graph advantage never accumulates because volume stays fragmented — and the company becomes an appeals-automation feature acquired by an RCM roll-up.",
+    sources: [
+      { title: "CMS Interoperability and Prior Authorization Final Rule (CMS-0057-F)", url: "https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-prior-authorization-final-rule-cms-0057-f", pub: "CMS" },
+      { title: "CAQH 2024 Index Report: Key Takeaways", url: "https://www.caqh.org/hubfs/Index/2024%20Index%20Report/CAQH%202024%20Index%20Report%20Key%20Takeaways%20FINAL.pdf", pub: "CAQH" },
+      { title: "The Costly Lever of Prior Authorization", url: "https://www.4sighthealth.com/the-costly-lever-of-prior-authorization/", pub: "4sight Health" },
+      { title: "The True Cost of Prior Authorization: CMS/AMA/CAQH data analysis", url: "https://nirmitee.io/blog/true-cost-prior-authorization-data-driven-analysis-cms-ama-caqh/", pub: "Nirmitee" },
+      { title: "Cohere Health Secures $90M Series C (May 2025; $200M total)", url: "https://www.prnewswire.com/news-releases/cohere-health-secures-90m-series-c-to-expand-ai-powered-platform-transforming-health-plan-clinical-decision-making-302454527.html", pub: "PR Newswire" },
+      { title: "Humata Health pulls in $25M for prior authorization AI", url: "https://www.fiercehealthcare.com/ai-and-machine-learning/humata-health-pulls-25-million-funding-round-prior-auth-solutions", pub: "Fierce Healthcare" },
+      { title: "Health AI startup Olive to shut down (graveyard lesson)", url: "https://www.healthcaredive.com/news/olive-ai-shuts-down/698455/", pub: "Healthcare Dive" }
+    ]
+  },
+
+  /* ----------------------------------------------------------------- */
+  { id: "regsubmissions",
+    name: "Regulatory Submission Engine for Biotech",
+    pitch: "AI-native authoring and assembly of FDA/EMA submissions (INDs, eCTD modules) for the thousand biotechs that can't afford Veeva-plus-consultants.",
+    category: "Life Sciences",
+    moatLevel: "Strong", model: "Platform + usage", tamShort: "$7B (est.)", tamNum: 7, tamSourced: false, timeToMarket: "15–24 mo",
+    problem: [
+      "Every drug program generates a mountain of regulatory documents — IND/CTA filings, eCTD modules, briefing books, responses to agency questions — authored today by regulatory-affairs teams, medical writers, and consultants billing $200–400/hr (est.). A single IND can consume thousands of writer-hours across 50–100+ documents; large pharma runs entire departments on it.",
+      "The system of record is solved and owned: Veeva Vault RIM holds 450+ companies including 19 of the top 20 pharma [5]. But RIM manages documents — humans still *write* them. For the ~5,000 small/mid biotechs without big regulatory teams, the work lands on consultants and CROs at punishing rates, on the critical path to every trial start.",
+      "Buyers: heads of regulatory affairs at clinical-stage biotechs (urgent, milestone-gated) and regulatory-operations leaders at mid-pharma; they already pay seven figures per program across writing, publishing, and consulting (est.)."
+    ],
+    product: [
+      "A submission engine, not a document vault: structured-content authoring where AI drafts CTD sections from source data (protocols, CMC data, nonclinical reports), maintains cross-document consistency (the killer QC problem in submissions), assembles validated eCTD packages, and drafts responses to health-authority questions from the sponsor's own corpus — with full traceability from every sentence to source data, built for GxP validation.",
+      "Differentiation: Veeva is adding AI to its platform (agents planned for regulatory in Aug 2026 [5]) but sells to companies staffed to operate it; Certara's CoAuthor accelerates writers inside the old service model (~30% first-draft gains [2,4]). An AI-native engine sells *the submission*, priced per program/module, to companies that will never build a regulatory department — service displacement at software margins, the same structural bet as ideas #3 and #8 applied to the highest-stakes documents in the industry.",
+      "Wedge: IND Module 2 summaries + agency-response drafting — the most formulaic, deadline-crushed, consultant-billed slices."
+    ],
+    moat: [
+      "**Regulatory/validation barrier**: GxP-validated authoring with sentence-level provenance, plus a track record of accepted submissions, is slow to build and mandatory to sell — the same wall protecting idea #3, here guarding much higher-value documents.",
+      "**Corpus flywheel**: each engagement adds submission structures, agency feedback patterns (information requests, deficiency letters), and approved phrasing per division/modality — the practical knowledge consultants carry in their heads, accumulated as data. Public guidance is commodity; agency-interaction patterns are not.",
+      "**Switching costs**: the engine becomes the sponsor's structured-content source of truth across a program's lifecycle (IND→NDA spans 5–8 years); mid-program switching risks the asset itself."
+    ],
+    market: { rows: [
+      { label: "TAM", value: "$7B (est.)", why: "Global regulatory-affairs outsourcing (writing, operations, publishing, consulting) across pharma/biotech (est.); RIM software (~$1.5–2B (est.)) sits adjacent." },
+      { label: "SAM", value: "$2B (est.)", why: "Submission authoring/assembly for small-mid biotech and emerging pharma in US/EU — the segment buying hours today, not platforms." },
+      { label: "SOM", value: "$80–150M (est.)", why: "400–700 active sponsor programs at $150–300K/yr blended within 6–7 years (est.)." }
+    ], note: "Milestone-gated budgets make this resilient: regulatory spend is the last line cut at a clinical-stage company, because the filing IS the company's value inflection." },
+    whyNow: [
+      "Long-context models (2025–26) crossed the specific threshold this work requires: holding a full nonclinical package in context, drafting consistent summaries, and citing every claim — infeasible at GPT-4-era context lengths. Veeva's own AI-agent roadmap [5] and Certara's CoAuthor traction [2,4] confirm the capability bar is passed; the open question is who packages it for the unstaffed buyer.",
+      "Biotech's funding environment forces the trade: clinical-stage companies under capital pressure are cutting headcount while milestones stay fixed — consultant-replacement products land precisely when CFOs hunt for line items. FDA's increasing structured-data posture (eCTD 4.0 transition) adds a re-platforming moment to exploit (est.)."
+    ],
+    businessModel: [
+      "Per-program platform fee ($100–250K/yr (est.)) + per-module/submission usage + agency-response retainers. Reviewed-output tier with regulatory-professional sign-off (partner network of independent RA consultants — turning the threatened guild into the channel).",
+      "Gross margin 65–75% (est.): compute trivial, human QC the COGS, declining per document as the corpus flywheel sharpens drafts. Path to $100M ARR: ~500 programs blended — roughly 10% of active US INDs (est.) — via biotech-hub density (Boston/SF/San Diego) and CRO partnerships.",
+      "Compare exits: Certara ($1B+ public, services-heavy), Veeva ($30B+, platform) — the engine slot between them is unoccupied."
+    ],
+    competitors: [
+      { name: "Veeva Vault RIM (+ coming AI agents)", what: "Dominant RIM platform; 450+ companies; AI agents Aug 2026 [5]", win: "Sells infrastructure to staffed teams; integrate with Vault rather than fight it, and own the authoring layer for the unstaffed majority. Veeva's partner ecosystem [4] is an entry door." },
+      { name: "Certara (CoAuthor)", what: "AI-assisted medical writing inside its consulting/software stack [2,4]", win: "Accelerates its own writers (30% draft gains) — the incumbent-services trap; a product priced per submission undercuts the hourly model it protects." },
+      { name: "Regulatory consultancies / CRO reg-ops", what: "The default for small biotech; $200–400/hr (est.)", win: "Capacity-capped and conflict-free to partner with individually; the platform makes the best independents 5× productive and channels them." },
+      { name: "IntuitionLabs-style point AI tools", what: "Narrow regulatory-AI utilities emerging [1,2]", win: "Features, not validated end-to-end engines with provenance; the validation moat and corpus depth separate quickly." }
+    ],
+    gtm: [
+      "First customers: 10–15 clinical-stage biotechs approaching IND, recruited via regulatory consultants in the partner network and biotech accelerators/VC platform teams (portfolio-wide deals, like idea #8's PE motion).",
+      "Proof asset: side-by-side draft of a Module 2.4/2.5 from the sponsor's real documents in days vs. the consultant's weeks — regulatory leaders judge writing quality instantly in their own domain."
+    ],
+    risks: [
+      "**Veeva shadow**: if Veeva's agents (Aug 2026 [5]) extend down-market with aggressive small-biotech pricing, the standalone lane narrows; counter is service-displacement pricing and independence from Vault licensing costs.",
+      "**Trust threshold**: a hallucinated claim in a submission is catastrophic; sentence-level provenance and human sign-off are existential product requirements, slowing early velocity.",
+      "**Buyer fragility**: clinical-stage biotechs die regularly; portfolio churn demands constant logo replacement (mitigated by program-spanning contracts and mid-pharma expansion).",
+      "**What must be true**: agencies continue accepting AI-assisted submissions under existing sponsor-responsibility frameworks, and draft quality on CMC/clinical summaries reaches expert-acceptable with <30% rework (est.)."
+    ],
+    scores: {
+      market: { score: 7, why: "Est. $7B service pool with milestone-resilient budgets; capped for buyer concentration/fragility and the need to eventually win mid-pharma to clear $100M." },
+      moat: { score: 8, why: "GxP validation + agency-interaction corpus + program-lifecycle lock-in is durable; Veeva's adjacency keeps it from a 9." },
+      differentiation: { score: 8, why: "Submission-as-product for the unstaffed buyer is structurally distinct from Veeva's platform and Certara's tooled consultants; clear white space confirmed by the landscape scan [1,2,5]." },
+      feasibility: { score: 7, why: "Engine + validation + first accepted submissions realistically 18–24 months; domain hires (regulatory writers, RA leadership) are scarce but obtainable." },
+      timing: { score: 8, why: "Long-context capability just landed; Veeva's agents arrive Aug 2026 [5] — a 12–18 month window to own the unstaffed segment before the platform default forms; no hard regulatory deadline, hence not 9–10." },
+      founder: { score: 6, why: "Regulatory-affairs credibility is the gating asset; must be hired/co-founded early. Consultant-partner channel reduces but doesn't remove the insider requirement." }
+    },
+    bearCase: "Veeva ships good-enough authoring agents bundled into Vault at marginal cost, Certara arms every consultancy with CoAuthor, and biotechs decide AI drafting is a feature of tools they already license — not a vendor. You're left competing for the smallest sponsors with the least money, and the corpus flywheel never reaches escape velocity.",
+    sources: [
+      { title: "A Guide to RIM Systems for Biotech Regulatory Affairs", url: "https://intuitionlabs.ai/articles/rim-systems-biotech-guide", pub: "IntuitionLabs" },
+      { title: "Regulatory Submission Tools: RIM & eCTD Software Guide (CoAuthor 30% draft gains)", url: "https://intuitionlabs.ai/articles/regulatory-submission-software", pub: "IntuitionLabs" },
+      { title: "Emerging AI Proof-of-Concepts for Accelerating Submission Timelines", url: "https://www.veeva.com/blog/emerging-ai-proof-of-concepts-for-accelerating-submission-timelines/", pub: "Veeva" },
+      { title: "Certara Joins Veeva AI Partner Program for Regulatory Submissions", url: "https://www.certara.com/announcement/certara-joins-veeva-ai-partner-program-to-simplify-and-expedite-regulatory-submissions-for-life-sciences/", pub: "Certara" },
+      { title: "Veeva Vault RIM Guide (450+ companies; 19/20 top pharma; AI agents Aug 2026)", url: "https://intuitionlabs.ai/articles/veeva-vault-rim-guide", pub: "IntuitionLabs" }
+    ]
+  }
+  ] };
 
 /* =====================================================================
    Helpers

@@ -1,67 +1,78 @@
-# Venture Opportunity Long-List — June 2026
+# Solo-Buildable B2B SaaS Long-List — June 2026
 
-Working document behind `tech-venture-opportunities.html`. 28 candidates generated from research
-(market timing, pain-point mining, funding landscape/graveyard analysis), scored 1–10 on six
-dimensions, weighted total = (Σ score×weight)/(Σ weights)×10 → 0–100 scale.
+Working document behind `tech-venture-opportunities.html` (v2). Revised brief: **B2B SaaS only,
+launchable by a mostly-non-technical solo founder on low capital (no-code + AI tooling), with
+scale ceilings labeled honestly.** 24 candidates generated; scored 1–10 on six dimensions;
+weighted total = (Σ score×weight)/(Σ weights)×10 → 0–100.
 
-**Weights:** Market size ×1.5, Moat strength ×1.5, Differentiation ×1, Feasibility (12–24 mo,
-$2–10M, 5–15 eng) ×1, Timing ×1, Founder-independence ×1.
+**Weights:** Market size ×1.5, Moat strength ×1.5, Differentiation ×1, **Solo build feasibility**
+×1, Timing ×1, Founder-independence ×1.
 
-**Hard rules applied:** "better UX"/"first mover" as sole moat caps Moat at 3. Thin LLM-wrapper
-concepts penalized on Differentiation. Every finalist must survive: (a) "what happens when the
-foundation model gets 10× better," (b) "why can't the incumbent ship this in a quarter,"
-(c) a graveyard check against comparable failures.
+**Recalibrated dimensions for this brief:**
+- *Solo build feasibility* = can ONE mostly-non-technical person ship and maintain it on
+  no-code/low-code + off-the-shelf AI APIs, for low capital?
+- *Founder-independence* = cold-startable with no insider access, credentials, or relationships.
+- *Moat* honesty note: at solo/low-capital scale, **genuine "Strong" moats are rare** — most
+  defensibility here is compounding data, distribution/SEO, switching costs, or niche focus.
+  None of the final 10 are badged "Strong," and the dossiers say why.
+
+**Hard rules:** SaaS only (no licensed/asset/ops-heavy businesses); buildable in <6 months solo;
+"better UX"/"first mover" alone caps Moat ≤3; each idea carries an honest **scale ceiling**
+(bootstrap-to-profit vs. venture-possible) per the user's "mix, clearly labeled" request.
 
 ## Finalists (top 10)
 
-| # | Idea | Category | Mkt | Moat | Diff | Feas | Time | Fndr | Total |
-|---|------|----------|-----|------|------|------|------|------|-------|
-| 1 | AI-native customs brokerage | Trade & Logistics | 8 | 8 | 9 | 8 | 10 | 8 | 84.3 |
-| 2 | Grid interconnection & large-load study automation | Energy & Infrastructure | 9 | 8 | 8 | 7 | 10 | 7 | 82.1 |
-| 3 | Autonomous pharmacovigilance case processing | Life Sciences | 8 | 9 | 8 | 7 | 8 | 6 | 77.9 |
-| 4 | Aerospace & defense supplier-quality network | Advanced Manufacturing | 7 | 9 | 8 | 7 | 9 | 6 | 77.1 |
-| 5 | Stablecoin treasury & settlement orchestration for regulated institutions | Fintech | 9 | 7 | 7 | 7 | 9 | 7 | 77.1 |
-| 6 | CUI enclave + CMMC compliance platform for the defense industrial base | Defense & Security | 7 | 8 | 7 | 8 | 9 | 7 | 76.4 |
-| 7 | Contingency-fee subrogation recovery AI | Insurance | 7 | 8 | 8 | 8 | 7 | 8 | 76.4 |
-| 8 | AI tax provision & compliance platform for the mid-market | Professional Services | 8 | 6 | 7 | 8 | 9 | 8 | 75.7 |
-| 9 | Prior-authorization clearinghouse on CMS-0057 FHIR rails | Healthcare | 9 | 7 | 6 | 7 | 9 | 6 | 74.3 |
-| 10 | Regulatory submission authoring & dossier automation for biotech | Life Sciences | 7 | 8 | 8 | 7 | 8 | 6 | 73.6 |
+| # | Idea | Category | Scale ceiling | Mkt | Moat | Diff | Feas | Time | Fndr | Total |
+|---|------|----------|---------------|-----|------|------|------|------|------|-------|
+| 1 | Programmatic-SEO data product (vertical) | Data & SEO | Bootstrap → Venture-possible | 7 | 7 | 7 | 8 | 8 | 9 | 75.7 |
+| 2 | AI-search (GEO) visibility tracker for SMBs/agencies | Marketing Tech | Venture-scale (contested) | 8 | 6 | 6 | 7 | 10 | 8 | 74.3 |
+| 3 | Accessibility compliance monitoring (EAA/ADA) | Compliance | Bootstrap → Mid | 7 | 6 | 7 | 8 | 9 | 8 | 73.6 |
+| 4 | Cross-border duty/compliance app for Shopify | E-commerce Apps | Bootstrap → Mid | 6 | 6 | 7 | 7 | 9 | 8 | 70.0 |
+| 5 | Regulatory renewal & license tracker (vertical) | Compliance | Bootstrap → Venture-possible | 6 | 7 | 6 | 8 | 7 | 8 | 69.3 |
+| 6 | Vertical AI receptionist (one industry) | Vertical AI | Bootstrap → Mid | 7 | 5 | 5 | 8 | 9 | 7 | 67.1 |
+| 7 | AI-native SOP & onboarding for vertical SMBs | Ops & Knowledge | Bootstrap ($1–10M) | 7 | 5 | 6 | 8 | 7 | 7 | 65.7 |
+| 8 | Multi-state privacy & AI-policy compliance for SMBs | Compliance | Bootstrap → Mid | 7 | 4 | 5 | 8 | 8 | 8 | 65.0 |
+| 9 | AI client-insight reporting for agencies | Marketing Tech | Bootstrap ($1–10M) | 7 | 5 | 5 | 7 | 7 | 8 | 64.3 |
+| 10 | Grant-ops copilot for small nonprofits/grant writers | Nonprofit SaaS | Bootstrap ($1–5M) | 6 | 5 | 5 | 8 | 7 | 7 | 62.1 |
 
 ## Near-misses (cut, with reasons)
 
-| Idea | Score-killer | Notes |
-|------|-------------|-------|
-| 11. Agent identity & access governance (NHI security) | Crowded | Top 10 players raised ~$3.6B; Oasis $120M B, Saviynt $700M; Okta/SailPoint moving in. Moat story real but the lane is taken. |
-| 12. Industrial tribal-knowledge capture (retiring-workforce maintenance brain) | Moat contested | 2.7M boomer retirements by 2030 is a real driver, but Augmentir/Aquant/Siemens occupy adjacent ground and per-site data doesn't generalize into a cross-customer flywheel easily. |
-| 13. Fund-administration OS for private capital | Leader emerging | Maybern raised $76M (Series B led by Battery, Nov 2025), 4.6× YoY growth. Great market, late entry. |
-| 14. Construction permitting automation | Crowded + slow GTM | PermitFlow/GreenLite funded; municipal sales cycles poison 12–24 mo feasibility. |
-| 15. AI SDR / sales agents | Saturated | Do-not-enter per landscape scan. |
-| 16. AI coding assistants/agents | Saturated + platform risk | Foundation-model vendors own the lane. |
-| 17. Horizontal AI agent platforms | Platform squeeze | OpenAI/Anthropic/hyperscalers compress this layer. |
-| 18. AI medical scribes / clinical documentation | Saturated | Abridge/Ambience at multi-billion valuations. |
-| 19. Legal contract AI | Saturated | Harvey, Ironclad, EvenUp et al. |
-| 20. EU AI Act compliance platform | Timing slipped | Enforcement/omnibus uncertainty; willingness-to-pay not yet proven; Credo/Holistic funded. |
-| 21. Carbon accounting / CSRD reporting | Regulatory rug-pull | CSRD omnibus rollback gutted the mandate-driven demand thesis. |
-| 22. Humanoid robot fleet operations layer | Too early | Deployments are pilots; TAM real but 3–5 years out for a software layer. |
-| 23. Government/defense proposal automation | Crowding + services drag | GovDash et al.; outputs commoditize. |
-| 24. KYC/AML alert triage agents | Crowded | Greenlite, Sardine, Hummingbird and bank-internal builds. |
-| 25. Clinical-trial site operations automation | GTM structure | Sponsors route through CROs; startup sells to the squeezed party. |
-| 26. VPP / distributed energy orchestration | Consolidating | EnergyHub/Uplight/AutoGrid(Schneider) hold utility relationships. |
-| 27. NERC compliance automation | TAM ceiling | Real pain, but better as an expansion module of finalist #2 than a company. |
-| 28. Freight document & appointment automation | Crowded | HappyRobot/Vooma/Loop well funded in a brutal-margin industry. |
+| Idea | Score-killer |
+|------|-------------|
+| Local listings / GBP management for SMBs | Saturated (Birdeye, Yext, Moz, BrightLocal, Synup) — no solo wedge. |
+| AI SDR / outbound sales agents | Saturated; commodity; platform risk. |
+| AI note-taker / meeting summarizer | Saturated; OS/platform vendors bundling it. |
+| Generic AI chatbot builder | Commoditized by platform vendors. |
+| Notion/Slack template shops | Real but tiny; weak moat/ACV. |
+| Horizontal "AI website builder" | Crowded; platform risk. |
+| Cold-email deliverability tooling | Crowded; spam-policy risk. |
+| Generic invoice/receipt OCR | Commoditized by accounting incumbents. |
+| AI résumé / job-application tools | B2C-leaning; crowded; low retention. |
+| Influencer/creator CRM | Crowded; weak B2B WTP. |
+| Appointment-reminder SMS tool | Commodity feature of vertical CRMs. |
+| Generic form/survey builder | Saturated (Typeform et al.). |
+| AI customer-support deflection | Crowded; enterprise-favored; not solo-friendly to sell. |
+| Lead-scraping Chrome extension | Crowded; platform/ToS risk. |
 
-## Graveyard lessons applied
+## Why the final 10 lean toward compounding-data, distribution, and regulatory why-nows
 
-- **Olive AI** (raised $902M, $4B peak valuation, dead Oct 2023): RPA dressed as AI, broad
-  promises, no outcome verification → finalists 3/7/9 are scoped to single workflows with
-  measurable outcomes and human-in-the-loop QA, priced on outcomes where possible.
-- **Convoy / freight marketplaces**: thin-margin industries punish asset-light marketplaces →
-  finalist #1 takes the brokerage margin itself (licensed, full-stack) instead of selling
-  software to brokers.
-- **EvolutionIQ** ($730M exit to CCC, Jan 2025): proof that claims-workflow AI with outcome
-  data compounds into strategic value → template for finalist #7.
+For a non-technical solo founder, the only durable edges are: (a) **proprietary, maintained data**
+that's hard to assemble (ideas #1, #5); (b) **distribution/SEO/marketplace** authority that
+compounds (#1, #2, #4); (c) **switching costs** from being a system-of-record (#3, #5, #7); and
+(d) a **sharp regulatory "why now"** that creates non-discretionary demand (#3 EAA/ADA, #4
+de-minimis repeal, #5 license fragmentation, #8 20-state privacy patchwork). The contested,
+me-too "AI layer on a crowded category" ideas (#8 privacy, #9 agency reporting, #6 voice) score
+lower on moat/differentiation and are honestly badged "Moderate" / bootstrap-scale.
+
+## Reality check baked into scale ceilings
+
+Micro-SaaS distribution (sourced): ~70% never pass $1K MRR; median ~24 months to $1M ARR; top
+solo founders run 80%+ margins; most launch for <$500. So "bootstrap-to-profit" here means a
+realistic, hard-won $1–5M ARR for the strong niches — not a guaranteed rocket. Two ideas (#1, #5)
+have genuine venture headroom if the data/playbook is expanded across niches; one (#2, GEO) sits
+in a venture-scale category but is contested by a funded leader (Profound, $1B valuation).
 
 ## Sourcing rule
 
-Every quantitative claim in the HTML report carries a numbered source link; analytical numbers
-are tagged "est." inline. Research conducted June 11, 2026 via web search in this session.
+Every quantitative claim in the HTML carries a numbered source link; analytical numbers are
+tagged "est." inline. Research conducted June 2026 via web search in this session.

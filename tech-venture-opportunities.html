@@ -1000,6 +1000,731 @@ const DATA = { generated: "June 11, 2026", weights: { market: 1.5, moat: 1.5, di
       { title: "Best Grant Management Software for Nonprofits 2026 (landscape)", url: "https://submit.com/resources/blog/best-grant-management-software-for-nonprofits-2026/", pub: "Submit.com" }
     ]
   }
+,
+
+  /* ----------------------------------------------------------------- */
+  { id: "strcompliance",
+    name: "Short-Term Rental Compliance Tracker",
+    pitch: "A maintained, jurisdiction-by-jurisdiction system that keeps Airbnb/Vrbo operators legal — permits, registrations, occupancy-tax filings, and renewal deadlines — as cities crack down hard.",
+    category: "Compliance", moatLevel: "Solid", scaleCeiling: "Bootstrap → Venture-possible",
+    model: "Subscription", tamShort: "Niche-dependent", tamNum: 2, tamSourced: false,
+    timeToMarket: "2–4 months", startupCost: "<$2k",
+    problem: [
+      "Cities tightened short-term-rental rules sharply in 2025: emergency moratoriums and license freezes (Fullerton through 2027, Blue River) [3,4], California forcing platforms to share host data with localities, and New York letting counties run their own STR registries with quarterly reporting [1,2]. Operators now juggle permits, registrations, occupancy-tax filings, and renewals that differ by city and change constantly.",
+      "Customers: individual STR hosts with a few units and small property managers running portfolios across multiple jurisdictions. A single missed registration or tax filing can mean fines or losing the right to operate — willingness to pay is high relative to a software fee.",
+      "Today they track this in spreadsheets and dread; tax tools (Avalara MyLodgeTax) handle lodging tax but not the full permit/registration/renewal lifecycle [1]."
+    ],
+    product: [
+      "Pick STR-heavy markets and build a maintained dataset of each jurisdiction's STR rules (permit type, caps, registration cadence, tax obligations, renewal windows). Operators add their properties and get a single dashboard of what's required where, deadline reminders, document storage, and AI monitoring that flags when a city changes its rules.",
+      "Differentiation: not a tax filer and not a generic reminder app — the value is the **proprietary, continuously-updated STR regulatory dataset** that tells an operator what they're subject to in each market (the thing they can't assemble themselves). That dataset is the moat and the wedge.",
+      "AI makes building and watching rules across hundreds of cracking-down municipalities feasible for one person — previously a research-firm job."
+    ],
+    buildStack: [
+      "**Stack:** Airtable/Supabase for the rules dataset + operator properties; AI extraction/monitoring (LLM + scraping of municipal sites/ordinances) to build and watch rules; reminders via email/SMS; dashboard on a low-code tool; Stripe.",
+      "**Non-technical path:** the differentiator is research and data upkeep (founder-legible), wrapped in a simple CRUD app buildable with AI assistance. No ML training required.",
+      "Start with 5–10 high-pain markets (mountain towns, beach metros, big cities) and expand city coverage as the growth lever."
+    ],
+    moat: [
+      "**Proprietary regulatory dataset:** assembling and maintaining 'what does an STR in this city need, and when' across fast-changing jurisdictions is hard, ongoing work a copycat can't quickly match [1,2].",
+      "**System-of-record switching costs:** once an operator's properties, documents, and deadline history live in the tool, leaving risks the exact fines/lapses they bought it to avoid — low churn.",
+      "**Expandable:** add tax-filing-as-a-service and PM-portfolio features for higher ACV. Honest cap: Avalara or a PM-software incumbent could extend into this; staying STR-regulation-deep is the defense — hence Solid, with venture upside if you own the category."
+    ],
+    market: { rows: [
+      { label: "TAM", value: "Niche-dependent (est.)", why: "Millions of US STR units; even a slice at $15–60/mo per operator plus managed-filing tiers is sizable (est.)." },
+      { label: "SAM", value: "$50–200M (est.)", why: "Multi-jurisdiction hosts and small PMs needing managed compliance across cracking-down markets (est.)." },
+      { label: "SOM", value: "$1–6M ARR (est.)", why: "Low-tens-of-thousands of operators over 3–4 years; high retention given the fine/shutdown risk (est.)." }
+    ], note: "Bootstrap-to-mid by default; venture-possible if the dataset expands nationally and adds tax-filing-as-a-service. Regulatory criticality drives pricing power and low churn." },
+    whyNow: [
+      "2025 was the year STR enforcement got teeth: moratoriums, license freezes, platform data-sharing mandates, and new county registries [1,2,3,4]. Operators went from 'mostly ignored' to 'actively policed' — a sharp, current demand trigger.",
+      "AI finally makes it feasible for a small team to assemble and continuously monitor municipal STR rules at scale; cities use listing-scraping enforcement now [1], so operators urgently need their own compliance source of truth."
+    ],
+    businessModel: [
+      "Per-property/operator subscription ($15–60/mo by unit count/markets) + a managed tier where you handle occupancy-tax filings and renewals for higher ACV. 75%+ margin on software.",
+      "Path: own a handful of high-pain markets → expand city coverage → add managed filing → small-PM portfolios. $1–3M ARR realistic solo; venture-scale if it becomes the national STR compliance system.",
+      "Low capital: data work funded by early revenue; pure software, no licensing/inventory."
+    ],
+    competitors: [
+      { name: "Avalara MyLodgeTax", what: "Lodging/occupancy tax filing for STRs [1]", win: "Handles tax, not the full permit/registration/renewal lifecycle; integrate or out-scope on the compliance side they don't own." },
+      { name: "PM platforms (Guesty, Hostaway)", what: "STR operations/booking management", win: "Operations-focused; compliance is an afterthought — a dedicated regulatory dataset + workflow beats a bolt-on." },
+      { name: "Spreadsheets + city websites", what: "The real status quo for most hosts", win: "Misses rule changes and deadlines as cities crack down [1,2]; automated discovery + reminders is an obvious upgrade." }
+    ],
+    gtm: [
+      "First customers: hosts and small PMs in cracking-down markets via STR host communities (Facebook groups, BiggerPockets, local host alliances) and a free 'is your STR compliant in [city]?' check — your dataset as the lead magnet.",
+      "Expand market-by-market where new rules create acute, dated pain [2]."
+    ],
+    risks: [
+      "**Data maintenance burden:** municipal rules change constantly; the moat decays without upkeep (but that cost deters copycats). Budget for AI monitoring + spot human checks.",
+      "**Market volatility:** aggressive bans could shrink the STR base in some cities (though they increase compliance pain for those who remain).",
+      "**Incumbent extension:** Avalara/PM platforms could add permit tracking; defend with regulation depth and operator trust.",
+      "**What must be true:** enough multi-jurisdiction operators with real fine risk and $15–60/mo willingness, and you can keep the dataset current."
+    ],
+    scores: {
+      market: { score: 6, why: "Large STR base but per-operator ACV is modest; managed-filing and PM tiers add headroom." },
+      moat: { score: 7, why: "Maintained STR regulatory dataset + system-of-record lock-in is among the more durable solo moats." },
+      differentiation: { score: 6, why: "Distinct from tax-only tools and ops platforms by owning the full compliance lifecycle; matchable by a motivated incumbent." },
+      feasibility: { score: 8, why: "Dataset + CRUD + reminders; the work is research, ideal for a non-technical founder." },
+      timing: { score: 8, why: "2025 enforcement wave (moratoriums, data-sharing, registries) is a sharp, current trigger [1,2,3,4]." },
+      founder: { score: 8, why: "Cold-startable via host communities and the dataset-as-content; no insider edge." }
+    },
+    bearCase: "Cities ban STRs outright in your best markets, shrinking the base faster than compliance demand grows; Avalara extends MyLodgeTax into permits; and rule upkeep across thousands of jurisdictions overwhelms a solo founder. You're left maintaining a dataset for a few thousand low-ACV hosts. Mitigant: focus on high-value markets, add managed filing, and expand coverage as the moat.",
+    sources: [
+      { title: "A Year of Change for Short-Term Rentals: 2025 Regulation Trends & 2026 Outlook", url: "https://www.avalara.com/mylodgetax/en/blog/2026/01/a-year-of-change-for-short-term-rentals-2025-regulation-trends-and-2026-outlook.html", pub: "Avalara MyLodgeTax" },
+      { title: "Year-end 2025 state short-term rental bills and what's ahead in 2026", url: "https://www.rentresponsibly.org/year-end-2025-state-short-term-rental-bills-and-whats-ahead-in-2026/", pub: "Rent Responsibly" },
+      { title: "Blue River freezes new short-term rental licenses amid 'emergency' compliance concerns", url: "https://www.summitdaily.com/news/blue-river-freezes-new-short-term-rental-licenses-and-renewals-amid-emergency-compliance-concerns/", pub: "Summit Daily" },
+      { title: "Fullerton Implements Moratorium on Short-Term Rentals until 2027", url: "https://fullertonobserver.com/2025/12/29/fullerton-implements-moratorium-on-short-term-rentals-until-2027/", pub: "Fullerton Observer" }
+    ]
+  },
+
+  /* ----------------------------------------------------------------- */
+  { id: "coitracking",
+    name: "COI Tracking for the Underserved SMB",
+    pitch: "AI-powered certificate-of-insurance tracking and vendor compliance for the small GCs, property managers, and franchisors that enterprise COI tools won't touch.",
+    category: "Insurance & Risk", moatLevel: "Solid", scaleCeiling: "Bootstrap → Mid",
+    model: "Subscription", tamShort: "8 funded incumbents", tamNum: 3, tamSourced: true,
+    timeToMarket: "3–5 months", startupCost: "$1–4k",
+    problem: [
+      "Any business that hires vendors/subcontractors must collect and verify Certificates of Insurance (COIs), confirm coverage types/limits meet contract requirements, and chase renewals — or carry the liability when an uninsured vendor causes a loss. Done manually it's a PDF-and-email slog, and compliance rates sit at 60–70% [2].",
+      "Customers: small general contractors, property managers, franchisors, venues, and facilities teams. They have real liability exposure but are too small for enterprise tools — myCOI, for instance, requires a minimum of 200 incoming certificates [1].",
+      "The market is validated (8+ funded COI platforms exist [1]) yet structurally skewed to mid-market and enterprise, leaving the long tail of small vendor-managers on spreadsheets."
+    ],
+    product: [
+      "Upload or forward COIs; AI extracts coverage types, limits, dates, and additional-insured/endorsement status, checks them against the customer's requirement templates, stores them, and auto-chases vendors before expiration. A vendor self-service portal collects compliant certs directly.",
+      "Differentiation: priced and scoped for the small vendor-manager (no 200-cert minimum [1]), with AI extraction making per-cert cost trivial so you can serve customers incumbents ignore. Optionally verify against live policy data where available (the emerging standard [2]).",
+      "AI document extraction is exactly the capability that makes serving small accounts economically viable for the first time."
+    ],
+    buildStack: [
+      "**Stack:** LLM + OCR for COI data extraction (Acord-form parsing), a no-code DB (Supabase/Airtable) for requirements + vendor records, email automation for renewal chasing, a simple vendor upload portal, Stripe. Standard web-app tooling.",
+      "**Non-technical path:** mostly LLM extraction + CRUD + reminders, buildable with AI coding help; the value is accurate parsing and clean requirement templates, not novel ML.",
+      "COGS is extraction tokens (cents per cert); price per active vendor or per cert volume."
+    ],
+    moat: [
+      "**Workflow lock-in / switching costs:** once a customer's vendor list, requirement templates, COI history, and audit trail live in the tool, switching means re-collecting certs from every vendor — sticky, liability-driven retention.",
+      "**Vendor-network data:** as the same insured vendors recur across customers, accumulated cert data speeds verification and could become a network asset over time.",
+      "**Honest cap:** 8+ funded incumbents exist [1] and live-policy verification (Certificial) is raising the bar [2]; defensibility is the SMB-segment focus + workflow + extraction quality, not unique tech — hence Solid."
+    ],
+    market: { rows: [
+      { label: "TAM", value: "8+ funded incumbents [1]", why: "A validated category (Billy, Jones, myCOI, TrustLayer, Certificial, etc.) signals large spend on vendor-insurance compliance [1]." },
+      { label: "SAM", value: "$100–400M (est.)", why: "Small GCs/PMs/franchisors below incumbents' minimums, at $50–300/mo (est.)." },
+      { label: "SOM", value: "$1–8M ARR (est.)", why: "Low-thousands of small vendor-managers over 3–4 years; high retention (est.)." }
+    ], note: "Bootstrap-to-mid: recurring, sticky, liability-driven SaaS with a clear underserved segment. The 200-cert minimum at incumbents like myCOI [1] is the explicit gap to wedge into." },
+    whyNow: [
+      "AI document extraction (2025) made parsing messy COIs/Acord forms cheap and accurate enough to serve small accounts profitably — the economic barrier that kept incumbents upmarket [1].",
+      "Rising liability scrutiny and live-policy verification (compliance moving from 60-70% to ~90% with better tooling [2]) make 'good enough' manual tracking increasingly unacceptable, pulling small vendor-managers toward software."
+    ],
+    businessModel: [
+      "Per-active-vendor or tiered subscription ($50–300/mo) + premium verification/audit-report attach. 75%+ margin (extraction is the COGS).",
+      "Path: land small GCs/PMs via the 'no minimum, AI-fast' wedge → expand to franchisors/facilities → vendor-network features. $1–3M ARR realistic solo; mid-figures with a small team.",
+      "Low capital: pure software, self-serve onboarding, minimal support."
+    ],
+    competitors: [
+      { name: "myCOI / SmartCompliance", what: "Full-service COI tracking/outsourcing (200+ cert minimum) [1]", win: "Built for mid-market/enterprise volume; the sub-200-cert long tail is unserved and is your wedge." },
+      { name: "Certificial / TrustLayer", what: "Live-policy verification at scale [1,2]", win: "Strong tech but enterprise-oriented; serve the small accounts they don't prioritize, on price and simplicity." },
+      { name: "Spreadsheets + email", what: "The real status quo for small vendor-managers", win: "60-70% compliance and constant chasing [2]; AI extraction + auto-chase is an obvious upgrade." }
+    ],
+    gtm: [
+      "First customers: small GCs and property managers via construction/PM communities and a free 'forward us a COI → see if it's compliant' demo that shows extraction instantly.",
+      "Channel: bookkeepers/insurance agents serving small contractors, and trade associations, for referrals."
+    ],
+    risks: [
+      "**Incumbent down-market move:** a funded player could drop minimums and target SMBs [1]; defend with focus, price, and onboarding simplicity.",
+      "**Verification depth:** static-PDF tracking is weaker than live-policy verification [2]; partner for live data or be clear about scope.",
+      "**Liability framing:** customers rely on you to catch non-compliance; accuracy and clear disclaimers matter.",
+      "**What must be true:** small vendor-managers will pay $50–300/mo for automated tracking, and AI extraction stays accurate on messy real-world COIs."
+    ],
+    scores: {
+      market: { score: 7, why: "Validated by 8+ funded incumbents [1]; large vendor-compliance spend, bounded by per-account ACV." },
+      moat: { score: 7, why: "Workflow/liability switching costs + extraction quality + a path to vendor-network data; capped by strong incumbents." },
+      differentiation: { score: 6, why: "SMB-segment focus and AI-fast onboarding differentiate within a crowded but upmarket-skewed field." },
+      feasibility: { score: 7, why: "LLM extraction + CRUD + reminders + a vendor portal; buildable solo with AI help." },
+      timing: { score: 7, why: "AI extraction made small-account economics work; liability/verification expectations rising [1,2]." },
+      founder: { score: 8, why: "Cold-startable via contractor/PM communities and agent referrals; no insider edge." }
+    },
+    bearCase: "A funded incumbent drops its minimums and uses live-policy verification to serve SMBs better than static-PDF tracking, commoditizing extraction to zero. You're stuck competing on price in a category with eight funded players. Mitigant: own the small-segment relationship and onboarding, and build toward vendor-network data.",
+    sources: [
+      { title: "We Compared 7 Best COI Tracking Software (landscape; myCOI 200-cert minimum)", url: "https://www.certificial.com/blog-post/we-compared-7-best-coi-tracking-software-in-depth-feedback-and-review", pub: "Certificial" },
+      { title: "Certificial — live policy verification (60-70% → ~90% compliance)", url: "https://www.certificial.com/", pub: "Certificial" },
+      { title: "How COI Verification & Tracking Helps Mitigate Construction Risks", url: "https://getbuilt.com/blog/how-coi-verification-tracking-helps-to-mitigate-construction-risks/", pub: "Built" },
+      { title: "Best COI Tracking Software for Construction 2026 (8 platforms)", url: "https://billyforinsurance.com/resources/resources-best-coi-tracking-software-2026/", pub: "Billy" }
+    ]
+  },
+
+  /* ----------------------------------------------------------------- */
+  { id: "leaseabstract",
+    name: "Lease Abstraction & CAM Tracker for Small CRE",
+    pitch: "AI that turns commercial leases into structured data, tracks critical dates, and runs CAM reconciliations — for the small landlords and property managers priced out of enterprise CRE software.",
+    category: "PropTech", moatLevel: "Solid", scaleCeiling: "Bootstrap → Mid",
+    model: "Subscription", tamShort: "CRE admin (est.)", tamNum: 3, tamSourced: false,
+    timeToMarket: "3–5 months", startupCost: "$1–4k",
+    problem: [
+      "Commercial leases bury critical terms — renewal options, notice windows, escalations, CAM clauses, caps — across dozens of pages. Missing a notice date or botching a year-end CAM reconciliation (due within 30–90 days of fiscal year-end [4]) costs landlords real money. Manual abstraction runs 4–6 hours per lease [2].",
+      "Customers: small commercial landlords and property managers with handfuls to dozens of leases — too small for enterprise lease-administration suites, stuck in spreadsheets and Word docs.",
+      "AI lease abstraction now hits 90–97% accuracy and cuts abstraction to under 15 minutes [2] — but the polished tools target enterprise; the small-CRE segment is underserved [1]."
+    ],
+    product: [
+      "Upload leases; AI extracts key terms into structured records, surfaces and reminds on critical dates (renewals, notices, expirations), and runs CAM reconciliations (estimated vs. actual, pro-rata shares, caps) with exportable tenant statements. A clean dashboard replaces the spreadsheet.",
+      "Differentiation: built for small landlords/PMs — affordable, simple, no enterprise implementation — versus suites priced and scoped for institutional portfolios [1]. The wedge is AI abstraction + CAM in one lightweight tool.",
+      "AI document extraction crossing the accuracy threshold (90-97% [2]) is what makes this newly viable for a solo founder to build."
+    ],
+    buildStack: [
+      "**Stack:** LLM + OCR for lease extraction, a no-code DB for lease/term records, a CAM calculation module (spreadsheet-like logic), reminders, exports; Stripe. QuickBooks integration optional later [2].",
+      "**Non-technical path:** extraction + CRUD + a reconciliation calculator, buildable with AI coding help; the value is accurate clause extraction and correct CAM math, not deep engineering.",
+      "COGS is extraction tokens; price per lease or per portfolio tier."
+    ],
+    moat: [
+      "**Proprietary structured data + system-of-record:** once a landlord's leases, abstracted terms, critical dates, and CAM history live in the tool, it becomes the source of truth — switching means re-abstracting everything.",
+      "**Switching costs from criticality:** missed dates and CAM errors cost money, so retention is high once trusted.",
+      "**Honest cap:** AI abstraction is increasingly available and incumbents serve enterprise [1,2]; defensibility is the small-CRE focus + data lock-in + CAM depth, not unique tech — hence Solid."
+    ],
+    market: { rows: [
+      { label: "TAM", value: "CRE lease admin (est.)", why: "Lease administration + abstraction services/software across commercial real estate is a large, recurring spend (est.)." },
+      { label: "SAM", value: "$100–400M (est.)", why: "Small landlords/PMs with commercial leases, at $50–300/mo (est.)." },
+      { label: "SOM", value: "$1–8M ARR (est.)", why: "Low-thousands of small CRE operators over 3–4 years (est.)." }
+    ], note: "Bootstrap-to-mid: sticky, recurring, decent-ACV PropTech for an underserved segment. Expansion to residential CAM/NNN, brokerage, and portfolio analytics adds headroom." },
+    whyNow: [
+      "AI lease abstraction just crossed the usefulness threshold (90-97% accuracy, 4-6 hrs → <15 min [2]), making it economical to serve small portfolios that could never justify manual abstraction or enterprise tools.",
+      "CRE pressure (vacancies, expense scrutiny) makes accurate CAM recovery and never missing a renewal date more valuable, pulling small operators toward better tooling [4]."
+    ],
+    businessModel: [
+      "Per-lease or portfolio-tier subscription ($50–300/mo) + per-abstraction credits for bulk onboarding. 75%+ margin.",
+      "Path: land small landlords/PMs via the AI-abstraction wedge → expand into CAM-recovery audits, portfolio analytics, accounting integrations [2]. $1–3M ARR realistic solo; more with a team.",
+      "Low capital: pure software; data work is per-customer and revenue-funded."
+    ],
+    competitors: [
+      { name: "Enterprise lease admin (MRI, Visual Lease, Nakisa)", what: "Full lease administration for institutional portfolios [1,2]", win: "Expensive, implementation-heavy; the small-CRE segment needs affordable, instant AI abstraction." },
+      { name: "Zedly AI / emerging AI abstraction tools", what: "AI CAM/lease extraction [1]", win: "Newer entrants validate the approach; win on small-CRE focus, CAM depth, and simplicity." },
+      { name: "Spreadsheets + Word leases", what: "The real status quo for small landlords", win: "4-6 hrs/lease and missed dates [2]; AI abstraction + critical-date reminders is a clear upgrade." }
+    ],
+    gtm: [
+      "First customers: small commercial landlords and PMs via CRE/landlord communities (BiggerPockets commercial, local CCIM chapters) and a free 'abstract one lease in minutes' demo.",
+      "Channel: commercial brokers and bookkeepers serving small landlords, for referrals."
+    ],
+    risks: [
+      "**Abstraction accuracy/liability:** a missed clause or wrong CAM figure costs the customer money; needs easy human review and clear scope.",
+      "**Incumbent down-market move + commoditizing AI:** enterprise suites or new AI tools could target SMBs [1,2]; defend with focus and CAM depth.",
+      "**Segment willingness:** small landlords can be cheap; ACV depends on demonstrable money saved (recovered CAM, avoided missed renewals).",
+      "**What must be true:** small CRE operators pay $50–300/mo, and AI abstraction stays accurate on varied lease formats."
+    ],
+    scores: {
+      market: { score: 6, why: "Real, recurring CRE admin spend; bounded by the small-operator segment without expansion." },
+      moat: { score: 7, why: "Structured lease data + critical-date/CAM system-of-record creates strong, money-driven switching costs." },
+      differentiation: { score: 7, why: "Small-CRE-native AI abstraction + CAM in one tool is distinct from enterprise suites and generic abstraction." },
+      feasibility: { score: 7, why: "Extraction + CRUD + a CAM calculator; buildable solo with AI help, though CAM math needs care." },
+      timing: { score: 8, why: "AI abstraction just crossed the accuracy/speed threshold (90-97%, <15 min) [2]." },
+      founder: { score: 7, why: "Cold-startable via CRE communities; some domain credibility helps close." }
+    },
+    bearCase: "AI abstraction commoditizes and enterprise suites launch cheap SMB tiers, while small landlords decide spreadsheets are 'good enough' for a dozen leases. CAM edge cases generate support burden that erodes solo margins. Mitigant: own the small-CRE relationship, lead on CAM-recovery ROI, and expand into analytics/accounting.",
+    sources: [
+      { title: "Best CAM Reconciliation Software for Commercial Landlords (small-landlord focus)", url: "https://zedly.ai/blog/best-cam-reconciliation-software-for-commercial-landlords", pub: "Zedly AI" },
+      { title: "Best AI Lease Abstraction Software 2026 (90-97% accuracy, 4-6 hrs → <15 min)", url: "https://www.theaiconsultingnetwork.com/blog/best-ai-lease-abstraction-software-2026-comparison", pub: "The AI Consulting Network" },
+      { title: "Lease Abstraction | Lease Administration | CAM Reconciliation", url: "https://www.rebolease.com/", pub: "Rebolease" },
+      { title: "CAM Reconciliation Accounting Best Practices (30-90 day deadlines)", url: "https://www.gsquaredcfo.com/blog/cam-reconciliation-accounting", pub: "GSquared CFO" }
+    ]
+  },
+
+  /* ----------------------------------------------------------------- */
+  { id: "paytransparency",
+    name: "Pay-Transparency & Posting Compliance for Employers",
+    pitch: "A tool that keeps multi-state employers' job postings legal — salary ranges, required disclosures, and posting rules — as 18+ states roll out pay-transparency laws with five-figure penalties.",
+    category: "HR & Compliance", moatLevel: "Moderate", scaleCeiling: "Bootstrap → Mid",
+    model: "Subscription", tamShort: "18 states + DC", tamNum: 4, tamSourced: true,
+    timeToMarket: "2–4 months", startupCost: "<$2k",
+    problem: [
+      "18 states plus DC now have pay-transparency laws, most requiring salary ranges in job postings, with new ones landing through 2025–2027 (New Jersey June 2025, Massachusetts Oct 2025, Maine Jan 2026, Illinois, Delaware 2027) [1,2,3]. Rules differ by state on thresholds, what must be disclosed, and remote-role applicability — and penalties run from $100 to $250,000 per violation [3].",
+      "Customers: SMB and mid-market employers, recruiters, and staffing agencies hiring across states — especially for remote roles, where the applicable state is wherever the work can be performed [1]. Most have no system to ensure each posting meets each state's rules.",
+      "Today this is handled (badly) by HR generalists reading law-firm blogs; a missed range on a remote posting is a real, penalized violation [3]."
+    ],
+    product: [
+      "Paste or connect job postings; the tool checks each against the applicable state(s)' pay-transparency and posting rules, flags missing salary ranges/benefits disclosures, suggests compliant language, and maintains an audit log. Monitors law changes and alerts when a state's rules shift.",
+      "Differentiation: a focused, always-current **multi-state posting-compliance checker** versus generic HR suites that bury this in features, and versus static law-firm blog posts. The recurring 'every posting compliant in every state' promise is the product.",
+      "AI makes monitoring 18+ evolving statutes and checking postings against them maintainable by a tiny team."
+    ],
+    buildStack: [
+      "**Stack:** an LLM + a maintained rules dataset (each state's posting requirements/thresholds) to check postings and suggest fixes; a browser extension or ATS integration for in-workflow checks; alerts; Stripe.",
+      "**Non-technical path:** the moat-work is the legal rules dataset and update process (research-driven, founder-legible); the app is a checker + alerts, buildable with AI assistance. No ML training.",
+      "Low COGS; ongoing cost is maintaining the rules dataset."
+    ],
+    moat: [
+      "**Maintained multi-state rules dataset:** keeping current across 18+ evolving laws (thresholds, remote applicability, penalties) is real ongoing work a static competitor doesn't do [1,2,3].",
+      "**Workflow embed:** an ATS/browser-extension check used on every posting, plus audit logs, creates habit and switching cost for a penalty-driven purchase.",
+      "**Honest cap:** ATS/HR incumbents and job boards could add a posting-compliance check; the rules are public. Defensibility is dataset upkeep + workflow habit + a sharper wedge than generic HR tools — hence Moderate."
+    ],
+    market: { rows: [
+      { label: "TAM", value: "18 states + DC [1,3]", why: "Every multi-state employer/recruiter posting roles is exposed; penalties to $250k/violation drive willingness to pay [3]." },
+      { label: "SAM", value: "$50–250M (est.)", why: "SMB/mid-market multi-state employers and staffing agencies at $20–100/mo (est.)." },
+      { label: "SOM", value: "$1–6M ARR (est.)", why: "Thousands of employers/recruiters via self-serve + agency channels over 3–4 years (est.)." }
+    ], note: "Bootstrap-to-mid: high-volume, penalty-driven compliance SaaS. Contested risk is ATS bundling; the wedge is being the always-current, posting-specific authority across states." },
+    whyNow: [
+      "The pay-transparency patchwork hit critical mass in 2025–26 (18 states + DC, several effective 2025/2026, penalties up to $250k) [1,2,3], turning compliant postings from optional to mandatory — and the remote-work rule means even single-state employers are exposed when hiring remotely [1].",
+      "AI makes continuous multi-statute monitoring and posting-by-posting checks maintainable by a tiny team; enforcement and employee awareness are rising [3]."
+    ],
+    businessModel: [
+      "Subscription ($20–100/mo by hiring volume) + agency/ATS tiers + audit-log/reporting add-on. 80%+ margin; volume game.",
+      "Path: self-serve via SEO ('salary range requirement [state]') and recruiter communities → ATS-marketplace integrations (Greenhouse/Lever) for distribution → staffing-agency tiers. $1–3M ARR plausible solo; mid-figures via ATS distribution.",
+      "Low capital: pure software, self-serve."
+    ],
+    competitors: [
+      { name: "ATS / HRIS suites (Greenhouse, Rippling, BambooHR)", what: "Hiring platforms that could add posting checks", win: "Compliance is a feature buried in big suites; a focused, always-current checker (and a partner via their marketplaces) wins on depth and recency." },
+      { name: "GovDocs / poster-compliance vendors", what: "Labor-law posting/notice compliance [3]", win: "Oriented to physical postings/notices; job-posting pay-range checking across states is a distinct, newer need." },
+      { name: "Law-firm blogs + manual review", what: "The real status quo for most employers", win: "Static and error-prone; an automated, monitored checker is the obvious upgrade for a penalized task." }
+    ],
+    gtm: [
+      "First customers: recruiters and SMB HR teams via HR/recruiting communities and a free 'is this job posting compliant in [states]?' checker as the lead magnet.",
+      "Channel: ATS marketplaces and staffing-agency networks for distribution at scale."
+    ],
+    risks: [
+      "**ATS bundling:** Greenhouse/Lever/Rippling could add a built-in check; defend with multi-state depth, recency, and being ATS-agnostic.",
+      "**Legal accuracy/liability:** wrong guidance creates exposure; needs legal-reviewed rules and clear disclaimers.",
+      "**Low ACV:** requires volume/distribution to matter — an SEO/integration game.",
+      "**What must be true:** employers/recruiters pay a small recurring fee for posting compliance, and you win distribution before ATS vendors bundle it."
+    ],
+    scores: {
+      market: { score: 7, why: "Every multi-state employer/recruiter is exposed; penalty-driven WTP, bounded by low ACV [3]." },
+      moat: { score: 5, why: "Rules-dataset upkeep + workflow habit give modest defense; ATS vendors could bundle and rules are public." },
+      differentiation: { score: 5, why: "Focused, always-current posting checker differentiates from suites and blogs, but is matchable." },
+      feasibility: { score: 8, why: "Rules dataset + checker + alerts; very buildable solo, low capital." },
+      timing: { score: 8, why: "18 states + DC, several 2025/2026 effective dates, penalties to $250k, remote-role exposure [1,2,3]." },
+      founder: { score: 8, why: "Cold-startable via SEO and recruiter communities; no insider edge." }
+    },
+    bearCase: "Greenhouse, Lever, and Rippling each ship a built-in pay-range compliance check, eliminating the need for a standalone tool, while free law-firm trackers keep employers comfortable. You can't win the SEO/integration war at $20–100/mo. Mitigant: ATS-agnostic distribution, multi-state depth, and a staffing-agency wedge.",
+    sources: [
+      { title: "2026 Pay Transparency Laws by State", url: "https://www.paycor.com/resource-center/articles/pay-transparency-laws-by-state/", pub: "Paycor" },
+      { title: "Navigating 2026: Pay Transparency Laws and Employer Obligations", url: "https://www.jacksonlewis.com/insights/navigating-2026-pay-transparency-laws-and-employer-obligations", pub: "Jackson Lewis" },
+      { title: "Several States Enact Pay Transparency Laws — penalties $100 to $250,000", url: "https://natlawreview.com/article/several-states-enact-pay-transparency-laws-what-employers-need-know-2026", pub: "National Law Review" }
+    ]
+  },
+
+  /* ----------------------------------------------------------------- */
+  { id: "riamarketing",
+    name: "SEC Marketing-Rule Compliance for RIAs",
+    pitch: "AI pre-review of advertising and social posts plus required communications archiving for the ~15,900 registered investment advisers under the SEC Marketing Rule and active exams.",
+    category: "RegTech / Fintech", moatLevel: "Solid", scaleCeiling: "Bootstrap → Mid",
+    model: "Subscription", tamShort: "~15,900 RIAs", tamNum: 4, tamSourced: true,
+    timeToMarket: "3–5 months", startupCost: "$2–5k",
+    problem: [
+      "Registered investment advisers (RIAs) operate under the SEC Marketing Rule (206(4)-1, fully effective Nov 2022) governing testimonials, endorsements, performance claims, and third-party ratings — and must archive business communications (email, social, messaging) for five years under Rule 204-2 [1]. The SEC keeps issuing risk alerts and exam observations on Marketing-Rule compliance [3].",
+      "Customers: the ~15,900 RIAs in the US [2], especially the many small/solo advisory firms without a dedicated compliance team. Every ad, LinkedIn post, and newsletter is potentially a regulated communication that must be reviewed and retained.",
+      "Enterprise archiving incumbents (Smarsh, Global Relay) serve big firms; small RIAs are stuck cobbling together manual review and ad-hoc archiving — and exams/fines are real [1,3]."
+    ],
+    product: [
+      "AI pre-reviews marketing content (ads, social posts, newsletters, website copy) against Marketing-Rule requirements — flagging prohibited testimonials, unsubstantiated performance claims, missing disclosures — and routes for compliance approval. Plus connected, tamper-evident archiving of email/social/messaging to meet the 5-year books-and-records rule [1].",
+      "Differentiation: a small-RIA-native combo of AI marketing review + archiving, versus enterprise archiving suites scoped and priced for large firms. The wedge is making compliant marketing easy for the solo/small advisor.",
+      "AI is now good enough to flag Marketing-Rule issues in plain content with citations — the capability that makes affordable pre-review feasible."
+    ],
+    buildStack: [
+      "**Stack:** LLM for content review against an encoded rule checklist; social/email API connectors for capture + archiving (immutable storage in S3-style buckets with retention); review/approval workflow; Stripe.",
+      "**Non-technical path:** the value is the encoded Marketing-Rule checklist + clean review workflow + reliable archiving; buildable with AI coding help. Archiving integrity (WORM-style retention) needs care but is configuration, not research.",
+      "COGS is storage + LLM tokens; price per advisor/seat."
+    ],
+    moat: [
+      "**Regulatory + records lock-in:** five-year retention means an RIA's archive lives in your system; switching risks their books-and-records compliance — very sticky [1].",
+      "**Compliance trust + workflow:** an exam-survivable review/approval trail and a clean track record compound credibility in a trust-driven, regulated buyer.",
+      "**Honest cap:** enterprise incumbents (Smarsh, Global Relay) and RIA-compliance consultants exist; the rules are public. Defensibility is the small-RIA focus + archiving lock-in + workflow, not unique tech — hence Solid."
+    ],
+    market: { rows: [
+      { label: "TAM", value: "~15,900 RIAs [2]", why: "Plus thousands of state-registered advisers and reps; high-value, high-WTP compliance buyers [2]." },
+      { label: "SAM", value: "$100–300M (est.)", why: "Small/solo RIAs needing marketing review + archiving at $100–500/mo (est.)." },
+      { label: "SOM", value: "$1–6M ARR (est.)", why: "Low-thousands of small RIAs over 3–4 years; very low churn (records lock-in) (est.)." }
+    ], note: "Bootstrap-to-mid: niche but high-value, sticky, regulation-driven SaaS. Expansion to broker-dealer reps, state-registered advisers, and adjacent comms-compliance adds headroom." },
+    whyNow: [
+      "The Marketing Rule is now in active enforcement: the SEC keeps publishing risk alerts and Marketing-Rule exam observations (through late 2025) and lists adviser marketing among ongoing exam priorities [3] — sustained, current pressure on a doubled population of RIAs [2].",
+      "AI can now reliably pre-review marketing content for rule issues, and social/newsletter marketing by advisors keeps growing — expanding the surface that must be reviewed and archived [1]."
+    ],
+    businessModel: [
+      "Per-advisor/seat subscription ($100–500/mo by firm size, marketing volume, archiving needs). 70-75% margin (storage + tokens are COGS).",
+      "Path: land solo/small RIAs via compliance-consultant referrals and RIA communities → expand archiving scope (messaging apps, texts) → move upmarket to small ensembles. $1–3M ARR realistic solo; more with a team.",
+      "Low-ish capital; archiving infra and a compliance-savvy advisor early help credibility."
+    ],
+    competitors: [
+      { name: "Smarsh / Global Relay", what: "Enterprise communications archiving/compliance [1]", win: "Built and priced for large firms; small RIAs need affordable, all-in marketing review + archiving with simple onboarding." },
+      { name: "RIA compliance consultants", what: "Outsourced human compliance review", win: "Expensive and slow; AI pre-review + self-serve archiving is faster and cheaper, and consultants can be a referral channel." },
+      { name: "Manual review + ad-hoc archiving", what: "The status quo for many small RIAs", win: "Error-prone and exam-risky; an integrated, monitored solution is the obvious upgrade [1,3]." }
+    ],
+    gtm: [
+      "First customers: solo/small RIAs via RIA communities (XYPN, advisor Twitter/LinkedIn), compliance-consultant referrals, and a free 'is this post Marketing-Rule compliant?' checker.",
+      "Channel: outsourced-compliance firms and RIA custodians/networks that serve small advisors."
+    ],
+    risks: [
+      "**Archiving integrity bar:** records must be tamper-evident and retrievable for exams; getting this wrong is fatal to trust — invest in it from day one.",
+      "**Incumbent down-market move:** Smarsh/Global Relay could target small RIAs; defend with focus, price, and the marketing-review layer they underweight.",
+      "**Trust/credibility:** regulated buyers vet vendors hard; needs compliance expertise and references early.",
+      "**What must be true:** small RIAs will pay $100–500/mo for combined review + archiving, and your archiving is genuinely exam-grade."
+    ],
+    scores: {
+      market: { score: 6, why: "Defined ~15,900-RIA population [2] is niche but high-value and high-WTP; expansion to reps/state advisers adds room." },
+      moat: { score: 7, why: "Five-year records lock-in + exam-survivable workflow + compliance trust create strong, sticky defensibility." },
+      differentiation: { score: 7, why: "Small-RIA-native marketing review + archiving combo is distinct from enterprise archivers and human consultants." },
+      feasibility: { score: 7, why: "AI review + archiving + workflow is buildable solo with AI help; archiving integrity needs care." },
+      timing: { score: 7, why: "Active SEC Marketing-Rule exams and risk alerts through 2025 on a doubled RIA population [2,3]." },
+      founder: { score: 6, why: "Regulated, trust-driven buyer; benefits from compliance credibility and RIA-network access — a real but surmountable constraint." }
+    },
+    bearCase: "Smarsh or Global Relay launch a cheap small-RIA tier with both archiving and AI review, custodians bundle compliance tooling for advisors on their platform, and small RIAs keep leaning on human consultants for the judgment calls. Archiving integrity proves costly to guarantee solo. Mitigant: own the small-RIA relationship via consultant channels and lead on the marketing-review layer incumbents underbuild.",
+    sources: [
+      { title: "RIA Compliance Requirements and SEC Rules (Marketing Rule, 5-year archiving)", url: "https://www.smarsh.com/blog/thought-leadership/ria-communications-compliance-requirements/", pub: "Smarsh" },
+      { title: "SEC Investment Adviser Statistics (~15,900 RIAs)", url: "https://www.sec.gov/data-research/statistics-data-visualizations/investment-adviser-statistics", pub: "SEC" },
+      { title: "SEC Issues New Compliance Observations on Marketing Rule (Dec 2025)", url: "https://www.alston.com/en/insights/publications/2025/12/sec-new-compliance-observations-marketing-rule", pub: "Alston & Bird" }
+    ]
+  },
+
+  /* ----------------------------------------------------------------- */
+  { id: "franchiseaudit",
+    name: "Franchise Brand-Standard Audit Platform",
+    pitch: "AI-assisted, photo-based brand-standard and operations audits for franchisors policing consistency across hundreds of locations — across 851,000 US franchise establishments.",
+    category: "Vertical Ops", moatLevel: "Solid", scaleCeiling: "Bootstrap → Mid",
+    model: "Subscription", tamShort: "851k establishments", tamNum: 4, tamSourced: true,
+    timeToMarket: "3–5 months", startupCost: "$2–5k",
+    problem: [
+      "Franchisors must enforce brand standards (cleanliness, signage, food handling, customer experience) across every franchisee location — or the brand erodes. US franchising spans ~851,000 establishments and is growing faster than the economy [1]. Audits today are clipboard-and-spreadsheet field visits or self-assessments that are inconsistent and slow.",
+      "Customers: franchisors and multi-unit operators (the brand/ops teams). They need consistent, evidence-based audits, corrective-action tracking, and visibility across locations — and they pay field reps to travel and inspect today.",
+      "Incumbents exist (FranchiseSoft, Operandio, Taqtics, Claromentis) but the space is fragmented and many tools are dated checklist apps without modern AI [2,3]."
+    ],
+    product: [
+      "Customizable brand-standard audit templates completed by field reps or franchisees on mobile, with photo/video evidence; AI scores submissions (e.g., flags a dirty storefront or missing signage from photos), auto-generates corrective actions, and dashboards consistency across all locations over time.",
+      "Differentiation: AI photo/vision scoring and trend analytics, versus dated checklist tools [2,3]; sell to a specific franchise vertical first (e.g., food, fitness, personal services — the fastest-growing segment [1]) for fit and word-of-mouth.",
+      "Multimodal AI scoring of audit photos is the new capability that turns a checklist app into an intelligence layer."
+    ],
+    buildStack: [
+      "**Stack:** a mobile-friendly forms/checklist app (no-code app builder or light framework), photo upload + multimodal LLM for scoring, corrective-action workflow, multi-location dashboards; Stripe.",
+      "**Non-technical path:** forms + photo capture + AI scoring + reporting, buildable with AI coding help; the value is great audit templates per vertical and useful analytics, not deep engineering.",
+      "COGS is image-AI tokens + storage; price per location/audit volume."
+    ],
+    moat: [
+      "**Multi-location audit data + workflow lock-in:** once a franchisor's standards, audit history, and corrective actions live in the tool, it's the system of record for brand compliance — switching is disruptive across the whole network.",
+      "**Cross-location/vertical data:** accumulated audit data per vertical benchmarks performance and improves AI scoring — an asset checklist apps lack.",
+      "**Honest cap:** several incumbents exist [2,3] and franchise-management suites could add audits; defensibility is AI scoring + vertical depth + workflow lock-in, not unique tech — hence Solid."
+    ],
+    market: { rows: [
+      { label: "TAM", value: "851k establishments [1]", why: "US franchise sector (~$936B output, growing 4-5%/yr [1]); franchisors are the buyer, paying per-location for oversight." },
+      { label: "SAM", value: "$100–400M (est.)", why: "Franchise brands and multi-unit operators needing audit/compliance tooling, at per-location pricing (est.)." },
+      { label: "SOM", value: "$1–8M ARR (est.)", why: "Dozens of franchise brands (hundreds of locations each) over 3–4 years (est.)." }
+    ], note: "Bootstrap-to-mid: per-location pricing across hundreds of units gives healthy ACV per brand. Win one vertical, then expand; expansion into training/task management adds headroom." },
+    whyNow: [
+      "Franchising is expanding faster than the economy (851k establishments, +2.5% units, fastest in personal services [1]), so brand-consistency-at-scale is a growing, funded pain.",
+      "Multimodal AI (2025) can now score audit photos/video for standard compliance — turning subjective field visits into consistent, evidence-based scoring, which dated incumbents don't do [2,3]."
+    ],
+    businessModel: [
+      "Per-location subscription (e.g., $5–25/location/mo) + base platform fee per brand. 75%+ margin (image-AI is the COGS).",
+      "Path: land one franchise vertical via a lighthouse brand → expand its franchise network and adjacent verticals → add task management/training. $100k ARR fast with one brand of a few hundred locations; $1–8M across brands.",
+      "Low capital; the sale is to brand/ops leaders with clear ROI (fewer field-visit miles, better consistency)."
+    ],
+    competitors: [
+      { name: "FranchiseSoft / BrandWide", what: "Franchise management suites with audit modules [2]", win: "Audits are a bolt-on in broad suites; AI photo scoring + analytics as a focused product wins on depth and UX." },
+      { name: "Operandio / Taqtics", what: "Multi-unit ops/brand-standard tools [2,3]", win: "Strong on tasks/checklists; differentiate on AI evidence scoring and cross-location benchmarking, and on a chosen vertical." },
+      { name: "Clipboards / spreadsheets / self-assessment", what: "The real status quo for many brands", win: "Inconsistent and slow; mobile + AI-scored, evidence-based audits are a clear upgrade." }
+    ],
+    gtm: [
+      "First customers: one franchise vertical via franchise expos, franchisor LinkedIn, and IFA-adjacent networks; offer a free audit-template build for a lighthouse brand.",
+      "Expand within that brand's franchisee base and to similar brands; partner with franchise consultants."
+    ],
+    risks: [
+      "**Incumbent/suite expansion:** franchise-management platforms could add AI audits; defend with vertical depth and superior scoring.",
+      "**AI scoring trust:** photo scoring must be reliable and explainable, with human override, to be trusted for franchisee accountability.",
+      "**Concentrated buyers:** losing a big brand hurts; mitigate with multiple brands and per-location stickiness.",
+      "**What must be true:** franchisors pay per-location for AI-scored audits, and multimodal scoring is reliable enough for accountability."
+    ],
+    scores: {
+      market: { score: 6, why: "Large, growing franchise sector [1]; per-location ACV is healthy but the buyer set (brands) is finite." },
+      moat: { score: 6, why: "Multi-location audit-data + workflow lock-in and AI scoring give solid defense; incumbents and suites cap it." },
+      differentiation: { score: 6, why: "AI photo scoring + vertical focus differentiate from dated checklist tools, though several players exist [2,3]." },
+      feasibility: { score: 7, why: "Mobile forms + photo AI + dashboards; buildable solo with AI help." },
+      timing: { score: 7, why: "Franchise growth + newly reliable multimodal AI scoring [1]." },
+      founder: { score: 7, why: "Cold-startable via franchise networks/expos; a lighthouse brand accelerates." }
+    },
+    bearCase: "Franchise-management suites (which own the franchisor relationship and data) add AI audit modules, and your standalone tool struggles to displace an incumbent already embedded in the brand's operations. AI photo scoring proves finicky enough that franchisees dispute results. Mitigant: own a vertical, lead decisively on scoring quality and benchmarking, and land lighthouse brands early.",
+    sources: [
+      { title: "IFA 2025 Economic Outlook: 851,000 establishments; franchising outpaces US economy", url: "https://www.franchise.org/2025/02/ifa-2025-economic-outlook-franchising-outpaces-u-s-economy/", pub: "International Franchise Association" },
+      { title: "Franchisee Audit & Compliance Software (incumbent landscape)", url: "https://franchisesoft.com/franchisee-audit/", pub: "FranchiseSoft" },
+      { title: "Franchise Brand Standards Checklist (audit components, incumbents)", url: "https://taqtics.co/restaurant-operations/franchise-brand-standards-checklist/", pub: "Taqtics" }
+    ]
+  },
+
+  /* ----------------------------------------------------------------- */
+  { id: "safetyosha",
+    name: "OSHA Recordkeeping & Incident Compliance for Field SMBs",
+    pitch: "Mobile incident capture that auto-classifies OSHA recordability and generates 300/300A/301 logs — the compliance depth even big safety apps skip — for small construction and field firms.",
+    category: "Field & Compliance", moatLevel: "Moderate", scaleCeiling: "Bootstrap → Mid",
+    model: "Subscription", tamShort: "EHS / field SMBs", tamNum: 4, tamSourced: false,
+    timeToMarket: "2–4 months", startupCost: "<$2k",
+    problem: [
+      "Employers in construction, oil & gas, manufacturing, and field services must log workplace injuries, determine OSHA recordability, and produce 300/300A/301 forms — a legally required, error-prone task. Even the dominant safety app (SafetyCulture, 75,000+ orgs) has no automated OSHA recordability classification or 300-log generation; managers do it manually outside the platform [1].",
+      "Customers: small-to-mid construction and field firms and their safety managers — too small for heavyweight EHS suites (VelocityEHS, Intelex), stuck doing OSHA recordkeeping in spreadsheets.",
+      "The specific, unglamorous gap — turning a field incident report into a correct OSHA log — is left open by both the big mobile app and the enterprise suites [1]."
+    ],
+    product: [
+      "Mobile, offline-capable incident capture from the jobsite; AI assists OSHA recordability classification (recordable vs. first-aid), auto-populates 300/300A/301 forms, tracks corrective actions, and stores everything for inspections. Plus toolbox-talk and training-attestation logging for a fuller compliance record.",
+      "Differentiation: lead with the **OSHA recordkeeping depth** the market leader explicitly lacks [1] — automated classification and form generation — packaged for small field firms rather than enterprise EHS.",
+      "AI-assisted recordability classification is the new capability that makes the hardest, most-skipped step easy and consistent."
+    ],
+    buildStack: [
+      "**Stack:** a mobile-friendly/offline forms app, an LLM + encoded OSHA recordability logic for classification, 300/300A/301 form generators (templated PDFs), corrective-action workflow; Stripe.",
+      "**Non-technical path:** forms + classification logic + form generation, buildable with AI coding help; the value is correct OSHA logic and a frictionless field UX, not deep engineering.",
+      "COGS is minimal (tokens + storage); price per company/employee count."
+    ],
+    moat: [
+      "**Compliance system-of-record + switching costs:** once a firm's incident history and OSHA logs live in the tool (and survive an inspection), switching is risky — sticky, regulation-driven retention.",
+      "**Encoded OSHA logic + data:** accurate recordability classification is genuinely hard to get right; an encoded, improving ruleset is a modest moat the big app skipped [1].",
+      "**Honest cap:** EHS is crowded and SafetyCulture/enterprise suites could close the OSHA gap; defensibility is the recordkeeping niche + field-SMB focus + workflow, not unique tech — hence Moderate."
+    ],
+    market: { rows: [
+      { label: "TAM", value: "EHS / field SMBs (est.)", why: "Large EHS software market; construction + field industries with OSHA recordkeeping obligations number in the hundreds of thousands of firms (est.)." },
+      { label: "SAM", value: "$50–200M (est.)", why: "Small/mid field firms needing OSHA recordkeeping at $50–300/mo (est.)." },
+      { label: "SOM", value: "$1–6M ARR (est.)", why: "Low-thousands of field SMBs over 3–4 years (est.)." }
+    ], note: "Bootstrap-to-mid: recurring, regulation-driven SaaS in an underserved niche (OSHA depth) within a crowded EHS market. Expansion into inspections, training, and safety analytics adds headroom." },
+    whyNow: [
+      "AI can now assist OSHA recordability classification reliably (a capability vendors like BasinCheck tout [2]) — automating the hardest, most-skipped compliance step for the first time.",
+      "The market leader's explicit OSHA gap [1] plus rising enforcement and insurance scrutiny of safety records make a recordkeeping-deep, field-SMB-native tool timely."
+    ],
+    businessModel: [
+      "Per-company subscription ($50–300/mo by employee count) + premium analytics/training modules. 75%+ margin.",
+      "Path: win small field firms via the OSHA-recordkeeping wedge → expand into inspections, JHA/toolbox talks, training attestation → mid-size firms. $1–3M ARR realistic solo; more with a team.",
+      "Low capital: pure software, self-serve."
+    ],
+    competitors: [
+      { name: "SafetyCulture", what: "Dominant mobile safety app, 75k+ orgs — but no OSHA 300-log/classification [1]", win: "The explicit OSHA recordkeeping gap is the wedge; be the tool that finishes the job they leave to manual work." },
+      { name: "Enterprise EHS (VelocityEHS, Intelex, ETQ)", what: "Full EHS suites with OSHA forms [1]", win: "Heavy and expensive; small field firms need affordable, field-first recordkeeping." },
+      { name: "BasinCheck / niche tools", what: "AI-assisted OSHA classification for field ops [2]", win: "Validates the wedge; win on broader field-SMB fit, price, and UX." }
+    ],
+    gtm: [
+      "First customers: small construction/field firms via trade associations, safety-manager communities, and a free 'is this incident OSHA-recordable?' classifier as the lead magnet.",
+      "Channel: workers'-comp insurers/brokers and safety consultants who serve small contractors."
+    ],
+    risks: [
+      "**Incumbent closes the gap:** SafetyCulture could add OSHA classification/logs [1]; move fast and go field-SMB-deep.",
+      "**Classification accuracy/liability:** wrong recordability calls have legal consequences; needs human review and clear guidance.",
+      "**Crowded EHS market:** differentiation must stay on the recordkeeping niche, not generic 'safety app'.",
+      "**What must be true:** small field firms pay $50–300/mo for OSHA recordkeeping, and AI classification is reliable enough to trust with review."
+    ],
+    scores: {
+      market: { score: 7, why: "Large EHS/field market with mandatory OSHA recordkeeping; bounded by the SMB segment without expansion." },
+      moat: { score: 5, why: "Compliance system-of-record + encoded OSHA logic give moderate stickiness; crowded EHS and a possible incumbent fix cap it." },
+      differentiation: { score: 6, why: "The OSHA-recordkeeping depth the market leader lacks [1] is a real, specific wedge." },
+      feasibility: { score: 8, why: "Forms + classification + form generation; very buildable solo with AI help." },
+      timing: { score: 7, why: "AI-assisted OSHA classification newly reliable [2] and an explicit incumbent gap [1]." },
+      founder: { score: 7, why: "Cold-startable via trade/safety communities and insurer channels." }
+    },
+    bearCase: "SafetyCulture closes its OSHA-recordkeeping gap and uses its 75k-org base to bury you, while enterprise suites discount into the mid-market. Recordability classification proves legally sensitive enough that firms still want a human, capping willingness to pay for automation. Mitigant: go field-SMB-deep, own the recordkeeping niche, and expand into training/inspections before the leader reacts.",
+    sources: [
+      { title: "8 Best OSHA Recordkeeping Software 2026 (SafetyCulture lacks 300-log/classification)", url: "https://safetyculture.com/apps/osha-recordkeeping-software", pub: "SafetyCulture" },
+      { title: "8 Best Incident Reporting Software for EHS (AI-assisted OSHA classification, 300/301)", url: "https://basincheck.com/resources/best-incident-reporting-software", pub: "BasinCheck" }
+    ]
+  },
+
+  /* ----------------------------------------------------------------- */
+  { id: "chargeback",
+    name: "Chargeback Auto-Response for SMB Merchants",
+    pitch: "AI that auto-compiles evidence and drafts representments to fight friendly-fraud chargebacks — riding Visa's Compelling Evidence 3.0 rollout — for the small merchants the incumbents skip.",
+    category: "Fintech", moatLevel: "Moderate", scaleCeiling: "Bootstrap → Mid",
+    model: "Success fee + subscription", tamShort: "$132B threat", tamNum: 7, tamSourced: true,
+    timeToMarket: "3–5 months", startupCost: "$2–6k",
+    problem: [
+      "Chargebacks — especially first-party 'friendly fraud' (up to 75% of disputes) — drain merchants: every $1 lost to chargebacks costs $3.75–$4.61 all-in, and each dispute takes 30–60 minutes to research and submit manually [2,4]. Friendly fraud is a ~$132B threat [2].",
+      "Customers: SMB e-commerce merchants and subscription businesses with enough dispute volume to hurt but not enough to staff a disputes team or afford enterprise tools.",
+      "Visa's Compelling Evidence 3.0 (auto-qualification live across regions Oct 17, 2025 [3]) created a structured path to win friendly-fraud disputes — but small merchants don't know how to qualify transactions or assemble the evidence."
+    ],
+    product: [
+      "Connect a merchant's payment processor and order/fulfillment data; AI detects incoming disputes, identifies which qualify for CE 3.0 (transaction history, device, delivery), auto-assembles the evidence package, and drafts/submits the representment within deadlines. Reporting shows win rates and recovered revenue.",
+      "Differentiation: laser-focused on the **SMB segment and CE 3.0 automation**, priced on success, versus enterprise-leaning incumbents. The wedge is doing the 30-60-min manual job in minutes for small merchants [4].",
+      "CE 3.0's structured, rules-based qualification is exactly what AI can automate at scale — newly available in late 2025 [3]."
+    ],
+    buildStack: [
+      "**Stack:** processor/gateway integrations (Stripe, Shopify Payments, PayPal) for dispute + transaction data, an LLM to assemble/draft evidence against CE 3.0 rules, deadline automation, dashboards; Stripe billing.",
+      "**Non-technical caveat:** this is the most integration-heavy of the new ten — payment-processor APIs and evidence formats are real work; lean on aggregators and AI coding help. Feasible solo but with more engineering than the others.",
+      "COGS is integration upkeep + tokens; success-fee pricing aligns cost with recovered revenue."
+    ],
+    moat: [
+      "**Outcome-data flywheel:** every dispute fought teaches which evidence wins, by processor and reason code — win-rate advantage compounds and is hard for a new entrant to match.",
+      "**Processor integrations + switching costs:** once wired into a merchant's payment stack and winning money back, churn is low.",
+      "**Honest cap:** contested — Chargeflow alone has 15,000+ merchants and $49M raised [1]; the win is a tighter SMB/vertical wedge and CE 3.0 timing, not out-building a funded leader — hence Moderate."
+    ],
+    market: { rows: [
+      { label: "TAM", value: "$132B friendly-fraud [2]", why: "Massive dispute volume; merchants pay $3.75–$4.61 per $1 of chargebacks [2,4]." },
+      { label: "SAM", value: "$200M–1B (est.)", why: "SMB merchants with meaningful dispute volume, on success fees + subscription (est.)." },
+      { label: "SOM", value: "$1–8M ARR (est.)", why: "Low-thousands of SMB merchants over 3–4 years; success-fee revenue scales with recovered dollars (est.)." }
+    ], note: "Bootstrap-to-mid: large pain and aligned success-fee pricing, but contested by a funded leader [1]. A solo founder wins a niche (a vertical, a processor, a region), not the whole market." },
+    whyNow: [
+      "Visa CE 3.0 auto-qualification went live across regions on Oct 17, 2025 [3], creating a fresh, structured, automatable path to win friendly-fraud disputes — a sharp 'why now' that didn't exist before.",
+      "Friendly fraud keeps rising (per-$1 chargeback cost up 37% since 2021 [4]), and AI now assembles evidence and drafts representments in minutes — making affordable SMB automation viable [4]."
+    ],
+    businessModel: [
+      "Success fee (e.g., 20–25% of recovered funds) + optional subscription; aligns with merchant ROI and lowers adoption friction. Margin 55–70% (human QA on edge cases shrinks with the flywheel).",
+      "Path: win an SMB niche (a vertical or a processor's app marketplace) via clear recovered-revenue ROI → expand processors/verticals → subscription tier for analytics. $1–3M ARR plausible; more needs scale and integrations.",
+      "Low-ish capital, but integration work is the main investment."
+    ],
+    competitors: [
+      { name: "Chargeflow", what: "AI chargeback automation, 15k+ merchants, $49M raised [1]", win: "Funded leader; compete on a tighter SMB/vertical/processor niche and CE 3.0 focus rather than head-on." },
+      { name: "Chargebacks911 / Kount", what: "Established dispute/fraud platforms", win: "Enterprise-leaning; small merchants want app-store-simple, success-priced tools." },
+      { name: "Manual / processor-native tools", what: "DIY dispute submission [4]", win: "30-60 min per dispute and low win rates [4]; AI auto-assembly + CE 3.0 qualification is a clear upgrade." }
+    ],
+    gtm: [
+      "First customers: SMB merchants via a payment-platform app marketplace (e.g., Shopify) and a free 'how much are chargebacks costing you?' audit; success-fee pricing removes adoption risk.",
+      "Channel: processors/agencies serving SMB merchants; integrate where the disputes already flow."
+    ],
+    risks: [
+      "**Funded competition:** Chargeflow and others are entrenched [1]; a solo founder must niche down hard.",
+      "**Integration burden/dependence:** processor APIs and rules change; the most technical of the new ten.",
+      "**Margin/representment quality:** poor evidence loses disputes and trust; quality and win-rate transparency matter.",
+      "**What must be true:** you can win a defensible SMB/processor niche, integrations stay reliable, and CE 3.0 win rates justify the fee."
+    ],
+    scores: {
+      market: { score: 7, why: "Huge dispute/friendly-fraud pain with aligned success-fee economics [2,4]." },
+      moat: { score: 5, why: "Outcome-data flywheel + integrations are real but contested by a well-funded leader [1]; positional defensibility." },
+      differentiation: { score: 5, why: "SMB/CE-3.0 focus differentiates within a crowded space; matchable." },
+      feasibility: { score: 6, why: "Buildable solo but the most integration-heavy new idea; processor APIs + evidence formats are real work." },
+      timing: { score: 8, why: "Visa CE 3.0 auto-qualification live Oct 2025 is a sharp, recent trigger [3]." },
+      founder: { score: 7, why: "Cold-startable via processor marketplaces and merchant communities." }
+    },
+    bearCase: "Chargeflow and incumbents blanket the SMB market and processors build native CE 3.0 evidence tools, commoditizing the category; integration upkeep and representment quality eat your solo time and margins. You can't escape a funded leader's gravity. Mitigant: niche hard (one vertical/processor), lead on win-rate transparency, and ride CE 3.0 timing.",
+    sources: [
+      { title: "Chargeflow Raises $35M Series A (15k+ merchants, $49M total)", url: "https://www.chargeflow.io/blog/chargeflow-raises-35m-series-a-to-transform-chargeback-management", pub: "Chargeflow" },
+      { title: "What is Friendly Fraud? The $132B Chargeback Threat", url: "https://www.chargeflow.io/blog/everything-you-should-know-about-friendly-fraud", pub: "Chargeflow" },
+      { title: "Visa Compelling Evidence 3.0: New rules explained (auto-qualify Oct 17, 2025)", url: "https://www.checkout.com/blog/visa-compelling-evidence-3-0", pub: "Checkout.com" },
+      { title: "Chargeback Statistics 2026 ($3.75–4.61 per $1; ~$315/dispute; 30-60 min)", url: "https://www.chargeflow.io/blog/chargeback-statistics-trends-costs-solutions", pub: "Chargeflow" }
+    ]
+  },
+
+  /* ----------------------------------------------------------------- */
+  { id: "dentaleligibility",
+    name: "Insurance Eligibility Automation for Dental Practices",
+    pitch: "AI that auto-verifies every patient's dental insurance off the schedule and fills in benefits — attacking the #1 daily operational headache for small practices amid a staffing crunch.",
+    category: "HealthTech", moatLevel: "Moderate", scaleCeiling: "Bootstrap → Mid",
+    model: "Subscription", tamShort: "Dental practices", tamNum: 4, tamSourced: false,
+    timeToMarket: "4–6 months", startupCost: "$3–8k",
+    problem: [
+      "Dental front desks spend hours re-keying insurance verifications; ~30% of dental claims are initially rejected for missing information, and in a 2026 survey 71% of dental revenue-cycle pros named real-time insurance verification their #1 daily challenge [2]. Staffing shortages make it worse [2].",
+      "Customers: small and mid-size dental practices (and small DSOs) without dedicated RCM teams. Verification burns front-desk hours that don't generate revenue and causes denials and delays [2].",
+      "Practices using automation report saving 10+ hours/week [2] — but many tools target larger DSOs, leaving small practices underserved."
+    ],
+    product: [
+      "Auto-verify insurance for every patient on the upcoming schedule (no one has to initiate it), parse the response into a clean benefits breakdown, and autofill the practice-management system — so the front desk greets patients instead of re-keying. Flags eligibility issues before the visit to prevent denials.",
+      "Differentiation: small-practice-native, schedule-driven automation versus DSO-oriented tools, with simple onboarding and pricing for a one-to-few-location practice [1,2].",
+      "AI + payer connectivity now make batch, schedule-driven verification reliable enough to run unattended."
+    ],
+    buildStack: [
+      "**Stack:** eligibility/clearinghouse connectivity (270/271 EDI or an eligibility API), an LLM to normalize messy benefit responses, integrations/writeback to practice-management systems (Dentrix, Open Dental, Eaglesoft), scheduling sync; Stripe.",
+      "**Non-technical caveat:** the most integration- and compliance-heavy new idea — payer connectivity, PMS writeback, and HIPAA handling are real work; lean on eligibility APIs and AI coding help, and budget for a HIPAA-savvy advisor. Feasible solo but the heaviest lift here.",
+      "COGS is eligibility transaction fees + tokens; price per provider/location."
+    ],
+    moat: [
+      "**Payer-response data + workflow lock-in:** accumulated parsing of messy benefit responses across payers improves accuracy; once embedded in the schedule and PMS writeback, switching is disruptive.",
+      "**Integration depth:** PMS writeback integrations are sticky and non-trivial to replicate.",
+      "**Honest cap:** contested (Needletail, dentalrobot, Stratus and others [1]) and healthcare sales are slow; defensibility is small-practice focus + integrations + data, not unique tech — hence Moderate."
+    ],
+    market: { rows: [
+      { label: "TAM", value: "Dental practices (est.)", why: "~180k+ US dentists/practices; verification is a universal, daily, paid-for task [2]." },
+      { label: "SAM", value: "$100–400M (est.)", why: "Small/mid practices needing eligibility automation at $100–500/mo (est.)." },
+      { label: "SOM", value: "$1–6M ARR (est.)", why: "Low-thousands of small practices over 3–4 years; sticky once integrated (est.)." }
+    ], note: "Bootstrap-to-mid: large, recurring, painful market with clear ROI (10+ hrs/week saved [2]) — but contested and integration-heavy. Expansion to medical eligibility and broader RCM adds headroom." },
+    whyNow: [
+      "A staffing crunch plus rising payer scrutiny made verification the #1 daily pain (71% of dental RCM pros) while ~30% of claims get rejected for missing info [2] — acute, current, and quantified.",
+      "AI + maturing eligibility connectivity now make batch, schedule-driven verification reliable enough to run unattended and autofill the PMS [1,2]."
+    ],
+    businessModel: [
+      "Per-provider/location subscription ($100–500/mo) + per-verification usage. 60-70% margin (eligibility transaction fees are the COGS), improving as parsing accuracy reduces manual fallback.",
+      "Path: land small practices via PMS integrations and dental communities → expand to small DSOs and medical eligibility → broader RCM. $1–3M ARR plausible; more with a team.",
+      "Low-ish capital, but integrations + HIPAA add cost and calendar time."
+    ],
+    competitors: [
+      { name: "Needletail / dentalrobot / Stratus", what: "AI dental eligibility/RCM, often DSO-focused [1]", win: "Many target 3–50+ location DSOs; the one-to-few-location practice is underserved on price/onboarding." },
+      { name: "Clearinghouses (eligibility as a feature)", what: "Generic 270/271 eligibility checks", win: "Raw eligibility without schedule-driven automation, parsing, or PMS writeback; the workflow is the value." },
+      { name: "Manual front-desk verification", what: "The status quo for many small practices", win: "10+ hrs/week and denials [2]; unattended, schedule-driven verification is a clear upgrade." }
+    ],
+    gtm: [
+      "First customers: small practices via dental practice-management communities, study clubs, and a free 'we'll verify tomorrow's schedule' pilot showing hours saved.",
+      "Channel: PMS marketplaces (Open Dental/Dentrix ecosystems) and dental consultants for distribution."
+    ],
+    risks: [
+      "**Integration + HIPAA burden:** PMS writeback and PHI handling are the heaviest lift here; underestimating them sinks timelines.",
+      "**Contested market:** several funded/active players [1]; differentiate on small-practice fit or get squeezed.",
+      "**Payer connectivity reliability:** flaky eligibility responses hurt trust; need robust fallback.",
+      "**What must be true:** small practices pay $100–500/mo, you can integrate with the main PMS systems, and verification runs reliably enough to trust unattended."
+    ],
+    scores: {
+      market: { score: 7, why: "Large, universal, daily-pain dental market with clear ROI [2]; bounded by the small-practice segment without expansion." },
+      moat: { score: 5, why: "Payer-data + PMS integration lock-in give moderate stickiness; contested and replicable, healthcare sales slow." },
+      differentiation: { score: 5, why: "Small-practice, schedule-driven focus differentiates from DSO tools, but the space is busy [1]." },
+      feasibility: { score: 6, why: "Heaviest new build: payer connectivity + PMS writeback + HIPAA; doable solo but the toughest here." },
+      timing: { score: 7, why: "Staffing crunch + 71%-cite-it pain + maturing connectivity make it timely [2]." },
+      founder: { score: 6, why: "Healthcare/dental sales reward credibility and PMS-ecosystem access; a real constraint, surmountable via channels." }
+    },
+    bearCase: "DSO-focused incumbents move down-market with cheap small-practice tiers, PMS vendors bundle native eligibility, and HIPAA + integration overhead stretches your solo build past the window. Payer connectivity proves flaky enough that practices keep a human in the loop. Mitigant: nail one PMS ecosystem, own the small-practice relationship, and expand to medical eligibility once embedded.",
+    sources: [
+      { title: "Dental Insurance Eligibility Verification Software: 2026 DSO Comparison (small-practice fit)", url: "https://www.needletailai.com/blog/best-practices/dental-insurance-eligibility-verification-software", pub: "Needletail AI" },
+      { title: "Insurance Verification Is Not the Problem (71% cite verification as #1; ~30% claims rejected)", url: "https://www.dentistrysupport.com/post/insurance-verification-is-not-the-problem-why-dental-practices-must-address-training-systems-and", pub: "Dentistry Support" }
+    ]
+  }
+,
+
+  /* ----------------------------------------------------------------- */
+  { id: "hoa",
+    name: "Operating System for Self-Managed HOAs",
+    pitch: "Dues collection, violations, documents, and resident communication for the ~30% of community associations that self-manage — underserved by software built for professional management companies.",
+    category: "PropTech / Community", moatLevel: "Solid", scaleCeiling: "Bootstrap → Mid",
+    model: "Subscription", tamShort: "369k associations", tamNum: 4, tamSourced: true,
+    timeToMarket: "3–5 months", startupCost: "$2–5k",
+    problem: [
+      "The US has ~369,000 community associations housing 28.8M units and ~77.1M residents [1]. Roughly 27–40% are self-managed by volunteer boards [1,2] — no management company, just neighbors running dues, violations, maintenance requests, board meetings, and document storage out of spreadsheets, personal email, and shared drives.",
+      "Customers: volunteer HOA/condo board members (treasurers, presidents) of small-to-mid associations. They're personally on the hook for collecting dues, enforcing rules, and keeping records, with no staff and no budget for enterprise software.",
+      "The leading platforms (Vantaca, CINC, AppFolio) are built and priced for professional management companies [3] — Vantaca alone serves 550+ management firms and 6.5M homeowners [3] — leaving self-managed boards with clunky, ill-fitting, or overly complex options [4]."
+    ],
+    product: [
+      "An all-in-one tool for a volunteer board: online dues collection and tracking, violation logging with photo evidence and automated notices, maintenance/request tracking, document and bylaw storage, resident directory, and board/owner communication — with AI drafting violation letters, meeting minutes, and announcements.",
+      "Differentiation: purpose-built for **self-managed associations** (simple, affordable, no management-company assumptions) versus incumbents designed for professional managers running hundreds of communities [3]. The wedge is the volunteer board, not the management firm.",
+      "AI now drafts the tedious parts (notices, minutes, owner comms) that volunteers dread, making a self-serve product genuinely usable by non-professionals."
+    ],
+    buildStack: [
+      "**Stack:** a no-code/low-code app (Bubble/Supabase) for dues, violations, requests, docs, and directory; Stripe/ACH for dues collection; LLM for letter/minutes/announcement drafting; email/SMS for resident comms.",
+      "**Non-technical path:** CRUD + payments + comms + AI drafting, buildable with AI coding help; the value is a workflow that fits how volunteer boards actually operate, not deep engineering.",
+      "COGS is payment processing + minimal compute; price per association by unit count."
+    ],
+    moat: [
+      "**System-of-record switching costs:** once an association's dues ledger, violation history, documents, and resident roster live in the tool, switching is painful — and board turnover actually deepens lock-in, since new volunteers inherit (and depend on) the existing system.",
+      "**Community stickiness:** the association renews indefinitely (HOAs are effectively permanent), giving very long lifetimes once adopted.",
+      "**Honest cap:** incumbents could add self-managed tiers and other self-managed tools exist (Smartwebs, HOA.works) [2]; defensibility is the volunteer-board focus + data lock-in + long lifetimes, not unique tech — hence Solid."
+    ],
+    market: { rows: [
+      { label: "TAM", value: "369k associations [1]", why: "US community associations (28.8M units, 77.1M residents) [1]; ~27–40% self-managed = ~100–145k addressable without a management company [1,2]." },
+      { label: "SAM", value: "$100–400M (est.)", why: "Self-managed associations at $30–150/mo by unit count (est.)." },
+      { label: "SOM", value: "$1–8M ARR (est.)", why: "Low-thousands of self-managed associations over 3–4 years; extremely low churn (est.)." }
+    ], note: "Bootstrap-to-mid: sticky, near-permanent customers with recurring dues-driven need. Expansion to small management companies and adjacent modules (reserve studies, e-voting) adds headroom." },
+    whyNow: [
+      "AI removes the volunteer-labor barrier — drafting violation notices, meeting minutes, and owner communications was the tedious work that kept boards on email/spreadsheets; now it's a button [4].",
+      "Incumbents have consolidated around professional management companies [3] and draw recurring complaints about rigidity and clunky owner experiences [4], leaving the large self-managed segment a clear, underserved opening as boards modernize off spreadsheets."
+    ],
+    businessModel: [
+      "Per-association subscription ($30–150/mo by unit count) + optional payment-processing margin on dues. 75%+ software margin; near-zero churn given association permanence.",
+      "Path: win self-managed boards via community/board communities and word-of-mouth between neighboring associations → expand modules (reserves, e-voting, RFP/vendor management) → small management companies. $1–3M ARR realistic solo; mid-figures with a team.",
+      "Low capital: pure software, self-serve; dues collection can add transaction revenue."
+    ],
+    competitors: [
+      { name: "Vantaca / CINC / AppFolio", what: "Community-association software for professional management companies (Vantaca: 550+ firms, 6.5M homeowners) [3]", win: "Built and priced for management firms running many communities; self-managed volunteer boards need a simpler, cheaper, self-serve tool." },
+      { name: "Smartwebs / HOA.works", what: "Self-managed HOA tools [2]", win: "Validate the segment; win on AI drafting, modern UX, and all-in-one simplicity." },
+      { name: "Spreadsheets + personal email", what: "The real status quo for most self-managed boards", win: "Error-prone and burdensome for volunteers; an all-in-one with AI drafting is an obvious upgrade." }
+    ],
+    gtm: [
+      "First customers: self-managed boards via HOA/condo board communities, Nextdoor/Reddit board forums, and a free 'dues tracker + violation-letter generator' lead magnet.",
+      "Growth: neighboring-association word-of-mouth (board members know other board members) and property-manager referrals for communities too small to manage."
+    ],
+    risks: [
+      "**Incumbent down-market move:** Vantaca/AppFolio could add self-managed tiers [3]; defend with volunteer-board focus and simplicity.",
+      "**Volunteer-buyer friction:** board turnover and small budgets slow sales; offset by long lifetimes once adopted.",
+      "**Money handling/trust:** dues collection involves others' money; needs solid payments, controls, and clear records.",
+      "**What must be true:** self-managed boards will pay $30–150/mo for an all-in-one tool, and AI drafting plus simple UX is enough to pull them off spreadsheets."
+    ],
+    scores: {
+      market: { score: 6, why: "Large, sourced association base [1] but per-association ACV is modest and the self-managed slice, while big, is finite." },
+      moat: { score: 7, why: "Near-permanent customers + system-of-record lock-in (deepened by board turnover) create strong, sticky retention." },
+      differentiation: { score: 6, why: "Self-managed-board focus is a real gap vs. management-company incumbents, though other self-managed tools exist [2,3]." },
+      feasibility: { score: 7, why: "CRUD + payments + comms + AI drafting; buildable solo with AI help, with payments handling to get right." },
+      timing: { score: 6, why: "AI removes the volunteer-labor barrier and incumbents are management-company-focused [3,4] — a real but not deadline-sharp why-now." },
+      founder: { score: 7, why: "Cold-startable via board communities and neighbor word-of-mouth; no insider edge required." }
+    },
+    bearCase: "Vantaca or AppFolio launch a cheap self-managed tier and use brand and scale to take the segment, while volunteer boards stay on free spreadsheets because budgets are tiny and turnover resets adoption every year. Dues-handling trust issues slow growth. Mitigant: own the volunteer-board relationship, lean on neighbor word-of-mouth and near-zero churn, and expand modules to raise ACV.",
+    sources: [
+      { title: "Community Association Software (369k associations, 28.8M units, 77.1M residents; FCAR)", url: "https://managecasa.com/articles/community-association-software", pub: "ManageCasa" },
+      { title: "Best Self-Managed HOA Software (self-managed segment; ~27-40% self-managed)", url: "https://smartwebs.com/best-self-managed-hoa-software-solution/", pub: "Smartwebs" },
+      { title: "Vantaca — community association software for management companies (550+ firms, 6.5M homeowners)", url: "https://www.vantaca.com/", pub: "Vantaca" },
+      { title: "Vantaca Reviews (incumbent complaints: rigidity, owner-app/communication issues)", url: "https://www.capterra.com/p/230892/Vantaca/reviews/", pub: "Capterra" }
+    ]
+  }
   ] };
 
 /* =====================================================================
@@ -1466,7 +2191,7 @@ window.addEventListener("hashchange", route);
    Init
    ===================================================================== */
 function init() {
-  $("#meta-line").textContent = `Generated ${DATA.generated} · ${DATA.ideas.length} finalists from a long-list of 24 · all sources linked in each dossier`;
+  $("#meta-line").textContent = `Generated ${DATA.generated} · ${DATA.ideas.length} ideas from a long-list of 40+ · all sources linked in each dossier`;
   renderChips();
   renderCards();
   renderTable();

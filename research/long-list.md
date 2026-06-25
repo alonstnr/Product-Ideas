@@ -72,6 +72,31 @@ realistic, hard-won $1–5M ARR for the strong niches — not a guaranteed rocke
 have genuine venture headroom if the data/playbook is expanded across niches; one (#2, GEO) sits
 in a venture-scale category but is contested by a funded leader (Profound, $1B valuation).
 
+## Expansion — 10 additional ideas (v3, total = 20)
+
+Same bar applied. New finalists, scored on the identical rubric:
+
+| Idea | Category | Scale ceiling | Mkt | Moat | Diff | Feas | Time | Fndr | Total |
+|------|----------|---------------|-----|------|------|------|------|------|-------|
+| STR compliance tracker | Compliance | Bootstrap → Venture-possible | 6 | 7 | 6 | 8 | 8 | 8 | 70.7 |
+| COI tracking (SMB) | Insurance & Risk | Bootstrap → Mid | 7 | 7 | 6 | 7 | 7 | 8 | 70.0 |
+| Lease abstraction & CAM (small CRE) | PropTech | Bootstrap → Mid | 6 | 7 | 7 | 7 | 8 | 7 | 69.3 |
+| Pay-transparency posting compliance | HR & Compliance | Bootstrap → Mid | 7 | 5 | 5 | 8 | 8 | 8 | 67.1 |
+| SEC Marketing-Rule compliance (RIAs) | RegTech/Fintech | Bootstrap → Mid | 6 | 7 | 7 | 7 | 7 | 6 | 66.4 |
+| OSHA recordkeeping for field SMBs | Field & Compliance | Bootstrap → Mid | 7 | 5 | 6 | 8 | 7 | 7 | 65.7 |
+| Self-managed HOA OS | PropTech/Community | Bootstrap → Mid | 6 | 7 | 6 | 7 | 6 | 7 | 65.0 |
+| Franchise brand-standard audit | Vertical Ops | Bootstrap → Mid | 6 | 6 | 6 | 7 | 7 | 7 | 64.3 |
+| Chargeback auto-response (SMB) | Fintech | Bootstrap → Mid | 7 | 5 | 5 | 6 | 8 | 7 | 62.9 |
+| Dental eligibility automation | HealthTech | Bootstrap → Mid | 7 | 5 | 5 | 6 | 7 | 6 | 60.0 |
+
+### Cut from this round (with reasons)
+- **RFP/proposal-response copilot** — saturated (Loopio, Responsive, Qvidian + many AI startups: Inventive, AutoRFP, AutogenAI, Sparrowgenie); 65% of teams already use dedicated RFP software. No solo wedge.
+- **DtC alcohol shipping compliance** — *declining* market (DtC wine −15% volume / −$230M in 2025) behind a dominant incumbent (Sovos ShipCompliant, 2,000+ customers). Bad why-now + entrenched moat.
+- Also considered and passed: local listings (Birdeye/Yext saturated), AI bookkeeping cleanup (incumbent-owned), trust-accounting for law firms (Clio-adjacent), food-safety/HACCP logging (thin ACV) — folded into or dominated by the chosen set.
+
+### Pattern note (consistent with v2)
+The strongest new entries again cluster on **maintained proprietary regulatory datasets** (STR, pay-transparency, RIA, license/renewal) and **document-extraction + system-of-record lock-in** (COI, lease/CAM, HOA). The contested "AI layer on a crowded category" entries (chargeback vs. Chargeflow's 15k merchants/$49M; dental eligibility vs. Needletail/dentalrobot/Stratus) are honestly badged Moderate and ranked lower, with explicit bear cases — exactly as privacy/agency-reporting were in v2.
+
 ## Sourcing rule
 
 Every quantitative claim in the HTML carries a numbered source link; analytical numbers are

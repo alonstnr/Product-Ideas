@@ -136,6 +136,19 @@
     border-radius: 8px; padding: 7px 14px; font-size: 13.5px; cursor: pointer; transition: all .15s;
   }
   .back-btn:hover { color: var(--text); border-color: var(--accent); }
+  .dl-btn {
+    display: inline-flex; align-items: center; gap: 8px; margin-top: 18px;
+    border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent);
+    border-radius: 8px; padding: 9px 16px; font-size: 13.5px; font-weight: 600; cursor: pointer;
+    transition: all .15s;
+  }
+  .dl-btn:hover { background: var(--accent); color: #06121f; }
+  .card-dl {
+    margin-top: 14px; width: 100%; border: 1px solid var(--border); background: transparent;
+    color: var(--text-dim); border-radius: 8px; padding: 7px 10px; font-size: 12.5px; cursor: pointer;
+    transition: all .15s;
+  }
+  .card-dl:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
   .detail-head { padding: 4px 0 22px; border-bottom: 1px solid var(--border-soft); }
   .detail-head .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
   .detail-head h2 { font-size: 26px; letter-spacing: -.02em; margin-bottom: 6px; }
@@ -1058,6 +1071,7 @@ function renderCards() {
         <div class="stat"><div class="v">${esc(i.tamShort)}</div><div class="k">TAM ${i.tamSourced ? "" : "(est.)"}</div></div>
         <div class="stat"><div class="v">${esc(i.startupCost)}</div><div class="k">Build cost (est.)</div></div>
       </div>
+      <button class="card-dl" onclick="event.stopPropagation();downloadDocxById('${i.id}')" title="Download this idea as a Word document">⬇ Download as Word (.docx)</button>
     </div>`;
   }).join("");
 }
@@ -1231,6 +1245,7 @@ function renderDetail(id) {
         <div class="stat"><div class="v">${esc(idea.startupCost)}</div><div class="k">Build cost (est.)</div></div>
         <div class="stat"><div class="v">${esc(idea.timeToMarket)}</div><div class="k">To first paying customer (est.)</div></div>
       </div>
+      <button class="dl-btn" onclick="downloadDocxById('${idea.id}')" title="Download the full dossier as a Word document">⬇ Download full dossier as Word (.docx)</button>
     </div>
 
     <div class="d-grid">
@@ -1303,6 +1318,130 @@ function renderDetail(id) {
       ${prev ? `<button onclick="location.hash='#/idea/${prev.id}'"><span class="dir">← Previous</span>${esc(prev.name)}</button>` : "<span style='flex:1'></span>"}
       ${next ? `<button class="next" onclick="location.hash='#/idea/${next.id}'"><span class="dir">Next →</span>${esc(next.name)}</button>` : "<span style='flex:1'></span>"}
     </div>`;
+}
+
+/* =====================================================================
+   Word (.docx) export — self-contained: builds genuine OOXML and zips it
+   client-side with a tiny stored-ZIP writer. No libraries, works offline.
+   ===================================================================== */
+let _crcTable;
+function crc32(u8) {
+  if (!_crcTable) {
+    _crcTable = [];
+    for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; _crcTable[n] = c >>> 0; }
+  }
+  let crc = 0xFFFFFFFF;
+  for (let i = 0; i < u8.length; i++) crc = (crc >>> 8) ^ _crcTable[(crc ^ u8[i]) & 0xFF];
+  return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+function _u8(s) { return new TextEncoder().encode(s); }
+function zipStore(files) {
+  const u16 = n => [n & 255, (n >> 8) & 255];
+  const u32 = n => [n & 255, (n >> 8) & 255, (n >> 16) & 255, (n >> 24) & 255];
+  const chunks = [], central = []; let offset = 0;
+  for (const f of files) {
+    const name = _u8(f.name), data = f.bytes, crc = crc32(data);
+    const local = [].concat(u32(0x04034b50), u16(20), u16(0x0800), u16(0), u16(0), u16(0), u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0));
+    chunks.push(Uint8Array.from(local), name, data);
+    central.push({ name, crc, len: data.length, offset });
+    offset += local.length + name.length + data.length;
+  }
+  const cdStart = offset; let cdSize = 0;
+  for (const c of central) {
+    const h = [].concat(u32(0x02014b50), u16(20), u16(20), u16(0x0800), u16(0), u16(0), u16(0), u32(c.crc), u32(c.len), u32(c.len), u16(c.name.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(c.offset));
+    chunks.push(Uint8Array.from(h), c.name);
+    cdSize += h.length + c.name.length;
+  }
+  chunks.push(Uint8Array.from([].concat(u32(0x06054b50), u16(0), u16(0), u16(central.length), u16(central.length), u32(cdSize), u32(cdStart), u16(0))));
+  const total = chunks.reduce((a, c) => a + c.length, 0), out = new Uint8Array(total);
+  let p = 0; for (const c of chunks) { out.set(c, p); p += c.length; }
+  return out;
+}
+
+function _xml(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+// Convert inline markup (**bold**, [n] refs → superscript hyperlinks, (est.)) into OOXML runs.
+function _runs(text) {
+  let out = "", last = 0, m;
+  const re = /\*\*(.+?)\*\*|\[(\d+(?:\s*,\s*\d+)*)\]|\(est\.\)/g;
+  const plain = t => { if (t) out += `<w:r><w:t xml:space="preserve">${_xml(t)}</w:t></w:r>`; };
+  while ((m = re.exec(text))) {
+    plain(text.slice(last, m.index));
+    if (m[1] !== undefined) out += `<w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">${_xml(m[1])}</w:t></w:r>`;
+    else if (m[2] !== undefined) for (const num of m[2].split(/\s*,\s*/)) out += `<w:hyperlink r:id="rId${parseInt(num, 10) + 1}"><w:r><w:rPr><w:rStyle w:val="Hyperlink"/><w:vertAlign w:val="superscript"/></w:rPr><w:t xml:space="preserve">[${num}]</w:t></w:r></w:hyperlink>`;
+    else out += `<w:r><w:rPr><w:i/><w:color w:val="996600"/></w:rPr><w:t xml:space="preserve">(est.)</w:t></w:r>`;
+    last = re.lastIndex;
+  }
+  plain(text.slice(last));
+  return out;
+}
+function _P(text, style) { return `<w:p>${style ? `<w:pPr><w:pStyle w:val="${style}"/></w:pPr>` : ""}${_runs(text)}</w:p>`; }
+function _BUL(text) { return `<w:p><w:pPr><w:ind w:left="360" w:hanging="220"/></w:pPr>${_runs("•  " + text)}</w:p>`; }
+
+function _docxBody(idea) {
+  let b = _P(idea.name, "Title");
+  b += `<w:p><w:r><w:rPr><w:i/><w:color w:val="555555"/><w:sz w:val="24"/></w:rPr><w:t xml:space="preserve">${_xml(idea.pitch)}</w:t></w:r></w:p>`;
+  b += _P(`**Category:** ${idea.category}     **Moat:** ${idea.moatLevel}     **Scale ceiling:** ${idea.scaleCeiling}`);
+  b += _P(`**Weighted score:** ${weightedTotal(idea).toFixed(1)}/100     **TAM:** ${idea.tamShort}${idea.tamSourced ? "" : " (est.)"}     **Build cost (est.):** ${idea.startupCost}     **To first paying customer (est.):** ${idea.timeToMarket}`);
+  const sec = (title, arr) => { b += _P(title, "Heading1"); for (const p of arr) b += _P(p); };
+  sec("The problem & who has it", idea.problem);
+  sec("Product concept & differentiation", idea.product);
+  sec("How a solo founder builds it", idea.buildStack);
+  sec("Moat — what it is and how it compounds", idea.moat);
+  b += _P("Market size", "Heading1");
+  for (const r of idea.market.rows) b += _P(`**${r.label}: ${r.value}** — ${r.why}`);
+  b += _P(idea.market.note);
+  sec("Why now", idea.whyNow);
+  sec("Business model & path to scale", idea.businessModel);
+  b += _P("Competitive landscape", "Heading1");
+  for (const c of idea.competitors) b += _P(`**${c.name}** — ${c.what}${c.win ? "  →  How this wins: " + c.win : ""}`);
+  sec("Go-to-market wedge", idea.gtm);
+  b += _P("Key risks — what has to be true", "Heading1");
+  for (const rk of idea.risks) b += _BUL(rk);
+  b += _P("Bear case", "Heading1") + _P(idea.bearCase);
+  b += _P("Scoring breakdown", "Heading1");
+  for (const d of DATA.dimensions) { const s = idea.scores[d.key]; b += _P(`**${d.label} — ${s.score}/10${DATA.weights[d.key] > 1 ? " (weight " + DATA.weights[d.key] + "×)" : ""}:** ${s.why}`); }
+  b += _P(`**Weighted total: ${weightedTotal(idea).toFixed(1)}/100** — market & moat weighted 1.5×; others 1×.`);
+  b += _P("Sources", "Heading1");
+  idea.sources.forEach((s, i) => {
+    b += `<w:p><w:pPr><w:ind w:left="360" w:hanging="220"/></w:pPr><w:r><w:t xml:space="preserve">[${i + 1}]  </w:t></w:r><w:hyperlink r:id="rId${i + 2}"><w:r><w:rPr><w:rStyle w:val="Hyperlink"/></w:rPr><w:t xml:space="preserve">${_xml(s.title)}</w:t></w:r></w:hyperlink><w:r><w:t xml:space="preserve"> — ${_xml(s.pub)}</w:t></w:r></w:p>`;
+  });
+  return b;
+}
+
+function _docxFiles(idea) {
+  const W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
+  const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>`;
+  const rootRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`;
+  let docRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>`;
+  idea.sources.forEach((s, i) => { docRels += `<Relationship Id="rId${i + 2}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="${_xml(s.url)}" TargetMode="External"/>`; });
+  docRels += `</Relationships>`;
+  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:styles ${W}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:sz w:val="22"/></w:rPr></w:rPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:pPr><w:spacing w:after="120" w:line="276" w:lineRule="auto"/></w:pPr></w:style><w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:pPr><w:spacing w:after="120"/></w:pPr><w:rPr><w:b/><w:sz w:val="48"/><w:color w:val="1A2129"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:spacing w:before="280" w:after="80"/><w:outlineLvl w:val="0"/></w:pPr><w:rPr><w:b/><w:sz w:val="26"/><w:color w:val="2F6FEB"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:spacing w:before="160" w:after="60"/><w:outlineLvl w:val="1"/></w:pPr><w:rPr><w:b/><w:sz w:val="24"/></w:rPr></w:style><w:style w:type="character" w:styleId="Hyperlink"><w:name w:val="Hyperlink"/><w:rPr><w:color w:val="0563C1"/><w:u w:val="single"/></w:rPr></w:style></w:styles>`;
+  const document = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document ${W} xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>${_docxBody(idea)}<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr></w:body></w:document>`;
+  return [
+    { name: "[Content_Types].xml", bytes: _u8(contentTypes) },
+    { name: "_rels/.rels", bytes: _u8(rootRels) },
+    { name: "word/_rels/document.xml.rels", bytes: _u8(docRels) },
+    { name: "word/styles.xml", bytes: _u8(styles) },
+    { name: "word/document.xml", bytes: _u8(document) }
+  ];
+}
+
+function downloadDocxById(id) {
+  const idea = DATA.ideas.find(i => i.id === id);
+  if (!idea) return;
+  const bytes = zipStore(_docxFiles(idea));
+  const blob = new Blob([bytes], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = idea.name.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") + ".docx";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
 
 /* =====================================================================

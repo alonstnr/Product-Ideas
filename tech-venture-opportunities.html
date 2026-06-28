@@ -74,6 +74,9 @@
   .tab.on .cnt { color: var(--accent); border-color: var(--accent); }
 
   #home-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 4px 0 6px; }
+  #tab-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin: 2px 0 6px; }
+  .dnd-hint { font-size: 12px; color: var(--text-faint); margin: 0 0 2px; }
+  .tab.drop-hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
   #gen-status { font-size: 13px; color: var(--text-dim); min-height: 18px; }
   #gen-status .err { color: var(--red); }
   #gen-status .ok { color: var(--green); }
@@ -125,6 +128,8 @@
     transition: transform .15s ease, border-color .15s ease, background .15s ease;
   }
   .card:hover { transform: translateY(-3px); border-color: var(--accent); background: var(--bg-card-hover); }
+  .card[draggable] { cursor: grab; }
+  .card.dragging { opacity: .45; }
   .card .rank {
     position: absolute; top: 16px; right: 16px;
     font-family: var(--mono); font-size: 13px; color: var(--text-faint);
@@ -276,10 +281,15 @@
 
   <!-- ================= OVERVIEW ================= -->
   <section id="view-overview" class="view active">
+    <p class="dnd-hint">Tip: drag any card onto a tab to move it, or use the “Move to” dropdown on each card.</p>
     <div class="tabbar" id="tabbar"></div>
     <div id="home-actions">
       <button class="dl-btn" id="gen-btn" onclick="generateIdeas()" title="Generate 5 new ideas with AI">✨ Generate 5 new ideas</button>
       <button class="link-btn" onclick="openKeyModal()">⚙ AI key</button>
+    </div>
+    <div id="tab-actions">
+      <button class="dl-btn" id="export-tab-btn" onclick="downloadDocxTab()" title="Export every idea in the current tab as one Word document">⬇ Export this tab (.docx)</button>
+      <button class="link-btn" id="reset-btn" onclick="resetTriage()">↺ Reset triage</button>
       <span id="gen-status"></span>
     </div>
     <div class="chips" id="cat-chips"></div>
@@ -1861,7 +1871,7 @@ function inActiveTab(i) { return assignmentOf(i.id) === activeTab; }
 function renderTabs() {
   $("#tabbar").innerHTML = TABS.map(t => {
     const n = DATA.ideas.filter(i => assignmentOf(i.id) === t.key).length;
-    return `<button class="tab ${t.key === activeTab ? "on" : ""}" data-tab="${t.key}">${esc(t.label)}<span class="cnt">${n}</span></button>`;
+    return `<button class="tab ${t.key === activeTab ? "on" : ""}" data-tab="${t.key}" ondragover="onTabDragOver(event)" ondragleave="onTabDragLeave(event)" ondrop="onTabDrop(event,'${t.key}')">${esc(t.label)}<span class="cnt">${n}</span></button>`;
   }).join("");
   document.querySelectorAll("#tabbar .tab").forEach(b =>
     b.addEventListener("click", () => {
@@ -1879,6 +1889,36 @@ function moveSelect(i) {
       ${TABS.map(t => `<option value="${t.key}" ${assignmentOf(i.id) === t.key ? "selected" : ""}>${esc(t.label)}</option>`).join("")}
     </select>
   </div>`;
+}
+
+/* drag-and-drop: cards onto tabs */
+let _dragId = null;
+function onCardDragStart(ev, id) {
+  _dragId = id;
+  try { ev.dataTransfer.effectAllowed = "move"; ev.dataTransfer.setData("text/plain", id); } catch (e) {}
+  if (ev.currentTarget && ev.currentTarget.classList) ev.currentTarget.classList.add("dragging");
+}
+function onCardDragEnd(ev) {
+  if (ev.currentTarget && ev.currentTarget.classList) ev.currentTarget.classList.remove("dragging");
+  _dragId = null;
+}
+function onTabDragOver(ev) { ev.preventDefault(); try { ev.dataTransfer.dropEffect = "move"; } catch (e) {} ev.currentTarget.classList.add("drop-hover"); }
+function onTabDragLeave(ev) { ev.currentTarget.classList.remove("drop-hover"); }
+function onTabDrop(ev, bucket) {
+  ev.preventDefault();
+  ev.currentTarget.classList.remove("drop-hover");
+  const id = _dragId || (ev.dataTransfer && ev.dataTransfer.getData("text/plain"));
+  if (id) setAssignment(id, bucket);
+  _dragId = null;
+}
+
+function resetTriage() {
+  if (!confirm("Move all ideas back to Home? This clears your High/Med/Low buckets (AI-generated ideas are kept).")) return;
+  assignments = {};
+  saveAssignments();
+  activeTab = "home"; activeCat = "All";
+  renderTabs(); renderChips(); renderCards(); renderTable();
+  setStatus("Triage reset — all ideas are back in Home.", "ok");
 }
 
 /* =====================================================================
@@ -1907,7 +1947,7 @@ function renderCards() {
   $("#card-grid").innerHTML = ideas.map(i => {
     const rank = ranked.indexOf(i) + 1;
     return `
-    <div class="card" onclick="location.hash='#/idea/${i.id}'">
+    <div class="card" draggable="true" ondragstart="onCardDragStart(event,'${i.id}')" ondragend="onCardDragEnd(event)" onclick="location.hash='#/idea/${i.id}'">
       <div class="rank">#${rank}</div>
       <h3>${esc(i.name)}</h3>
       <div class="pitch">${esc(i.pitch)}</div>
@@ -2221,7 +2261,7 @@ function _runs(text) {
   while ((m = re.exec(text))) {
     plain(text.slice(last, m.index));
     if (m[1] !== undefined) out += `<w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">${_xml(m[1])}</w:t></w:r>`;
-    else if (m[2] !== undefined) for (const num of m[2].split(/\s*,\s*/)) out += `<w:hyperlink r:id="rId${parseInt(num, 10) + 1}"><w:r><w:rPr><w:rStyle w:val="Hyperlink"/><w:vertAlign w:val="superscript"/></w:rPr><w:t xml:space="preserve">[${num}]</w:t></w:r></w:hyperlink>`;
+    else if (m[2] !== undefined) for (const num of m[2].split(/\s*,\s*/)) out += `<w:hyperlink r:id="rId${_ridBase + parseInt(num, 10)}"><w:r><w:rPr><w:rStyle w:val="Hyperlink"/><w:vertAlign w:val="superscript"/></w:rPr><w:t xml:space="preserve">[${num}]</w:t></w:r></w:hyperlink>`;
     else out += `<w:r><w:rPr><w:i/><w:color w:val="996600"/></w:rPr><w:t xml:space="preserve">(est.)</w:t></w:r>`;
     last = re.lastIndex;
   }
@@ -2231,7 +2271,9 @@ function _runs(text) {
 function _P(text, style) { return `<w:p>${style ? `<w:pPr><w:pStyle w:val="${style}"/></w:pPr>` : ""}${_runs(text)}</w:p>`; }
 function _BUL(text) { return `<w:p><w:pPr><w:ind w:left="360" w:hanging="220"/></w:pPr>${_runs("•  " + text)}</w:p>`; }
 
-function _docxBody(idea) {
+let _ridBase = 1;
+function _docxBody(idea, srcBase) {
+  _ridBase = srcBase || 1;
   let b = _P(idea.name, "Title");
   b += `<w:p><w:r><w:rPr><w:i/><w:color w:val="555555"/><w:sz w:val="24"/></w:rPr><w:t xml:space="preserve">${_xml(idea.pitch)}</w:t></w:r></w:p>`;
   b += _P(`**Category:** ${idea.category}     **Moat:** ${idea.moatLevel}     **Scale ceiling:** ${idea.scaleCeiling}`);
@@ -2257,7 +2299,7 @@ function _docxBody(idea) {
   b += _P(`**Weighted total: ${weightedTotal(idea).toFixed(1)}/100** — market & moat weighted 1.5×; others 1×.`);
   b += _P("Sources", "Heading1");
   idea.sources.forEach((s, i) => {
-    b += `<w:p><w:pPr><w:ind w:left="360" w:hanging="220"/></w:pPr><w:r><w:t xml:space="preserve">[${i + 1}]  </w:t></w:r><w:hyperlink r:id="rId${i + 2}"><w:r><w:rPr><w:rStyle w:val="Hyperlink"/></w:rPr><w:t xml:space="preserve">${_xml(s.title)}</w:t></w:r></w:hyperlink><w:r><w:t xml:space="preserve"> — ${_xml(s.pub)}</w:t></w:r></w:p>`;
+    b += `<w:p><w:pPr><w:ind w:left="360" w:hanging="220"/></w:pPr><w:r><w:t xml:space="preserve">[${i + 1}]  </w:t></w:r><w:hyperlink r:id="rId${_ridBase + i + 1}"><w:r><w:rPr><w:rStyle w:val="Hyperlink"/></w:rPr><w:t xml:space="preserve">${_xml(s.title)}</w:t></w:r></w:hyperlink><w:r><w:t xml:space="preserve"> — ${_xml(s.pub)}</w:t></w:r></w:p>`;
   });
   return b;
 }
@@ -2275,7 +2317,7 @@ function _docxFiles(idea) {
   const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:styles ${W}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:sz w:val="22"/></w:rPr></w:rPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:pPr><w:spacing w:after="120" w:line="276" w:lineRule="auto"/></w:pPr></w:style><w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:pPr><w:spacing w:after="120"/></w:pPr><w:rPr><w:b/><w:sz w:val="48"/><w:color w:val="1A2129"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:spacing w:before="280" w:after="80"/><w:outlineLvl w:val="0"/></w:pPr><w:rPr><w:b/><w:sz w:val="26"/><w:color w:val="2F6FEB"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:spacing w:before="160" w:after="60"/><w:outlineLvl w:val="1"/></w:pPr><w:rPr><w:b/><w:sz w:val="24"/></w:rPr></w:style><w:style w:type="character" w:styleId="Hyperlink"><w:name w:val="Hyperlink"/><w:rPr><w:color w:val="0563C1"/><w:u w:val="single"/></w:rPr></w:style></w:styles>`;
   const document = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<w:document ${W} xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>${_docxBody(idea)}<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr></w:body></w:document>`;
+<w:document ${W} xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>${_docxBody(idea, 1)}<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr></w:body></w:document>`;
   return [
     { name: "[Content_Types].xml", bytes: _u8(contentTypes) },
     { name: "_rels/.rels", bytes: _u8(rootRels) },
@@ -2285,17 +2327,68 @@ function _docxFiles(idea) {
   ];
 }
 
-function downloadDocxById(id) {
-  const idea = DATA.ideas.find(i => i.id === id);
-  if (!idea) return;
-  const bytes = zipStore(_docxFiles(idea));
+// Shared OOXML constants for both single and multi docs.
+const _DOCX_W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
+const _DOCX_CONTENT_TYPES = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>`;
+const _DOCX_ROOT_RELS = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`;
+const _DOCX_STYLES = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:styles ${_DOCX_W}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:sz w:val="22"/></w:rPr></w:rPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:pPr><w:spacing w:after="120" w:line="276" w:lineRule="auto"/></w:pPr></w:style><w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:pPr><w:spacing w:after="120"/></w:pPr><w:rPr><w:b/><w:sz w:val="48"/><w:color w:val="1A2129"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:spacing w:before="280" w:after="80"/><w:outlineLvl w:val="0"/></w:pPr><w:rPr><w:b/><w:sz w:val="26"/><w:color w:val="2F6FEB"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:spacing w:before="160" w:after="60"/><w:outlineLvl w:val="1"/></w:pPr><w:rPr><w:b/><w:sz w:val="24"/></w:rPr></w:style><w:style w:type="character" w:styleId="Hyperlink"><w:name w:val="Hyperlink"/><w:rPr><w:color w:val="0563C1"/><w:u w:val="single"/></w:rPr></w:style></w:styles>`;
+const _DOCX_SECTPR = `<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr>`;
+const _DOCX_PAGEBREAK = `<w:p><w:r><w:br w:type="page"/></w:r></w:p>`;
+
+// Combine many ideas into one Word document. Each idea's source relationship IDs
+// occupy a contiguous block after styles (rId1), threaded via _docxBody's srcBase.
+function _docxFilesMulti(ideas, docTitle) {
+  let body = _P(docTitle, "Title");
+  body += `<w:p><w:r><w:rPr><w:i/><w:color w:val="555555"/></w:rPr><w:t xml:space="preserve">${_xml(ideas.length + " idea" + (ideas.length > 1 ? "s" : "") + " · generated " + DATA.generated)}</w:t></w:r></w:p>`;
+  let base = 1; // styles is rId1; first idea's sources begin at rId2
+  ideas.forEach((idea, k) => {
+    body += _DOCX_PAGEBREAK + _docxBody(idea, base);
+    base += (idea.sources ? idea.sources.length : 0);
+  });
+  let docRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>`;
+  let rid = 2;
+  ideas.forEach(idea => (idea.sources || []).forEach(s => {
+    docRels += `<Relationship Id="rId${rid++}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="${_xml(s.url)}" TargetMode="External"/>`;
+  }));
+  docRels += `</Relationships>`;
+  const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document ${_DOCX_W} xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>${body}${_DOCX_SECTPR}</w:body></w:document>`;
+  return [
+    { name: "[Content_Types].xml", bytes: _u8(_DOCX_CONTENT_TYPES) },
+    { name: "_rels/.rels", bytes: _u8(_DOCX_ROOT_RELS) },
+    { name: "word/_rels/document.xml.rels", bytes: _u8(docRels) },
+    { name: "word/styles.xml", bytes: _u8(_DOCX_STYLES) },
+    { name: "word/document.xml", bytes: _u8(documentXml) }
+  ];
+}
+
+function triggerDownload(bytes, filename) {
   const blob = new Blob([bytes], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
-  a.href = url;
-  a.download = idea.name.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") + ".docx";
+  a.href = url; a.download = filename;
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
   setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+const _slug = s => s.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").toLowerCase();
+
+function downloadDocxById(id) {
+  const idea = DATA.ideas.find(i => i.id === id);
+  if (!idea) return;
+  triggerDownload(zipStore(_docxFiles(idea)), _slug(idea.name) + ".docx");
+}
+
+function downloadDocxTab() {
+  const ideas = rankedIdeas().filter(inActiveTab);
+  if (!ideas.length) { setStatus("No ideas in this tab to export.", "err"); return; }
+  const label = (TABS.find(t => t.key === activeTab) || { label: "Ideas" }).label;
+  const title = (activeTab === "home" ? "All" : label + "-priority") + " SaaS ideas";
+  triggerDownload(zipStore(_docxFilesMulti(ideas, title)), _slug(title) + ".docx");
+  setStatus(`Exported ${ideas.length} idea${ideas.length > 1 ? "s" : ""} from ${label} as one Word file.`, "ok");
 }
 
 /* =====================================================================

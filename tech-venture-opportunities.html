@@ -60,8 +60,55 @@
   .view.active { display: block; }
   @keyframes fadein { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
 
+  /* ---------- tab bar ---------- */
+  .tabbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 8px; border-bottom: 1px solid var(--border-soft); padding-bottom: 14px; }
+  .tab {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--border); background: var(--bg-soft); color: var(--text-dim);
+    border-radius: 10px; padding: 8px 16px; font-size: 14px; font-weight: 600; cursor: pointer;
+    transition: all .15s ease; user-select: none;
+  }
+  .tab:hover { border-color: var(--accent); color: var(--text); }
+  .tab.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .tab .cnt { font-family: var(--mono); font-size: 11.5px; font-weight: 700; background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: 999px; padding: 0 7px; color: var(--text-faint); }
+  .tab.on .cnt { color: var(--accent); border-color: var(--accent); }
+
+  #home-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 4px 0 6px; }
+  #gen-status { font-size: 13px; color: var(--text-dim); min-height: 18px; }
+  #gen-status .err { color: var(--red); }
+  #gen-status .ok { color: var(--green); }
+  .link-btn { background: none; border: none; color: var(--text-faint); font-size: 12.5px; cursor: pointer; text-decoration: underline; padding: 0; font-family: inherit; }
+  .link-btn:hover { color: var(--accent); }
+  .spin { display: inline-block; width: 13px; height: 13px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin .7s linear infinite; vertical-align: -2px; margin-right: 6px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ---------- move-to-bucket control ---------- */
+  .move-row { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+  .move-row label { font-size: 11px; color: var(--text-faint); text-transform: uppercase; letter-spacing: .07em; }
+  .move-select {
+    flex: 1; background: var(--bg-soft); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 10px; font-size: 12.5px; font-family: inherit; cursor: pointer;
+  }
+  .move-select:hover { border-color: var(--accent); }
+
+  .badge.gen { background: rgba(188,140,255,.14); color: var(--purple); border: 1px solid rgba(188,140,255,.45); }
+
+  /* ---------- modal ---------- */
+  .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: none; align-items: center; justify-content: center; z-index: 50; padding: 20px; }
+  .modal-bg.on { display: flex; }
+  .modal { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; max-width: 460px; width: 100%; }
+  .modal h3 { font-size: 17px; margin-bottom: 6px; }
+  .modal p { font-size: 13px; color: var(--text-dim); margin-bottom: 14px; }
+  .modal label { display: block; font-size: 12px; color: var(--text-faint); margin: 10px 0 4px; text-transform: uppercase; letter-spacing: .06em; }
+  .modal input, .modal select { width: 100%; background: var(--bg-soft); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; font-size: 13.5px; font-family: inherit; }
+  .modal .row { display: flex; gap: 12px; margin-top: 18px; }
+  .modal .row button { flex: 1; border-radius: 8px; padding: 9px 14px; font-size: 13.5px; font-weight: 600; cursor: pointer; border: 1px solid var(--border); }
+  .modal .row .save { background: var(--accent); color: #06121f; border-color: var(--accent); }
+  .modal .row .cancel { background: transparent; color: var(--text-dim); }
+  .modal .warn { font-size: 11.5px; color: var(--amber); margin-top: 12px; line-height: 1.5; }
+
   /* ---------- filter chips ---------- */
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 18px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 18px; }
   .chip {
     border: 1px solid var(--border); background: var(--bg-soft); color: var(--text-dim);
     border-radius: 999px; padding: 5px 14px; font-size: 13px; cursor: pointer;
@@ -229,6 +276,12 @@
 
   <!-- ================= OVERVIEW ================= -->
   <section id="view-overview" class="view active">
+    <div class="tabbar" id="tabbar"></div>
+    <div id="home-actions">
+      <button class="dl-btn" id="gen-btn" onclick="generateIdeas()" title="Generate 5 new ideas with AI">✨ Generate 5 new ideas</button>
+      <button class="link-btn" onclick="openKeyModal()">⚙ AI key</button>
+      <span id="gen-status"></span>
+    </div>
     <div class="chips" id="cat-chips"></div>
     <div class="grid" id="card-grid"></div>
 
@@ -259,8 +312,29 @@
   </section>
 
   <footer>
-    Research compiled June 2026 via parallel web research (market timing, pain-point mining, competitive landscape, moat stress-testing). All quantitative claims are sourced or explicitly labeled as estimates. This is research, not investment advice.
+    Research compiled June 2026 via parallel web research (market timing, pain-point mining, competitive landscape, moat stress-testing). All quantitative claims are sourced or explicitly labeled as estimates. This is research, not investment advice. Ideas tagged <span class="badge gen" style="padding:1px 7px">AI · unverified</span> were generated on-device and are NOT source-checked.
   </footer>
+</div>
+
+<!-- API key modal for AI generation -->
+<div class="modal-bg" id="key-modal">
+  <div class="modal">
+    <h3>AI generation settings</h3>
+    <p>Your key is stored only in this browser (localStorage) and reused on every click — it is never sent anywhere except directly to the provider you choose, and never committed to the repo or deployment.</p>
+    <label for="km-provider">Provider</label>
+    <select id="km-provider">
+      <option value="anthropic">Anthropic (Claude)</option>
+      <option value="openai">OpenAI</option>
+      <option value="gemini">Google Gemini</option>
+    </select>
+    <label for="km-key">API key</label>
+    <input id="km-key" type="password" placeholder="paste your API key" autocomplete="off" />
+    <div class="row">
+      <button class="cancel" onclick="closeKeyModal()">Cancel</button>
+      <button class="save" onclick="saveKeyModal()">Save</button>
+    </div>
+    <div class="warn">⚠ Generated ideas are AI-produced and not source-verified — treat their stats and links as claims to check, unlike the curated list.</div>
+  </div>
 </div>
 
 <script>
@@ -1763,6 +1837,51 @@ function moatBadge(level) {
 const rankedIdeas = () => [...DATA.ideas].sort((a, b) => weightedTotal(b) - weightedTotal(a));
 
 /* =====================================================================
+   Tabs + triage buckets (persisted in localStorage)
+   ===================================================================== */
+const TABS = [
+  { key: "home", label: "Home" },
+  { key: "high", label: "High" },
+  { key: "med", label: "Med" },
+  { key: "low", label: "Low" }
+];
+const LS = { assign: "tva.assignments", custom: "tva.customIdeas", key: "tva.apiKey", provider: "tva.provider" };
+let activeTab = "home";
+function loadJSON(k, fallback) { try { return JSON.parse(localStorage.getItem(k)) || fallback; } catch (e) { return fallback; } }
+let assignments = loadJSON(LS.assign, {});
+function assignmentOf(id) { return assignments[id] || "home"; }
+function saveAssignments() { try { localStorage.setItem(LS.assign, JSON.stringify(assignments)); } catch (e) {} }
+function setAssignment(id, bucket) {
+  if (bucket === "home") delete assignments[id]; else assignments[id] = bucket;
+  saveAssignments();
+  renderTabs(); renderCards(); renderTable();
+}
+function inActiveTab(i) { return assignmentOf(i.id) === activeTab; }
+
+function renderTabs() {
+  $("#tabbar").innerHTML = TABS.map(t => {
+    const n = DATA.ideas.filter(i => assignmentOf(i.id) === t.key).length;
+    return `<button class="tab ${t.key === activeTab ? "on" : ""}" data-tab="${t.key}">${esc(t.label)}<span class="cnt">${n}</span></button>`;
+  }).join("");
+  document.querySelectorAll("#tabbar .tab").forEach(b =>
+    b.addEventListener("click", () => {
+      activeTab = b.dataset.tab;
+      $("#home-actions").style.display = activeTab === "home" ? "flex" : "none";
+      renderTabs(); renderCards(); renderTable();
+    }));
+  $("#home-actions").style.display = activeTab === "home" ? "flex" : "none";
+}
+
+function moveSelect(i) {
+  return `<div class="move-row" onclick="event.stopPropagation()">
+    <label>Move to</label>
+    <select class="move-select" onchange="setAssignment('${i.id}', this.value)">
+      ${TABS.map(t => `<option value="${t.key}" ${assignmentOf(i.id) === t.key ? "selected" : ""}>${esc(t.label)}</option>`).join("")}
+    </select>
+  </div>`;
+}
+
+/* =====================================================================
    Overview: category chips
    ===================================================================== */
 let activeCat = "All";
@@ -1778,9 +1897,15 @@ function renderChips() {
    Overview: cards
    ===================================================================== */
 function renderCards() {
-  const ideas = rankedIdeas().filter(i => activeCat === "All" || i.category === activeCat);
+  const ranked = rankedIdeas();
+  const ideas = ranked.filter(i => inActiveTab(i) && (activeCat === "All" || i.category === activeCat));
+  if (!ideas.length) {
+    const tabLabel = (TABS.find(t => t.key === activeTab) || {}).label || "this tab";
+    $("#card-grid").innerHTML = `<div style="grid-column:1/-1;padding:30px 4px;color:var(--text-faint);font-size:14px">No ideas in ${esc(tabLabel)} yet${activeTab === "home" ? "." : " — move ideas here using the “Move to” dropdown on each card."}</div>`;
+    return;
+  }
   $("#card-grid").innerHTML = ideas.map(i => {
-    const rank = rankedIdeas().indexOf(i) + 1;
+    const rank = ranked.indexOf(i) + 1;
     return `
     <div class="card" onclick="location.hash='#/idea/${i.id}'">
       <div class="rank">#${rank}</div>
@@ -1790,12 +1915,14 @@ function renderCards() {
         <span class="tag">${esc(i.category)}</span>
         ${moatBadge(i.moatLevel)}
         <span class="badge scale">${esc(i.scaleCeiling)}</span>
+        ${i.generated ? '<span class="badge gen">AI · unverified</span>' : ""}
       </div>
       <div class="stats">
         <div class="stat"><div class="v score-pill">${weightedTotal(i).toFixed(1)}</div><div class="k">Score /100</div></div>
         <div class="stat"><div class="v">${esc(i.tamShort)}</div><div class="k">TAM ${i.tamSourced ? "" : "(est.)"}</div></div>
         <div class="stat"><div class="v">${esc(i.startupCost)}</div><div class="k">Build cost (est.)</div></div>
       </div>
+      ${moveSelect(i)}
       <button class="card-dl" onclick="event.stopPropagation();downloadDocxById('${i.id}')" title="Download this idea as a Word document">⬇ Download as Word (.docx)</button>
     </div>`;
   }).join("");
@@ -1815,7 +1942,7 @@ function renderTable() {
   $("#cmp-table thead").innerHTML = "<tr>" + cols.map(c =>
     `<th data-k="${c.key}">${esc(c.label)}${sortKey === c.key ? `<span class="arrow">${sortDir > 0 ? "▲" : "▼"}</span>` : ""}</th>`).join("") + "</tr>";
 
-  let ideas = rankedIdeas().filter(i => activeCat === "All" || i.category === activeCat);
+  let ideas = rankedIdeas().filter(i => inActiveTab(i) && (activeCat === "All" || i.category === activeCat));
   ideas.sort((a, b) => {
     let va, vb;
     if (sortKey === "name") { va = a.name; vb = b.name; return sortDir * va.localeCompare(vb); }
@@ -1961,9 +2088,11 @@ function renderDetail(id) {
         <span class="tag">${esc(idea.category)}</span>
         ${moatBadge(idea.moatLevel)}
         <span class="badge scale">${esc(idea.scaleCeiling)}</span>
+        ${idea.generated ? '<span class="badge gen">AI · unverified</span>' : ""}
       </div>
       <h2>${esc(idea.name)}</h2>
       <div class="pitch">${esc(idea.pitch)}</div>
+      <div style="max-width:280px">${moveSelect(idea)}</div>
       <div class="detail-stats">
         <div class="stat"><div class="v score-pill">${weightedTotal(idea).toFixed(1)}</div><div class="k">Weighted score</div></div>
         <div class="stat"><div class="v">${esc(idea.tamShort)}${idea.tamSourced ? "" : ' <span class="est">est.</span>'}</div><div class="k">TAM</div></div>
@@ -2170,6 +2299,170 @@ function downloadDocxById(id) {
 }
 
 /* =====================================================================
+   AI idea generation (browser-side, key stored in localStorage)
+   ===================================================================== */
+// OPTIONAL (private local copy ONLY): you may hard-code a key here to skip the
+// one-time prompt. WARNING: never commit/deploy a filled-in value — this file is
+// public, and a committed key WILL be stolen. Leave "" in the repo.
+const EMBEDDED_API_KEY = "";
+
+const GEN_MODELS = { anthropic: "claude-opus-4-8", openai: "gpt-4o", gemini: "gemini-2.0-flash" };
+function getProvider() { return localStorage.getItem(LS.provider) || "anthropic"; }
+function getKey() { return EMBEDDED_API_KEY || localStorage.getItem(LS.key) || ""; }
+
+function openKeyModal() {
+  $("#km-provider").value = getProvider();
+  $("#km-key").value = localStorage.getItem(LS.key) || "";
+  $("#key-modal").classList.add("on");
+}
+function closeKeyModal() { $("#key-modal").classList.remove("on"); }
+function saveKeyModal() {
+  const p = $("#km-provider").value, k = $("#km-key").value.trim();
+  localStorage.setItem(LS.provider, p);
+  if (k) localStorage.setItem(LS.key, k);
+  closeKeyModal();
+  setStatus(k ? "Key saved — click Generate." : "Provider saved.", "ok");
+}
+function setStatus(msg, cls) { $("#gen-status").innerHTML = msg ? `<span class="${cls || ""}">${msg}</span>` : ""; }
+
+const SOLO_BRIEF = "Solo-buildable, low-capital, mostly-non-technical B2B SaaS ideas. Each must be launchable by ONE non-technical founder on no-code/AI tooling for under ~$10k, have a real 'why now', a defensible (honestly graded) moat, and an honest scale ceiling. Avoid saturated categories and thin AI wrappers.";
+
+function genPrompt() {
+  const existing = DATA.ideas.map(i => i.name).join("; ");
+  return `You are a skeptical VC analyst. Generate exactly 5 NEW ${SOLO_BRIEF}
+They must be DISTINCT from these existing ideas: ${existing}.
+
+Return ONLY a JSON array (no prose, no markdown fences) of 5 objects with EXACTLY this schema:
+{
+ "name": string, "pitch": string (1 sentence),
+ "category": string, "moatLevel": "Solid"|"Moderate",
+ "scaleCeiling": string (e.g. "Bootstrap ($1-5M)" or "Bootstrap → Mid"),
+ "model": string, "tamShort": string, "tamNum": number, "timeToMarket": string, "startupCost": string,
+ "problem": [string,string], "product": [string,string], "buildStack": [string,string],
+ "moat": [string,string], "whyNow": [string,string], "businessModel": [string,string],
+ "gtm": [string,string], "risks": [string,string,string],
+ "market": { "rows": [{"label":"TAM","value":string,"why":string},{"label":"SAM","value":string,"why":string},{"label":"SOM","value":string,"why":string}], "note": string },
+ "competitors": [{"name":string,"what":string,"win":string},{"name":string,"what":string,"win":string}],
+ "scores": { "market":{"score":1-10,"why":string}, "moat":{"score":1-10,"why":string}, "differentiation":{"score":1-10,"why":string}, "feasibility":{"score":1-10,"why":string}, "timing":{"score":1-10,"why":string}, "founder":{"score":1-10,"why":string} },
+ "bearCase": string,
+ "sources": [{"title":string,"url":string,"pub":string}]
+}
+Rules: Do NOT use bracketed citation markers like [1] anywhere in the prose. Put any references only in the sources array (1-3 plausible items). Keep prose concrete and concise. Output the raw JSON array only.`;
+}
+
+async function callLLM(prompt) {
+  const provider = getProvider(), key = getKey(), model = GEN_MODELS[provider];
+  if (!key) throw new Error("NO_KEY");
+  if (provider === "anthropic") {
+    const r = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" },
+      body: JSON.stringify({ model, max_tokens: 8000, messages: [{ role: "user", content: prompt }] })
+    });
+    if (!r.ok) throw new Error("HTTP " + r.status + ": " + (await r.text()).slice(0, 200));
+    const j = await r.json();
+    return (j.content || []).map(b => b.text || "").join("");
+  }
+  if (provider === "openai") {
+    const r = await fetch("https://api.openai.com/v1/chat/completions", {
+      method: "POST",
+      headers: { "content-type": "application/json", "authorization": "Bearer " + key },
+      body: JSON.stringify({ model, messages: [{ role: "user", content: prompt }] })
+    });
+    if (!r.ok) throw new Error("HTTP " + r.status + ": " + (await r.text()).slice(0, 200));
+    const j = await r.json();
+    return j.choices?.[0]?.message?.content || "";
+  }
+  // gemini
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+  });
+  if (!r.ok) throw new Error("HTTP " + r.status + ": " + (await r.text()).slice(0, 200));
+  const j = await r.json();
+  return (j.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("");
+}
+
+function extractJSON(text) {
+  let t = String(text).trim().replace(/^```(?:json)?/i, "").replace(/```$/, "").trim();
+  const a = t.indexOf("["), b = t.lastIndexOf("]");
+  if (a !== -1 && b !== -1 && b > a) t = t.slice(a, b + 1);
+  return JSON.parse(t);
+}
+
+const _stripRefs = s => String(s == null ? "" : s).replace(/\[\d+(?:\s*,\s*\d+)*\]/g, "").trim();
+function _coerceScore(v) { const n = Math.round(Number(v)); return Math.max(1, Math.min(10, isFinite(n) ? n : 5)); }
+let _genSeq = 0;
+function validateIdea(raw) {
+  if (!raw || typeof raw !== "object" || !raw.name || !raw.pitch) return null;
+  const arr = (x, min) => Array.isArray(x) && x.length >= (min || 1) ? x.map(_stripRefs) : null;
+  const dims = ["market", "moat", "differentiation", "feasibility", "timing", "founder"];
+  const scores = {};
+  for (const d of dims) {
+    const s = raw.scores && raw.scores[d];
+    if (!s || s.score == null) return null;
+    scores[d] = { score: _coerceScore(s.score), why: _stripRefs(s.why) || "—" };
+  }
+  const rows = (raw.market && Array.isArray(raw.market.rows) ? raw.market.rows : []).map(r => ({ label: _stripRefs(r.label) || "—", value: _stripRefs(r.value) || "—", why: _stripRefs(r.why) }));
+  if (rows.length < 1) return null;
+  const comps = (Array.isArray(raw.competitors) ? raw.competitors : []).map(c => ({ name: _stripRefs(c.name) || "—", what: _stripRefs(c.what), win: _stripRefs(c.win) }));
+  const srcs = (Array.isArray(raw.sources) ? raw.sources : []).filter(s => s && s.url && /^https?:\/\//.test(s.url)).map(s => ({ title: _stripRefs(s.title) || s.url, url: s.url, pub: _stripRefs(s.pub) || "source" }));
+  const problem = arr(raw.problem), product = arr(raw.product), buildStack = arr(raw.buildStack),
+        moat = arr(raw.moat), whyNow = arr(raw.whyNow), businessModel = arr(raw.businessModel),
+        gtm = arr(raw.gtm), risks = arr(raw.risks);
+  if (!problem || !product || !buildStack || !moat || !whyNow || !businessModel || !gtm || !risks) return null;
+  const ml = raw.moatLevel === "Strong" || raw.moatLevel === "Solid" || raw.moatLevel === "Moderate" ? raw.moatLevel : "Moderate";
+  return {
+    id: "gen-" + (Date.now().toString(36)) + "-" + (_genSeq++),
+    generated: true,
+    name: _stripRefs(raw.name), pitch: _stripRefs(raw.pitch),
+    category: _stripRefs(raw.category) || "AI-Generated", moatLevel: ml,
+    scaleCeiling: _stripRefs(raw.scaleCeiling) || "Bootstrap",
+    model: _stripRefs(raw.model) || "Subscription",
+    tamShort: _stripRefs(raw.tamShort) || "n/a", tamNum: Number(raw.tamNum) || 0, tamSourced: false,
+    timeToMarket: _stripRefs(raw.timeToMarket) || "—", startupCost: _stripRefs(raw.startupCost) || "—",
+    problem, product, buildStack, moat,
+    market: { rows, note: _stripRefs(raw.market && raw.market.note) },
+    whyNow, businessModel, competitors: comps.length ? comps : [{ name: "—", what: "", win: "" }],
+    gtm, risks,
+    scores, bearCase: _stripRefs(raw.bearCase) || "—",
+    sources: srcs.length ? srcs : [{ title: "AI-generated — no verified source", url: "https://www.google.com/search?q=" + encodeURIComponent(raw.name), pub: "unverified" }]
+  };
+}
+
+function saveCustom() {
+  try { localStorage.setItem(LS.custom, JSON.stringify(DATA.ideas.filter(i => i.generated))); } catch (e) {}
+}
+
+let _generating = false;
+async function generateIdeas() {
+  if (_generating) return;
+  if (!getKey()) { openKeyModal(); setStatus("Add an API key to generate.", "err"); return; }
+  _generating = true;
+  const btn = $("#gen-btn"); btn.disabled = true; btn.style.opacity = ".6";
+  setStatus('<span class="spin"></span>Generating 5 ideas…');
+  try {
+    const text = await callLLM(genPrompt());
+    let parsed;
+    try { parsed = extractJSON(text); } catch (e) { throw new Error("Could not parse model output as JSON."); }
+    if (!Array.isArray(parsed)) parsed = [parsed];
+    const added = [];
+    for (const raw of parsed) { const v = validateIdea(raw); if (v) { DATA.ideas.push(v); added.push(v); } }
+    if (!added.length) throw new Error("Model returned no valid ideas. Try again.");
+    saveCustom();
+    activeTab = "home"; activeCat = "All";
+    renderTabs(); renderChips(); renderCards(); renderTable(); renderRadarToggles(); renderRadar();
+    setStatus(`Added ${added.length} AI idea${added.length > 1 ? "s" : ""} to Home (tagged “AI · unverified”).`, "ok");
+  } catch (e) {
+    const m = e && e.message === "NO_KEY" ? "No API key set." : (e && e.message) || "Generation failed.";
+    setStatus("Error: " + m + ' — check your key/provider via ⚙ AI key.', "err");
+  } finally {
+    _generating = false; btn.disabled = false; btn.style.opacity = "1";
+  }
+}
+
+/* =====================================================================
    Router
    ===================================================================== */
 function route() {
@@ -2191,7 +2484,11 @@ window.addEventListener("hashchange", route);
    Init
    ===================================================================== */
 function init() {
-  $("#meta-line").textContent = `Generated ${DATA.generated} · ${DATA.ideas.length} ideas from a long-list of 40+ · all sources linked in each dossier`;
+  // merge any AI-generated ideas saved in this browser
+  const custom = loadJSON(LS.custom, []);
+  if (Array.isArray(custom)) for (const c of custom) { if (c && c.id && !DATA.ideas.some(i => i.id === c.id)) { c.generated = true; DATA.ideas.push(c); } }
+  $("#meta-line").textContent = `Generated ${DATA.generated} · ${DATA.ideas.length} ideas · triage with the Home/High/Med/Low tabs · sources linked in each dossier`;
+  renderTabs();
   renderChips();
   renderCards();
   renderTable();

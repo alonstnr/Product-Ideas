@@ -271,11 +271,11 @@
 <div class="wrap">
   <header class="site">
     <div class="kicker">Venture-Grade Opportunity Research · July 2026</div>
-    <h1>10 Venture-Grade Tech Opportunities</h1>
-    <div class="sub">Ten product ideas held to a top-tier-investor bar: meaningful differentiation, a durable and compounding moat, a plausible path to $100M+ ARR, a hard "why now" — and still buildable by a single non-technical founder shipping a v1 wedge in 12–24 months with AI-assisted development and off-the-shelf models. Distilled from a 30-candidate long-list via four parallel research agents (~90 sourced searches) and a brutal moat/business-model stress test that killed 20 candidates.</div>
+    <h1>Venture-Grade Tech Opportunities</h1>
+    <div class="sub">Ten B2B ideas held to a top-tier-investor bar — meaningful differentiation, a durable compounding moat, a plausible path to $100M+ ARR, a hard "why now" — plus ten consumer (B2C) ideas in their own tab at an honest ≥$10M-ARR bar. All buildable by a single non-technical founder shipping a v1 wedge in 12–24 months with AI-assisted development and off-the-shelf models. Distilled from ~50 researched candidates via six parallel research agents (~135 sourced searches) and brutal moat/business-model stress tests that killed 29 of them.</div>
     <div class="meta" id="meta-line"></div>
     <div class="legend-note" id="legend-note">
-      <b>How to read this report.</b> Cards are ranked by weighted score (market &amp; moat ×1.5, differentiation ×1.25). Each idea carries a purple <span class="badge scale" style="padding:1px 7px">$100M path</span> badge — the honest verdict on whether $100M ARR is plausible, a stretch, or contested. Click any card or row for the full dossier: the problem and buyer, moat mechanics and <b>how they compound</b>, TAM/SAM/SOM with the reasoning, why-now, path-to-$100M math, named competitors, GTM wedge, risks, bear case, scoring, and clickable sources. Figures marked <span class="est">est.</span> are estimates; everything else links to a source. The recurring pattern: money workflows in verticals with no modern system of record, priced against labor — several use zero-risk "found money" audits as the go-to-market.
+      <b>How to read this report.</b> Cards are ranked by weighted score (market &amp; moat ×1.5, differentiation ×1.25). Each idea carries a purple <span class="badge scale" style="padding:1px 7px">$100M path</span> badge — the honest verdict on whether $100M ARR is plausible, a stretch, or contested. Click any card or row for the full dossier: the problem and buyer, moat mechanics and <b>how they compound</b>, TAM/SAM/SOM with the reasoning, why-now, path-to-$100M math, named competitors, GTM wedge, risks, bear case, scoring, and clickable sources. Figures marked <span class="est">est.</span> are estimates; everything else links to a source. The recurring pattern: money workflows in verticals with no modern system of record, priced against labor — several use zero-risk "found money" audits as the go-to-market. The <b>B2C</b> tab holds a separate consumer set researched to a deliberately lower bar — ≥$10M ARR plausible rather than $100M — with moats and ChatGPT-absorption risk graded just as honestly; its badges show the "$10M ARR" verdict instead.
     </div>
   </header>
 
@@ -1105,6 +1105,700 @@ const DATA = { generated: "July 3, 2026", weights: { market: 1.5, moat: 1.5, dif
       { title: "Comulate company profile — Applied Systems Epic-access lockout and monopolization accusations", url: "https://www.cbinsights.com/company/comulate", pub: "CB Insights" },
       { title: "~39,000 US independent P&C agencies", url: "https://www.insurancebusinessmag.com/us/news/breaking-news/independent-pandc-insurance-agencies-in-the-us--how-are-they-doing-507443.aspx", pub: "Insurance Business" }
     ]
+  },
+
+  /* ============================ B2C SET ============================ */
+  { id: "b2c-medbill", defaultTab: "b2c",
+    name: "Medical Bill Auditor + Negotiation Copilot",
+    pitch: "Upload a hospital bill; AI cross-checks it against the hospital's own government-mandated price files and charity-care rules, then generates and tracks the dispute — at one-tenth the price of human negotiation services.",
+    category: "Health & Money", moatLevel: "Solid", scaleCeiling: "$10M ARR: clear · $30M+ ceiling",
+    model: "Per-incident fee ($49–99/bill) or % of savings", tamShort: "$30M+ ARR ceiling (est.)", tamNum: 0.03, tamSourced: false,
+    timeToMarket: "4–7 months", startupCost: "$10–30k",
+    problem: [
+      "Nearly half of medical bills contain errors [1], and ~100M Americans hold medical debt (est.). The human fix is expensive: Goodbill charges **20% of savings capped at $1,000**, Resolve and Granted run similar service-first models [2,3] — all human-powered, which caps their reach and keeps prices high.",
+      "The buyer is anyone staring at a shock hospital bill. Today they pay a negotiation service 10–25% of savings, beg a charity-care office, or just pay the wrong amount. Nobody sells a **self-serve software product** in this lane — every incumbent found by the research is a human service."
+    ],
+    product: [
+      "Upload the itemized bill + EOB → the AI cross-checks every line against the hospital's own CMS-mandated machine-readable price file (standardized templates since July 2024; 'estimated allowed amounts' required since Jan 2025 [4]), screens 501(r) charity-care eligibility for that specific hospital, flags errors and overcharges, generates the dispute letter and negotiation script, and runs the multi-month follow-up thread with deadline tracking.",
+      "Differentiation: the incumbents sell human labor; this sells software on a **proprietary cleaned corpus of hospital price data** the incumbents don't systematically exploit and ChatGPT doesn't contain. Bundled second capability: insurance-denial appeal generation — funded players (Claimable, Sheer Health) and free nonprofits already commoditize the standalone appeal letter [5], so 'denied OR overbilled, we fight it' is a feature here, not a separate company."
+    ],
+    buildStack: [
+      "**v1 wedge:** the MRF data pipeline (CMS publishes the schema on GitHub [4]) + LLM bill parsing + letter generation, launched as a reviewed service on the first ~200 cases to build outcome data. AI-assisted development covers the pipeline; no licenses required — medical-bill advocacy has no licensing regime (certification is voluntary), though %-of-savings fees need a state-by-state check against debt-adjusting statutes (flat fees where ambiguous, est.).",
+      "FTC hygiene from day one: Health Breach Notification Rule compliance (no ad pixels on health data — the GoodRx precedent) and no overclaimed savings (the DoNotPay order sets the marketing rules) [6]."
+    ],
+    moat: [
+      "**Government-mandated data substrate:** the cleaned, queryable corpus of hospital MRFs — buildable now for the first time, painful to replicate, and the substance behind every dispute ('the hospital's own file says the negotiated rate is $3,400, you were billed $9,100').",
+      "**Outcome flywheel:** every case adds which-argument-worked-at-which-hospital data, compounding into win-rate claims no copycat starts with. Programmatic SEO per hospital/procedure ('what should an MRI cost at X') earns clicks precisely because the answer isn't in any model [7].",
+      "Honest cap: the pipeline is copyable by a funded team, and Goodbill/Granted could ship self-serve tiers — the defense is speed plus the outcome corpus. ChatGPT-absorption verdict from the stress test: **survives** — chat drafts a letter but holds no hospital rate tables, no charity-care logic per hospital, and won't run a four-month follow-up [3]."
+    ],
+    market: { rows: [
+      { label: "TAM", value: "$2B+/yr (est.)", why: "US consumer spend-equivalent on bill errors: ~100M with medical debt (est.), 'nearly half of bills contain errors' [1], against service fees of 10–25% of savings [2]." },
+      { label: "SAM", value: "$150–400M/yr (est.)", why: "Self-serve-willing households at $49–99/bill or 10–15% success fees, reached via SEO/press/communities (est.)." },
+      { label: "SOM", value: "$8–30M ARR (est.)", why: "120k flat-fee audits/yr × $69 ≈ $8.3M, or 15–20k assisted negotiations × $500 ≈ $7.5–10M; ceiling $30M+ as the software price expands the market the human services can't serve (est.)." }
+    ], note: "Per-incident pricing sidesteps the consumer-churn problem entirely — the metric is cases and referrals, not renewals. The stress test rated this the best data-moat-per-dollar of any B2C candidate." },
+    whyNow: [
+      "The data just became real: since July 2024 hospital MRFs must follow a CMS template, since Jan 2025 they must include estimated allowed amounts, and CMS stepped up enforcement after 63% of major hospitals used placeholder codes [4] — a usable national price corpus exists for the first time.",
+      "Medical-debt anger is a permanent news cycle, and the incumbent generation (Goodbill, Granted, CareRoute) validated willingness to pay while staying human-service-shaped [2,3] — the self-serve software slot is open now."
+    ],
+    businessModel: [
+      "**Pricing:** $49–99 flat per bill audit, or 10–15% of verified savings on negotiations (undercutting the 20%+ services [2]); denial-appeal add-on per incident. Web checkout (post-Epic rulings) keeps app-store tax off high-ticket transactions [8].",
+      "**Margins:** LLM COGS is cents per bill; human QA on negotiation cases keeps blended margins ~75% (est.). CAC $20–60/case via programmatic SEO + Reddit + press (est.) against $100–500 revenue per case.",
+      "**Path to $10M+:** 120k audits or ~18k negotiations a year — 0.02% of the medical-debt population; ceiling $30M+ with the employer/B2B2C second act (est.)."
+    ],
+    competitors: [
+      { name: "Goodbill / Resolve / Granted / CareRoute", what: "Human negotiation services at 20%+ of savings [2,3]", win: "Software at one-tenth the price serves the 95% of bills too small for a human service; their pricing pages are this product's billboard." },
+      { name: "Dollar For (nonprofit)", what: "Free charity-care application help", win: "Complementary — charity-care screening is one module here; the audit/negotiation/tracking engine is the paid product." },
+      { name: "ChatGPT / free letter generators", what: "Draft dispute letters from a prompt", win: "No hospital rate tables, no 501(r) logic per hospital, no outcome data, no follow-up management — the letter was never the hard part." }
+    ],
+    gtm: [
+      "Programmatic SEO on the price corpus (per-hospital, per-procedure pages), r/personalfinance and r/HealthInsurance where bill-shock threads recur daily, and press — this category earns national coverage on demand.",
+      "First 100 cases run half-manually to build the outcome dataset and testimonials; success-fee option removes all buyer risk (the same found-money motion as the B2B set)."
+    ],
+    risks: [
+      "**MRF data quality:** hospital files remain garbage in some states, weakening the 'we know the real price' pitch where it matters most.",
+      "**Incumbent self-serve tier:** Goodbill or Granted ships a $49 software product with an existing brand.",
+      "**Marketing compliance:** overclaiming savings is the DoNotPay trap; FTC scrutiny of consumer legal/financial AI is active [6]."
+    ],
+    scores: {
+      market: { score: 5, why: "Huge population but per-incident economics cap the honest ceiling near $30M+ (est.) — strong for B2C, small beside the B2B finalists." },
+      moat: { score: 7, why: "Government-mandated data substrate + outcome flywheel is the best B2C moat found; docked for pipeline copyability by a funded team [4]." },
+      differentiation: { score: 8, why: "Only self-serve software position in a lane of human services charging 10x more [2,3]." },
+      feasibility: { score: 8, why: "Documents in, letters out, public data pipeline; no licenses; FTC hygiene is a checklist, not a wall." },
+      timing: { score: 9, why: "The price corpus became genuinely usable in 2024–25 [4] and enforcement is tightening — the substrate is new." },
+      founder: { score: 8, why: "SEO + Reddit + press are open channels; success-fee pricing removes trust barriers; no insider access needed." }
+    },
+    bearCase: "MRF data stays too dirty in half the states, negotiations stay human-heavy, and a funded incumbent ships self-serve first — leaving a $2–5M regional service. Mitigant: per-incident economics are profitable at small scale, and the outcome corpus plus SEO estate is exactly what Goodbill-class players would acquire.",
+    sources: [
+      { title: "Hit with a big medical bill? Nearly half contain errors (Patient Advocate Foundation via CR)", url: "https://www.consumerreports.org/money/medical-billing/hit-with-a-big-medical-bill-do-this-a2324099197/", pub: "Consumer Reports" },
+      { title: "Goodbill — 20% of savings, $1,000 cap (incumbent pricing)", url: "https://www.goodbill.com/patients", pub: "Goodbill" },
+      { title: "Granted vs Goodbill — the service-first incumbent landscape", url: "https://grantedhealth.com/blog/granted-vs-goodbill-all-medical-bills-vs-hospital-only-negotiation", pub: "Granted" },
+      { title: "CMS hospital price transparency — template mandate, allowed amounts, enforcement", url: "https://www.cms.gov/priorities/key-initiatives/hospital-price-transparency", pub: "CMS" },
+      { title: "AI-powered insurance-denial appeals (Claimable ~80% success; free nonprofit rivals)", url: "https://www.pymnts.com/artificial-intelligence-2/2026/insurance-denials-meet-their-match-in-ai-powered-appeals/", pub: "PYMNTS" },
+      { title: "FTC finalizes DoNotPay order — marketing rules for consumer legal/financial AI", url: "https://www.ftc.gov/news-events/news/press-releases/2025/02/ftc-finalizes-order-donotpay-prohibits-deceptive-ai-lawyer-claims-imposes-monetary-relief-requires", pub: "FTC" },
+      { title: "AI Overviews cut informational CTR ~58% — programmatic SEO on proprietary data survives", url: "https://almcorp.com/blog/google-ai-overviews-publisher-traffic-decline-antitrust-lawsuit-analysis/", pub: "ALM Corp" },
+      { title: "Apple external-payment-link rulings — web checkout economics for high-ticket consumer services", url: "https://www.macrumors.com/2025/12/11/apple-app-store-fees-external-payment-links/", pub: "MacRumors" }
+    ]
+  },
+
+  /* ----------------------------------------------------------------- */
+  { id: "b2c-executor", defaultTab: "b2c",
+    name: "Executor OS — After-Death Admin Copilot",
+    pitch: "TurboTax for settling an estate: county-aware probate checklists, auto-drafted court forms, and institution-by-institution closure letters for the 570-hour job every executor does untrained — in the empty $299–$499 lane between $175 legacy tools and $9,000 services.",
+    category: "Death & Estate", moatLevel: "Solid", scaleCeiling: "$10M ARR: clear · resets yearly",
+    model: "Flat fee per estate ($299–499)", tamShort: "3.4M deaths/yr", tamNum: 0.025, tamSourced: false,
+    timeToMarket: "6–10 months", startupCost: "$15–40k",
+    problem: [
+      "Settling an estate takes the average untrained executor **~16 months and 570 hours** [1] — probate filings that vary by county, dozens of institution closures (banks, utilities, subscriptions, socials), asset inventories, beneficiary communications — while grieving. Attorneys bill $250–500/hr (est.) for work that is mostly clerical choreography.",
+      "The pricing map proves the gap: Alix (raised $30M+, Schwab-backed) charges **~1% of estate value — $9,000+ on a sub-$1M estate**; Elayne tiers at $500/$3,000/$6,000; EverSettled from $1,499; while legacy self-serve (Atticus from $175, EstateExec $199) is a decade old [2,3]. The **$299–$499 modern self-serve lane is empty** — documented by the competitors' own pricing pages."
+    ],
+    product: [
+      "A state- and county-aware executor workflow: intake the estate → generated probate checklist with court deadlines for that county, auto-drafted court-ready forms, an institution-closure engine (letters per bank/utility/platform from a playbook database), asset inventory, and beneficiary comms — a 16-month journey managed end to end.",
+      "Differentiation: everyone else is either geriatric software, a human service, or B2B2C via insurers (Empathy, $162M raised, distributes through life insurers [4]). Nobody owns the direct-to-consumer 'TurboTax for probate' brand at a self-serve price."
+    ],
+    buildStack: [
+      "**v1 wedge:** 3–5 populous states, forms + procedure corpus assembled editorially (the founder's own grind — that IS the moat-building), LLM drafting with per-county templates, launched via funeral-home partnerships in one metro. UPL-safe by construction: self-help legal publishing is protected (the Dacey precedent; Texas statutorily exempts self-help publishers [5]) as long as the product stays clerical — forms, procedure, information — and refers judgment calls to attorneys.",
+      "CA/AZ Legal Document Assistant registration checked before launch there; DoNotPay order governs marketing claims [6]."
+    ],
+    moat: [
+      "**50-state × county procedure corpus:** slow, boring, and defensible — 12–18 months of editorial grind that a copycat must repeat; it compounds with every county-specific edge case users surface.",
+      "**Professional-referral network:** funeral homes touch every death and have no software to sell; estate attorneys refer unbundled small estates — a referral graph that compounds like OurFamilyWizard's judge network.",
+      "Honest cap: every customer leaves when the estate closes — this is a per-incident acquisition treadmill (the TurboTax model), not compounding ARR; and Elayne/Atticus could drop a $299 AI tier. ChatGPT verdict: **survives** — generic 'what does an executor do' is absorbed; county filing sequences, tracked deadlines over 16 months, and court-ready forms are workflow + corpus [3,5]."
+    ],
+    market: { rows: [
+      { label: "TAM", value: "$1.5–3B/yr (est.)", why: "~3.4M US deaths/yr (est., CDC) × the blended spend on estate-settlement help (attorney hours, services, software) attributable to admin choreography (est.)." },
+      { label: "SAM", value: "$300–700M/yr (est.)", why: "Estates that use any paid help but balk at $1,500+ services — the mid-market umbrella Alix's own pricing creates [2] (est.)." },
+      { label: "SOM", value: "$10–50M ARR (est.)", why: "$399 × 25k estates/yr = $10M = 0.7% of deaths; ceiling $30–50M as the wealth-transfer wave peaks (est.)." }
+    ], note: "Revenue must be re-earned every year (estates close), but the demand replenishes itself with demographic certainty, and the referral channels — funeral homes — renew with it." },
+    whyNow: [
+      "The great wealth transfer ($80T+ over two decades, est.) is driving both estate volume and complexity, while Alix's $30M raise and 1%-of-estate pricing [2] validate payer appetite and simultaneously leave the entire mid-market unserved.",
+      "LLMs finally make 50-state × county form logic maintainable by one person — the exact capability that kept this category geriatric for a decade."
+    ],
+    businessModel: [
+      "**Pricing:** $299–$499 flat per estate (grief-context conversion favors flat over subscription; est.), attorney-referral revenue on judgment calls, and a later 'pre-need' planning tier sold through the same funeral homes.",
+      "**Margins:** 80%+ — document generation against a maintained corpus; the corpus upkeep is the permanent editorial cost.",
+      "**Path to $10M+:** 25k estates/yr at $399 = 0.7% of US deaths, or ~7% of estates that use any paid help (est.); funeral-home rev-share CAC ~$30–75/estate (est.) makes the math work without paid ads."
+    ],
+    competitors: [
+      { name: "Alix / Elayne / EverSettled", what: "Human-service estate settlement at $1,499–$9,000+ [2]", win: "Their price floor is this product's marketing: same job, software price, for the 90% of estates below their economics." },
+      { name: "Atticus / EstateExec", what: "Legacy self-serve tools ($175–199), pre-AI UX [3]", win: "County-aware drafting, closure automation, and deadline tracking versus static checklists; the modern brand slot is open." },
+      { name: "Empathy", what: "$162M raised; distributes through life insurers/employers [4]", win: "B2B2C channel conflict keeps them off the open consumer market; their existence validates the category's payer." }
+    ],
+    gtm: [
+      "Funeral-home referral partnerships (they meet every executor at the moment of need, and nobody has locked them up [3]), programmatic SEO per county ('probate checklist [county]'), and estate-attorney referrals for unbundled cases.",
+      "One metro first: sign 10 funeral homes, prove the referral economics, then replicate — the same metro-by-metro motion as the B2B construction pick."
+    ],
+    risks: [
+      "**Incumbent AI tier:** Elayne or Atticus ships $299 AI-powered self-serve before the brand is established.",
+      "**Long-tail county variance:** 'court-ready' claims break in small jurisdictions → refunds and trust damage; state-by-state rollout discipline required.",
+      "**Channel BD is slow:** funeral-home partnerships take patient relationship-building a solo founder must sustain for years."
+    ],
+    scores: {
+      market: { score: 5, why: "Demographically guaranteed demand at 3.4M deaths/yr, but per-incident pricing and mid-market share cap the honest ceiling at $30–50M (est.)." },
+      moat: { score: 6, why: "County corpus + funeral-home referral graph are real and slow to copy; docked for the acquisition-treadmill revenue model and incumbent AI-tier risk." },
+      differentiation: { score: 7, why: "The $299–$499 self-serve lane is documented empty by competitors' own pricing pages [2,3]." },
+      feasibility: { score: 8, why: "Editorial corpus + LLM drafting; UPL-protected self-help lane with known guardrails [5]; no technical wall anywhere." },
+      timing: { score: 8, why: "Wealth-transfer peak + Alix's pricing umbrella + LLM form-logic maintainability all landed together." },
+      founder: { score: 8, why: "Funeral homes and county SEO are open channels; no credentials required; grief-category trust is buildable with content." }
+    },
+    bearCase: "Funeral-home BD grinds slowly, Elayne drops a cheap AI tier, and county-form variance generates refund headaches — capping this as a $3–8M regional product. Mitigant: per-estate economics are profitable early, and the corpus + referral network are precisely what the funded estate players would buy rather than rebuild.",
+    sources: [
+      { title: "The 570-hour estate job nobody's productized (16-month average; Empathy's $162M B2B2C path)", url: "https://www.startupheist.com/the-570-hour-estate-job-nobodys-productized-yet/", pub: "Startup Heist" },
+      { title: "Alix pricing guide — 1% of estate value (≈$9k+ on sub-$1M estates)", url: "https://www.elayne.com/resources/alix-pricing-guide", pub: "Elayne" },
+      { title: "Best AI tools for estate executors — Atticus $175, EstateExec $199, the legacy tier", url: "https://www.swiftprobate.com/blog/best-ai-tools-estate-executors", pub: "SwiftProbate" },
+      { title: "Alix raises $20M (Acrew; Schwab, Edward Jones Ventures) to scale AI estate settlement", url: "https://fintech.global/2025/07/21/fintech-firm-alix-bags-20m-to-scale-ai-estate-solution/", pub: "FinTech Global" },
+      { title: "UPL and online self-help legal services — the Dacey precedent and clerical-vs-advice line", url: "https://prismlegal.com/unauthorized-practice-of-law-upl-suit-and-implications-for-online-services/", pub: "Prism Legal" },
+      { title: "FTC DoNotPay order — marketing rules for consumer legal AI", url: "https://www.ftc.gov/news-events/news/press-releases/2025/02/ftc-finalizes-order-donotpay-prohibits-deceptive-ai-lawyer-claims-imposes-monetary-relief-requires", pub: "FTC" }
+    ]
+  },
+
+  /* ----------------------------------------------------------------- */
+  { id: "b2c-iep", defaultTab: "b2c",
+    name: "IEP Ally — Special-Education Navigator for Parents",
+    pitch: "An AI advocate for the parents of 7.5M students with IEPs: parses the IEP against state law, flags weak provisions, drafts meeting letters, and tracks every deadline across the school years — at 1/50th the cost of a human advocate.",
+    category: "Special Education", moatLevel: "Solid", scaleCeiling: "$10M ARR: plausible · $10–30M",
+    model: "School-year subscription ($120–180/yr)", tamShort: "7.5M IEP students", tamNum: 0.02, tamSourced: false,
+    timeToMarket: "4–7 months", startupCost: "$10–25k",
+    problem: [
+      "Parents navigating special education pay human advocates **$100–300/hr (avg ~$150)**; a contested case runs $900–1,800+, attorneys $300–500/hr [1] — for reading the IEP against state law, preparing meetings, and chasing procedural deadlines. Roughly 7.5M US students have IEPs (est., NCES) [2].",
+      "The alternative is going in alone against a district's professionals. Parents already paste IEPs into ChatGPT — proof of hunger — but chat holds no state procedural-safeguards detail, no deadline engine, and no multi-year document history. Competition is early and unbranded: Highlighter, Undivided (CA-centric), free CZI-funded AiEP (summaries only) [3,4]."
+    ],
+    product: [
+      "Upload the IEP and evaluations → the AI parses goals vs. services vs. state law, flags missing or weak provisions, generates parent-concern letters, meeting scripts, and accommodation requests, and runs the deadline engine (evaluation timelines, annual reviews, procedural-safeguard clocks per state).",
+      "Differentiation is the workflow spine, deliberately: analysis alone is commoditizing in real time (free AiEP; ChatGPT), so the product is the **multi-year child record + deadline calculator + meeting-prep artifacts** — the parts a chat session can't hold. This is the stress test's explicit survival condition [4]."
+    ],
+    buildStack: [
+      "**v1 wedge:** IDEA (federal) + 5–10 states' procedural rules as an editorial corpus, LLM document parsing and letter drafting, a school-year calendar engine — a documents-and-deadlines product squarely inside a non-technical founder's reach with AI-assisted development.",
+      "Child disability data is maximally sensitive: FTC Health Breach Notification hygiene, no ad pixels, clean data handling from day one (est. $10–20k of compliance setup)."
+    ],
+    moat: [
+      "**Longitudinal child record:** IEPs compound annually for 3–15 years — a genuine multi-year lock-in rare in consumer software; the family's document history makes year-N analysis better and switching pointless.",
+      "**State procedural corpus + community trust:** 50-state safeguards detail is editorial grind (same moat class as Executor OS), and the special-ed parent community — millions strong across Facebook groups and TikTok advocacy creators — is the cheapest, warmest distribution channel of any candidate researched [1,4]; trust there compounds by referral.",
+      "Honest cap: parsing is copyable and free tools anchor 'analysis' at $0 [3]; survival depends on being workflow-first. ChatGPT verdict: **survives conditionally** — a pure 'explain my IEP' product dies in 24 months; the deadline/record/prep spine doesn't [4]."
+    ],
+    market: { rows: [
+      { label: "TAM", value: "$1B+/yr (est.)", why: "7.5M IEP students (est. [2]) × families' blended spend on advocacy help (advocate hours, attorney consults) where they buy any (est.)." },
+      { label: "SAM", value: "$150–400M/yr (est.)", why: "IEP households willing to pay $120–180/yr for software help — anchored against $150/hr human advocates [1] (est.)." },
+      { label: "SOM", value: "$10–30M ARR (est.)", why: "$150/yr × 67k families = $10M = 0.9% of IEP households; advocate-pro seats and Section 504 families extend toward $30M (est.)." }
+    ], note: "The school-year calendar gives a natural renewal ritual (annual review meetings) — expected churn ~40–50%/yr (est.), meaningfully better than the 60–75% consumer-AI norm, because the child's need persists for years." },
+    whyNow: [
+      "Post-COVID special-ed backlogs and staff shortages (est.) pushed advocate demand and rates up while districts stretched thinner — and LLM document parsing made the advocate's document review ~90% automatable in 2024–25.",
+      "The competitive window is measurably open: no national brand exists, the funded entrants are regional or feature-thin [3], and the free tools (AiEP) commoditize exactly the piece this product doesn't depend on [4]."
+    ],
+    businessModel: [
+      "**Pricing:** $19–29/mo during the school year or $120–180/yr — versus a single advocate hour at $150 [1]. Advocate-professional seats (advocates use it as their own tool — Highlighter's dual model validates [3]) add a B2B2C layer.",
+      "**Margins:** 80%+; corpus maintenance is the ongoing cost.",
+      "**Path to $10M+:** 67k families = 0.9% of IEP households, acquired near-free through parent communities; at 45% churn, ~30k new families/yr sustains it — small against the channel sizes (est.)."
+    ],
+    competitors: [
+      { name: "Human advocates ($100–300/hr)", what: "Fragmented, unregulated cottage industry [1]", win: "1/50th the price for the document work; advocates become a channel (pro seats) rather than the enemy." },
+      { name: "Highlighter / Undivided / IEP-AI tools", what: "Early, thin, regional or analysis-only [3]", win: "Workflow spine (deadlines, records, prep) + national state-coverage + community brand versus feature tools." },
+      { name: "Free AiEP (CZI-funded) + ChatGPT", what: "Summarize/translate the IEP at $0 [3]", win: "They anchor analysis at free — and make the paid product's case: parents need the multi-year record and the deadline engine, not another summary." }
+    ],
+    gtm: [
+      "Special-ed parent Facebook groups (millions of members) and special-ed TikTok/IG advocacy creators — large, warm, and undermonetized; near-zero CAC (est.). Programmatic SEO per state on procedural safeguards.",
+      "Advocate referrals: give advocates a pro tier that makes their practice faster; they bring the hardest cases and the most trusted endorsements."
+    ],
+    risks: [
+      "**Analysis commoditization:** free foundation-funded tools + ChatGPT set the anchor at $0 — the workflow spine must carry the price or the product dies.",
+      "**Highlighter raises:** an early entrant with funding could own the brand first.",
+      "**District-side tooling:** school-side AI (Playground IEP) could dull parent pain over years — slow, but real [3]."
+    ],
+    scores: {
+      market: { score: 4, why: "A real but bounded population (7.5M students, est. [2]) with $10–30M honest ceiling — solid B2C, small on the global scale." },
+      moat: { score: 6, why: "Multi-year child record + state corpus + community trust compound; analysis layer is already commoditized, capping the score." },
+      differentiation: { score: 7, why: "Workflow-first against analysis-only competitors and free tools — the one survivable position in the lane [4]." },
+      feasibility: { score: 8, why: "Documents + deadlines + editorial corpus; nothing technically hard; compliance is hygiene, not a wall." },
+      timing: { score: 8, why: "LLM parsing matured exactly as advocate rates spiked and before any national brand formed." },
+      founder: { score: 9, why: "The special-ed parent community is the cheapest, warmest channel of any candidate researched — fully open to a cold-start founder [4]." }
+    },
+    bearCase: "Free tools + ChatGPT compress willingness-to-pay, Highlighter wins the brand race, and churn runs at consumer-AI norms — a $2–5M outcome. Mitigant: community-channel CAC keeps even that outcome profitable, and the multi-year record retains whoever does convert.",
+    sources: [
+      { title: "What IEP advocates charge — $100–300/hr, contested cases $900–1,800+", url: "https://adayinourshoes.com/how-much-does-an-iep-special-education-advocate-cost/", pub: "A Day in Our Shoes" },
+      { title: "Highlighter — advocate/family IEP platform (early competitive set + advocate pricing data)", url: "https://www.usehighlighter.com/", pub: "Highlighter" },
+      { title: "AiEP — free CZI-funded IEP translation/summarization (the commoditization signal)", url: "https://thefrisc.com/this-ai-software-translates-special-education-plans-for-sf-parents/", pub: "The Frisc" },
+      { title: "AI apps churn 30% faster — the workflow-vs-analysis survival condition (RevenueCat data)", url: "https://techcrunch.com/2026/03/10/ai-powered-apps-struggle-with-long-term-retention-new-report-shows/", pub: "TechCrunch" },
+      { title: "Undivided — CA-centric IEP assistant (regional competitor)", url: "https://undivided.io/resources/undivideds-new-iep-assistant-common-parent-questions-3609", pub: "Undivided" }
+    ]
+  },
+
+  /* ----------------------------------------------------------------- */
+  { id: "b2c-eldercare", defaultTab: "b2c",
+    name: "Eldercare Navigator — the Care Manager in Your Pocket",
+    pitch: "A family system-of-record for adult children coordinating a parent's care: benefits mining, document vault, med and appointment tracking shared across siblings — replacing $90–250/hr geriatric care managers Medicare won't pay for.",
+    category: "Eldercare", moatLevel: "Solid", scaleCeiling: "$10M ARR: plausible · biggest B2C TAM",
+    model: "Family subscription ($150–250/yr)", tamShort: "53M family caregivers", tamNum: 0.022, tamSourced: false,
+    timeToMarket: "5–9 months", startupCost: "$15–35k",
+    problem: [
+      "Adult children coordinating a parent's care hire geriatric care managers at **$90–250/hr with $800–2,000 initial assessments — entirely out of pocket; Medicare doesn't cover it** [1]. The alternative is 53M family caregivers (est., AARP) improvising across sibling group texts, paper files, and hold music.",
+      "The work is navigable but brutal: Medicare/Medicaid eligibility, home-care hiring, benefits mining, appeals, med lists, appointment coordination across siblings — while Medicare Advantage rule churn makes navigation harder every year [2]. CareZone died monetizing this; A Place for Mom is conflicted lead-gen; Empathy sells through insurers; and newly funded Hera ($27M Series A, Bain, June 2026 [3]) is aiming at health systems — the **direct-to-consumer subscription lane remains open, but is narrowing**."
+    ],
+    product: [
+      "A copilot for the adult-child caregiver: intake the parent's conditions/finances/insurance → step-by-step playbooks (benefits eligibility, home-care hiring, facility evaluation), a shared family document vault, med/appointment tracking with sibling roles, deadline alerts, and AI-drafted call scripts, applications, and appeals.",
+      "Differentiation per the stress test: enter through a **narrow wedge — 'benefits miner + document vault'** — not a do-everything dashboard, and become the family's system of record. The natural v1 (a Q&A product) is explicitly the fatal version: 'does Medicare cover home health' is already absorbed by ChatGPT [4]."
+    ],
+    buildStack: [
+      "**v1 wedge:** state-by-state benefits-rules corpus (editorial), document vault + shared checklists, LLM drafting of applications/appeals/scripts. Standard SaaS build with AI-assisted development; FTC Health Breach Notification hygiene for the health data.",
+      "Keep Medicare plan *selection* out of scope (licensing trigger — the stress test killed the standalone plan-optimizer idea on exactly this wall [4]); refer out and stay on navigation/admin ground."
+    ],
+    moat: [
+      "**Longitudinal family record + multi-user lock-in:** documents, meds, benefits status shared across siblings — once a family runs on it, switching means re-assembling the record; caregiving journeys run 4+ years (est.), so retention physics beat the consumer-AI churn curve if system-of-record status is achieved.",
+      "**State benefits corpus:** the same editorial-grind moat as the other B2C picks, compounding with every state and every rule change [2].",
+      "Honest cap: playbook content is copyable, Hera's funding narrows the lane [3], and the two-sided emotional buyer (adult child pays, parent resists) slows activation. ChatGPT verdict: **survives narrowly** — the vault, deadline engine, and sibling coordination are not chat jobs; the Q&A layer is already lost [4]."
+    ],
+    market: { rows: [
+      { label: "TAM", value: "$4B+/yr (est.)", why: "~20M actively-coordinating adult children (est. of the 53M caregivers) × $200/yr equivalent spend vs $800–2,000 single GCM assessments [1] (est.)." },
+      { label: "SAM", value: "$400M–1B/yr (est.)", why: "Families already paying for care help or actively navigating benefits, reachable through caregiver communities (est.)." },
+      { label: "SOM", value: "$10–30M ARR (est.)", why: "$200/yr × 50k families = $10M = 0.25% of the active-coordinator pool; ceiling $30–100M only with category-brand status (est.)." }
+    ], note: "Biggest TAM of the B2C set with genuine multi-year retention — and the clearest recent warning: Hera's $27M raise (June 2026) means the window for a consumer-direct brand is 12–24 months, not indefinite [3]." },
+    whyNow: [
+      "Demographics compound annually (the 65+ population grows every year through 2040), GCM rates keep rising [1], and 2025–26 Medicare Advantage rule churn [2] makes every family's navigation problem harder — demand is structural and worsening.",
+      "The funding signal cuts both ways: Hera's raise [3] validates the category while starting the consolidation clock — the direct-to-consumer lane is open now and provably closing."
+    ],
+    businessModel: [
+      "**Pricing:** $150–250/yr family plan (vs one GCM assessment at $800–2,000 [1]); a premium tier with human care-manager consults (marketplace take) later.",
+      "**Margins:** 80%+ software; expect 30–35%/yr structural churn (care journeys end) — still better than the consumer-AI norm (est.).",
+      "**Path to $10M+:** 50k families = 0.25% of active coordinators, acquired via caregiver Facebook groups, r/AgingParents, and Area Agencies on Aging partnerships; paid CAC uneconomic until year-2 retention is proven (est.)."
+    ],
+    competitors: [
+      { name: "Geriatric care managers", what: "$90–250/hr human navigation, unaffordable to most [1]", win: "The Huckleberry pattern: productize the $2,000 assessment into a $200/yr system; GCMs become the premium-tier marketplace." },
+      { name: "Hera / Empathy / Sage", what: "Funded, but aimed at health systems, insurers, facilities [3]", win: "Their B2B2C channels leave the open consumer market unclaimed — the same structural gap as Empathy-vs-Executor OS." },
+      { name: "A Place for Mom / lead-gen", what: "Free to families; paid by facilities — structurally conflicted", win: "A fiduciary, family-paid product has no placement conflict; the trust positioning is the brand." }
+    ],
+    gtm: [
+      "Caregiver Facebook groups and r/AgingParents (large, high-trust, advice-hungry), programmatic SEO on state benefit programs, partnerships with Area Agencies on Aging and home-care agencies.",
+      "Wedge launch: the 'benefits miner' — 'upload the parent's situation, we'll find the programs you're missing' — a found-money motion that earns vault adoption."
+    ],
+    risks: [
+      "**Hera/Empathy expansion:** VC-funded distribution through insurers could own the category before a consumer brand forms [3].",
+      "**Q&A collapse:** if the product drifts into chat, it churns like chat — the system-of-record discipline is existential.",
+      "**Two-sided adoption:** parent resistance slows activation; sibling-vault virality is the counterweight."
+    ],
+    scores: {
+      market: { score: 6, why: "The largest B2C population researched (53M caregivers, est.) with genuine multi-year spend; scaled ceiling still requires brand status." },
+      moat: { score: 6, why: "Family record + multi-user lock-in is real once achieved; content copyable and the lane is newly funded [3]." },
+      differentiation: { score: 6, why: "Consumer-direct fiduciary positioning vs B2B2C incumbents and conflicted lead-gen — real but not structural." },
+      feasibility: { score: 7, why: "Editorial corpus + vault + drafting is buildable; the two-sided emotional product is harder to get right than documents-in/letters-out." },
+      timing: { score: 8, why: "Structural demographic demand + rule churn + a visibly closing competitive window [2,3]." },
+      founder: { score: 8, why: "Caregiver communities are open, warm channels; no credentials; wedge motion is cold-startable." }
+    },
+    bearCase: "Hera pivots consumer with Bain's money, activation drags on parent resistance, and the product slides into Q&A churn — a $2–5M outcome. Mitigant: even a modest family-vault book holds acquisition value for every B2B2C player needing a consumer front door, and the demographic demand floor rises for 15 more years.",
+    sources: [
+      { title: "Geriatric care manager costs — $90–250/hr, $800–2,000 assessments, not Medicare-covered", url: "https://www.payingforseniorcare.com/find_geriatric_care_managers", pub: "PayingForSeniorCare" },
+      { title: "CY2026 Medicare Advantage policy changes — the annual rule-churn navigation burden", url: "https://www.cms.gov/newsroom/fact-sheets/contract-year-2026-policy-and-technical-changes-medicare-advantage-program-medicare-prescription-final", pub: "CMS" },
+      { title: "Hera raises $27M Series A (Bain Capital Ventures) for AI senior-care coordination", url: "https://www.techtimes.com/articles/319351/20260630/senior-care-ai-platform-hera-raises-27m-fix-what-happens-after-doctor-visit.htm", pub: "TechTimes" },
+      { title: "AI apps churn 30% faster — why the Q&A version of this product dies (RevenueCat)", url: "https://techcrunch.com/2026/03/10/ai-powered-apps-struggle-with-long-term-retention-new-report-shows/", pub: "TechCrunch" },
+      { title: "Empathy — $162M raised, distributed through 8 of 10 largest life insurers (B2B2C pattern)", url: "https://www.startupheist.com/the-570-hour-estate-job-nobodys-productized-yet/", pub: "Startup Heist" }
+    ]
+  },
+
+  /* ----------------------------------------------------------------- */
+  { id: "b2c-aid", defaultTab: "b2c",
+    name: "Aid Optimizer — College Financial-Aid Money Copilot",
+    pitch: "Net-price forecasting, award-letter decoding, and professional-judgment appeals for college-bound families — built on the fact that three-quarters of aid appeals win more money, yet fewer than half of families ever appeal.",
+    category: "College Money", moatLevel: "Moderate", scaleCeiling: "$10M ARR: plausible · cohort resets",
+    model: "Per-cycle family fee ($199–399)", tamShort: "3.4M award-letter households/yr", tamNum: 0.015, tamSourced: false,
+    timeToMarket: "4–7 months", startupCost: "$10–25k",
+    problem: [
+      "Families face deliberately non-standardized award letters, opaque net prices, and a consultant industry averaging **$6,500 per package** [1]. The money fact that powers this product: **~3/4 of families who appeal receive additional aid, yet fewer than half appeal** [2] — billions in aid go unclaimed through simple inaction.",
+      "The essay/admissions side is saturated and ChatGPT-absorbed — this product deliberately does NOT build it. The money side (net-price forecasting, award-letter benchmarking, appeal choreography across 8 schools) has no scaled owner: consultants are unaffordable, CollegeVine pivoted B2B, TuitionFit stayed tiny [3]."
+    ],
+    product: [
+      "A per-cycle money copilot: net-price forecasts per college before applying, award-letter decoding and side-by-side comparison when offers land, professional-judgment appeal letters with the right evidence per appeal type, merit-scholarship matching, and deadline choreography across every school on the list.",
+      "The compounding asset: a **crowdsourced award-letter dataset** — 'what did this college actually give families like yours' — which nobody has built at scale and which makes every subsequent forecast and appeal sharper [3]."
+    ],
+    buildStack: [
+      "**v1 wedge:** award-letter parsing + appeal-letter generation + net-price data from public IPEDS/College Scorecard sources, launched for one spring cycle with the founder reviewing every appeal. The benchmark dataset starts accumulating from customer one — the cold-start is the honest weakness, priced into the scores.",
+      "No licensing for aid advice; Dept. of Ed paid-preparer identification rules apply only if filing FAFSA as an agent — comply or stay on the prepare-the-parent side."
+    ],
+    moat: [
+      "**Award-letter benchmark flywheel:** each cycle's letters improve next cycle's forecasts and appeal targeting — proprietary data ChatGPT never sees, and the moat TuitionFit sketched but never scaled [3].",
+      "**Appeal-outcome data by college:** which arguments moved which financial-aid offices — practice IP that compounds annually.",
+      "Honest cap: the software is trivially copyable and the dataset doesn't exist until ~2 cohorts in; ChatGPT drafts a decent generic appeal letter today for free [2]. What survives absorption: the benchmark data, multi-school choreography, and deadline engine."
+    ],
+    market: { rows: [
+      { label: "TAM", value: "$1.5B+/yr (est.)", why: "~3.4M households/yr facing award letters (est. off 3.8M HS grads) × blended consultant/advisory spend on the money side [1] (est.)." },
+      { label: "SAM", value: "$200–500M/yr (est.)", why: "Consultant-considering households priced out of $6,500 packages but willing to pay hundreds for money outcomes [1] (est.)." },
+      { label: "SOM", value: "$10–20M ARR (est.)", why: "$299 × 33k families/yr ≈ 1% of award-letter households; multi-kid families partially offset the 100%-per-cycle churn (est.)." }
+    ], note: "Cohort-reset economics: revenue re-earned every cycle with an extreme March–May seasonal spike — an acquisition treadmill like tax software, mitigated by the benchmark dataset making each cohort cheaper to convert." },
+    whyNow: [
+      "FAFSA-simplification chaos (2024–25) made aid navigation a national story and broke families' trust in the process (est.), while tuition anxiety sits at all-time highs — and award letters remain deliberately non-standardized [1,2].",
+      "LLMs made award-letter parsing and evidence-matched appeal drafting automatable in 2024–25; the money-side lane remains unowned while the essay side burned down [3]."
+    ],
+    businessModel: [
+      "**Pricing:** $199–399 per family per cycle (vs $6,500 consultants [1]); scholarship-matching and multi-school appeal add-ons; school-counselor pro accounts later.",
+      "**Margins:** 80%+ with founder/expert review on appeals in year one.",
+      "**Path to $10M+:** 33k families/yr ≈ 1% of the annual cohort, acquired via parent Facebook groups, counselor referrals (unconflicted and overloaded), and TikTok 'how I cut my tuition $12k' UGC — the money story demos well (est.)."
+    ],
+    competitors: [
+      { name: "Admissions consultants ($6,500 avg)", what: "Human packages, essay-heavy, money-light [1]", win: "50x cheaper on the money outcomes that actually change family finances; counselors refer what they can't staff." },
+      { name: "TuitionFit / Appily / CollegeVine", what: "Award-letter exchange (tiny), B2B pivots, content plays [3]", win: "Consumer money-outcome product with an appeal engine — the flywheel TuitionFit sketched, executed with AI-era parsing." },
+      { name: "ChatGPT", what: "Free generic appeal letters today [2]", win: "No benchmark data, no per-college outcome history, no multi-school deadline choreography — the letter is the commodity, the data is the product." }
+    ],
+    gtm: [
+      "Parent Facebook groups and school-counselor referrals (counselors complete FAFSA at 87% vs 59% when involved [1] — they know the money gap and have no tool), plus award-season TikTok UGC.",
+      "Free 'award-letter decoder' as the viral wedge each spring; paid tier is the appeal engine and multi-school comparison."
+    ],
+    risks: [
+      "**Cold-start on the benchmark data** — the whole moat needs ~2 cohorts to exist; year one is a service with a thesis.",
+      "**ChatGPT price anchor:** free generic appeals cap perceived value; the data layer must visibly out-perform.",
+      "**Policy churn:** FAFSA/tuition rules change annually; the corpus is a treadmill."
+    ],
+    scores: {
+      market: { score: 4, why: "Real annual cohort with proven adjacent spend [1], but per-cycle resets and a $10–20M honest ceiling bound it." },
+      moat: { score: 5, why: "The benchmark flywheel is a genuine moat design — that doesn't exist yet; two-cohort cold start caps the score." },
+      differentiation: { score: 7, why: "Money-side-only positioning against an essay-obsessed, conflicted industry — the unowned lane [3]." },
+      feasibility: { score: 8, why: "Parsing + letters + public data; a single founder can run the first full cycle personally." },
+      timing: { score: 8, why: "Post-FAFSA-chaos distrust + LLM parsing maturity + an unowned lane — but no hard dated driver." },
+      founder: { score: 8, why: "Parent groups, counselors, and seasonal UGC are open channels; zero credentials needed." }
+    },
+    bearCase: "The benchmark dataset never reaches critical mass, ChatGPT-drafted appeals prove good enough, and seasonality makes every spring a make-or-break sprint — a $1–3M seasonal business. Mitigant: even that business is profitable solo, and two good cohorts of award-letter data create acquisition interest from every college-planning platform.",
+    sources: [
+      { title: "College admissions consultant costs — $6,500 average packages; counselor FAFSA-completion gap", url: "https://privateprep.com/cost-of-college-admissions-consultants-2025-report/", pub: "Private Prep" },
+      { title: "How to negotiate college tuition — ~3/4 of appeals win aid; under half of families appeal", url: "https://scholarshipowl.com/blog/paying-for-college/how-to-negotiate-college-tuition/", pub: "ScholarshipOwl" },
+      { title: "Financial-aid appeal strategies (professional-judgment mechanics)", url: "https://www.usnews.com/education/best-colleges/paying-for-college/articles/strategies-for-appealing-a-college-financial-aid-package", pub: "US News" }
+    ]
+  },
+
+  /* ----------------------------------------------------------------- */
+  { id: "b2c-denial", defaultTab: "b2c",
+    name: "Insurance Denial Appeal Engine (Patient-Side)",
+    pitch: "Evidence-cited, state-law-cited appeal packets for denied health claims, filed and tracked to external review — included here with the stress test's honest verdict: best built as a bundled capability of the medical-bill product, not a standalone company.",
+    category: "Health Insurance", moatLevel: "Moderate", scaleCeiling: "$10M ARR: only bundled",
+    model: "Per-appeal fee + chronic-patient subscription", tamShort: "<1% of denials appealed", tamNum: 0.01, tamSourced: true,
+    timeToMarket: "3–6 months", startupCost: "$10–20k",
+    problem: [
+      "US insurers deny hundreds of millions of claims a year (est.) and **fewer than 1% of denials are appealed** [1] — even though appeal success rates run high (Claimable reports ~75–80% reversals [1,2]). Patients don't know their rights, can't assemble clinical evidence, and miss external-review deadlines.",
+      "The catch, found by the stress test and stated plainly: the appeal *letter* is already commoditized — Counterforce Health and Fight Health Insurance generate appeals **free**, Claimable ($10M raised, Mark Cuban) charges ~$40–50 across 28 conditions, and Sheer Health runs the entire process for $40/mo [1,2,3]. A solo entrant can't win the letter; only the workflow and a niche."
+    ],
+    product: [
+      "Vertical-by-vertical appeal engine (start where the funded players are thin: fertility, ABA therapy, ADHD medications): clinical-evidence-cited, state-law-cited appeal packets with human QA, filing on the patient's behalf, and external-review deadline tracking — plus a 'denial guard' subscription for chronic patients with recurring prior-auth fights.",
+      "**The honest strategic frame:** this is ranked and scored as what it is — the strongest expression is as the second capability inside the Medical Bill Auditor ('overbilled OR denied, we fight it'), sharing its data flywheel, channels, and per-incident economics. Standalone, it fights three funded/free players for press oxygen [1,3]."
+    ],
+    buildStack: [
+      "**v1 wedge:** one condition vertical, appeal-packet generation with clinical-citation retrieval, human QA on every packet, manual filing — a documents-and-deadlines service a non-technical founder can run from week one.",
+      "Health claims sit outside public-adjuster licensing regimes in most states (Texas explicitly excludes them [4]); a few states could read paid claims assistance broadly — same flat-fee mitigation as the bill auditor. FTC HBNR hygiene throughout."
+    ],
+    moat: [
+      "**Insurer × drug × state outcome data:** which arguments overturned which payer's denials — the only compounding asset available, and real in a focused niche.",
+      "**Recurring-patient lock-in:** chronic-condition patients fight the same payer repeatedly; the case history compounds per family.",
+      "Honest cap — the lowest moat score in the B2C set: free nonprofits + ChatGPT commoditize the artifact, Claimable adds conditions fast, and Sheer Health owns the full-service workflow position with funding [1,3]. ChatGPT verdict: **partial kill** — the letter is absorbed; filing, tracking, and external-review management survive."
+    ],
+    market: { rows: [
+      { label: "TAM", value: "$3B+/yr (est.)", why: "Hundreds of millions of annual denials (est.) × the <1% appeal rate [1] leaves an enormous unserved appeal pool; per-appeal fees of $50–150 against it (est.)." },
+      { label: "SAM", value: "$100–300M/yr (est.)", why: "Condition verticals with motivated chronic patients (fertility, ABA, ADHD) and recurring denial fights (est.)." },
+      { label: "SOM", value: "$1–3M standalone / $10M+ bundled (est.)", why: "200k appeals/yr at $50 = $10M — ~200x the cumulative volume the funded leader has publicly demonstrated; standalone realism is a niche practice (est.)." }
+    ], note: "Scored with the stress test's verdict intact: BORDERLINE standalone, IN as a bundled capability — kept in the ten because the demand fact (<1% appealed, ~75% win) is too large to omit, and the bundle expression shares the #1 B2C idea's economics." },
+    whyNow: [
+      "Post-2024 public fury at insurance denials made AI appeals a permanent national story [1,2], and state external-review data keeps coming online — the demand side is proven and growing.",
+      "The supply side moved fast (free nonprofits, Claimable, Sheer) — which is exactly why the honest play is niche verticals + bundling now, not a fourth horizontal entrant [3]."
+    ],
+    businessModel: [
+      "**Pricing:** $50–150 per appeal by complexity; $10–20/mo denial-guard subscription for chronic patients; bundled pricing with bill audits ('we fight everything wrong with this bill').",
+      "**Margins:** 75%+ with human QA; per-incident, so churn is moot.",
+      "**Path to $10M:** honestly — through the bundle: appeal volume rides the bill auditor's SEO/press channels and shared outcome data; standalone ceiling is $1–3M (est.)."
+    ],
+    competitors: [
+      { name: "Counterforce Health / Fight Health Insurance", what: "Free nonprofit appeal generators [3]", win: "Free tools generate letters; they don't file, track, or manage external review — but they permanently cap letter pricing." },
+      { name: "Claimable", what: "$10M raised; ~$40–50/appeal, 28 conditions, ~75% reversal [1,2]", win: "Niche verticals they haven't reached, plus the bill-audit bundle they don't have — coexistence, not confrontation." },
+      { name: "Sheer Health", what: "$40/mo full-service claims management [1]", win: "Per-incident pricing for patients who won't subscribe; the bundle's found-money motion converts where subscriptions don't." }
+    ],
+    gtm: [
+      "Condition-specific communities (fertility Reddit, ABA parent groups, ADHD forums) — genuinely cheap niche channels the horizontal players under-serve.",
+      "Primary channel long-term: the Medical Bill Auditor's funnel — every audited bill with a denial attached is a warm appeal lead."
+    ],
+    risks: [
+      "**Commoditization is already here:** free letter generation caps the artifact's price permanently [3].",
+      "**Funded players' velocity:** Claimable adds conditions monthly; the niche window closes fast.",
+      "**Regulatory shift:** state auto-appeal laws or payer UX changes could collapse the wedge entirely."
+    ],
+    scores: {
+      market: { score: 5, why: "The <1%-appealed pool is enormous [1], but demonstrated consumer volume across all funded players remains tiny — market proof lags the headline." },
+      moat: { score: 4, why: "Outcome data in a niche is real but thin against free tools and funded full-service rivals — the weakest moat kept in the set [3]." },
+      differentiation: { score: 5, why: "Niche verticals + bundling is a positioning, not a structure; scored honestly as such." },
+      feasibility: { score: 8, why: "Packets + citations + deadlines; runnable as a service immediately; licensing landscape is workable [4]." },
+      timing: { score: 8, why: "Demand-side awareness is at an all-time high and still rising; supply-side crowding is the countervailing clock." },
+      founder: { score: 8, why: "Condition communities are open channels; the bundle path requires nothing but executing idea #1 first." }
+    },
+    bearCase: "Free tools + Claimable absorb the niches before the bundle ships, and standalone revenue stalls under $1M. Mitigant: as a feature of the bill auditor it costs little to add, shares every asset, and makes the flagship product's promise ('we fight everything wrong with this bill') complete.",
+    sources: [
+      { title: "AI-powered appeals — <1% of denials appealed; Claimable/Sheer Health landscape", url: "https://www.pymnts.com/artificial-intelligence-2/2026/insurance-denials-meet-their-match-in-ai-powered-appeals/", pub: "PYMNTS" },
+      { title: "AI and Mark Cuban vs denied claims — Claimable reversal rates and scale", url: "https://www.bloomberg.com/news/features/2026-04-22/ai-and-mark-cuban-among-startup-s-tools-to-fight-denied-health-care-claims", pub: "Bloomberg" },
+      { title: "Counterforce Health — free AI appeal generation (the commoditization floor)", url: "https://www.counterforcehealth.org/", pub: "Counterforce Health" },
+      { title: "Public adjusters cannot work health claims in Texas — licensing landscape", url: "https://www.tdi.texas.gov/tips/public-adjusters.html", pub: "Texas Dept. of Insurance" }
+    ]
+  },
+
+  /* ----------------------------------------------------------------- */
+  { id: "b2c-gigtax", defaultTab: "b2c",
+    name: "Gig/Reseller Tax Copilot (Niche-Audience Play)",
+    pitch: "Year-round expense categorization, quarterly-estimate autopilot, and filing for one under-served 1099 niche — resellers, creators, or short-term-rental hosts — in the tax season after the IRS killed Direct File.",
+    category: "Consumer Tax", moatLevel: "Moderate", scaleCeiling: "$10M ARR: needs audience",
+    model: "Annual subscription ($150–250/yr)", tamShort: "60M+ freelancers", tamNum: 0.012, tamSourced: false,
+    timeToMarket: "5–9 months", startupCost: "$15–40k",
+    problem: [
+      "Self-employed taxes are the recurring money headache with proven willingness to pay: Keeper charges **$14/mo + $89 filing** and built 1M+ users on found deductions [1]; CPAs charge $300–1,500 per self-employed return (est.). 1099-K reporting expansion keeps dragging millions of casual resellers into filing complexity they've never faced (est.).",
+      "And the free federal alternative just died: **IRS Direct File is gone for 2026** [2], leaving fragmented Free File and full-price incumbents. The stress test's honest condition: this idea works **only for a founder who already owns an audience in the niche** — otherwise it's Keeper's market [1,3]."
+    ],
+    product: [
+      "Niche-first tax copilot — pick ONE: eBay/Poshmark resellers (1099-K chaos), creators/streamers, or STR hosts. Bank-feed expense categorization tuned to the niche's deduction patterns, quarterly-estimate autopilot, audit-defense letters, and filing via an e-file API partner (Column Tax/April-class rails).",
+      "Differentiation is the niche depth and the audience: Keeper is deliberately generic; a reseller-specific product speaks inventory, COGS, platform fees, and 1099-K reconciliation natively — and is marketed by someone the niche already follows."
+    ],
+    buildStack: [
+      "**v1 wedge:** categorization + quarterly autopilot + deduction content for the niche, with filing through a partner API (the EFIN/e-file rail is a solved vendor problem now [3]); human review via a fractional EA.",
+      "IRS preparer rules (PTIN/EFIN) route through the partner; CA/OR/NY registration applies only if humans prepare — manageable."
+    ],
+    moat: [
+      "**Niche brand + audience:** the only real edge — creator-finance TikTok/YouTube is a proven cheap channel, and community trust in a specific niche compounds [1].",
+      "**Historical books switching cost:** once a year of categorized transactions lives in the product, leaving costs real money at tax time — modest but genuine.",
+      "Honest cap: everything technical is copyable by Keeper/TurboTax in one product cycle [1]; ChatGPT absorbs tax Q&A while bank feeds and filing rails survive. The audience IS the moat — which is why this ranks mid-pack with a conditional verdict."
+    ],
+    market: { rows: [
+      { label: "TAM", value: "$5B+/yr (est.)", why: "60M+ Americans with freelance income (est.) × blended tax-prep spend for self-employed returns (est.)." },
+      { label: "SAM", value: "$100–400M/yr (est.)", why: "A single tight niche (e.g., resellers hit by 1099-K) plausibly holds 500k–2M target filers × $200/yr (est.)." },
+      { label: "SOM", value: "$10–20M ARR (est.)", why: "$200 × 50k subs = 2.5–10% niche penetration — achievable only with an owned audience; then a knife-fight with Keeper (est.)." }
+    ], note: "Scored with its condition attached: a strong pick for a founder with an existing niche audience, a mediocre one without. The annual tax ritual gives natural renewals (and natural shopping-around) — assume 35–50% annual churn (est.)." },
+    whyNow: [
+      "Direct File's death [2] removed the free option exactly as 1099-K expansion pulls casual sellers into quarterly-tax reality (est.) — the addressable population and its anxiety both grew this year.",
+      "E-file partner APIs matured (Column Tax, April), making the filing rail — historically the solo-founder blocker — a vendor integration instead of a licensing project [3]."
+    ],
+    businessModel: [
+      "**Pricing:** $150–250/yr including filing (vs Keeper's $14/mo + $89 [1]); quarterly-autopilot as the retention hook between seasons.",
+      "**Margins:** 70%+ after e-file partner fees and fractional-EA review (est.).",
+      "**Path to $10M+:** 50k subscribers from a niche of 500k–2M — the audience-owned channel is what makes 2.5–10% penetration plausible; without it, CAC eats the model (est.)."
+    ],
+    competitors: [
+      { name: "Keeper", what: "1M+ users, $14/mo + $89 filing, deliberately generic [1]", win: "Niche depth (inventory/COGS/platform fees) + audience trust; Keeper's breadth is its blind spot — but it can copy features in a cycle." },
+      { name: "TurboTax Self-Employed / FlyFin / Found", what: "Scale incumbents and neobank bundles", win: "None speak the niche natively; all are priced above or beside the $200 sweet spot — the wedge is specificity." },
+      { name: "ChatGPT + spreadsheet DIY", what: "Free tax Q&A and manual categorization", win: "Bank feeds, quarterly autopilot, and actual filing are not chat jobs; the $200 must buy outcomes, not answers." }
+    ],
+    gtm: [
+      "The niche's own media: reseller YouTube/TikTok, creator-finance channels, STR host communities — content marketing by (or with) a face the niche already trusts.",
+      "January–April conversion sprint with year-round quarterly-autopilot retention; referral incentives timed to 1099 season."
+    ],
+    risks: [
+      "**Keeper copies the niche positioning** with 100x the budget the moment it shows traction.",
+      "**Filing-rail dependency:** the e-file partner API is a single point of failure and margin [3].",
+      "**No-audience failure mode:** without an owned channel, CAC never clears LTV — the conditional is the risk."
+    ],
+    scores: {
+      market: { score: 5, why: "Large population and proven category spend [1], but the winnable slice is one niche at a $10–20M honest ceiling." },
+      moat: { score: 4, why: "Audience + books switching costs only; all product surface is copyable by funded incumbents in a cycle." },
+      differentiation: { score: 5, why: "Niche specificity is real but thin — a positioning Keeper can absorb, scored accordingly." },
+      feasibility: { score: 7, why: "Partner APIs solved the hard rail; categorization + content is founder-shaped work with an EA reviewer." },
+      timing: { score: 9, why: "Direct File died for 2026 [2] and 1099-K expansion bites now — the season's tailwind is dated and real." },
+      founder: { score: 6, why: "Cold-startable only in the technical sense — the conditional (owned audience) is a genuine founder-dependence, scored down honestly." }
+    },
+    bearCase: "Keeper ships 'Keeper for Resellers,' the e-file partner raises fees, and paid CAC never works — a $1–2M niche product. Mitigant: an owned-audience founder skips the CAC problem entirely, and even the bear case builds a books-and-filing dataset with tuck-in value to the incumbents.",
+    sources: [
+      { title: "Keeper — $14/mo + $89 filing; the generic incumbent's shape and pricing", url: "https://financebuzz.com/keeper-tax-review", pub: "FinanceBuzz" },
+      { title: "IRS Direct File will not be available in 2026", url: "https://federalnewsnetwork.com/it-modernization/2025/11/irs-direct-file-will-not-be-available-in-2026-agency-tells-states/", pub: "Federal News Network" },
+      { title: "Keeper product surface — bank feeds, deduction finding, filing rails", url: "https://www.keepertax.com/", pub: "Keeper" }
+    ]
+  },
+
+  /* ----------------------------------------------------------------- */
+  { id: "b2c-fsa", defaultTab: "b2c",
+    name: "FSA/HSA Maximizer",
+    pitch: "Connect your card, and AI flags every FSA/HSA-eligible purchase, files the claims, and archives the receipts you're required to keep for decades — attacking the $3–4B Americans forfeit every year.",
+    category: "Benefits & FSA", moatLevel: "Moderate", scaleCeiling: "$10M ARR: stretch · $5–15M",
+    model: "Annual subscription ($30–50/yr) or % of claims", tamShort: "$3–4B forfeited/yr", tamNum: 0.008, tamSourced: true,
+    timeToMarket: "5–8 months", startupCost: "$15–35k",
+    problem: [
+      "Workers forfeit **$3–4B+ in FSA funds every year — ~47% of account holders forfeit, averaging $422** [1] — because receipt/claim admin is miserable and eligibility rules are opaque. HSA holders face a different flavor: substantiation receipts must be retained for decades against future IRS scrutiny, and nobody has a system.",
+      "The lane has a genuine early incumbent, stated plainly: **Silver** connects 50+ retailers, files to 100+ FSA/HSA plans, and maintains a 200k+ item eligibility catalog at 4% of claim value [2]. TrueMed owns the letter-of-medical-necessity rail [3]. The stress test kept this idea as a disciplined, small-ceiling pick — lowest ChatGPT risk on the entire list — with the honest note that a solo entrant is copying Silver, not vice versa."
+    ],
+    product: [
+      "Connect card/bank → AI flags every eligible purchase (including newly LMN-eligible wellness spend), auto-generates claims and receipt packets per plan, runs deadline countdowns and year-end spend-down recommendations, and maintains the decades-long HSA receipts vault.",
+      "Differentiation vs Silver: flat-fee pricing (vs 4% of claims), the HSA long-horizon vault as the retention anchor (Silver is FSA-claims-first), and an employer/benefits-broker B2B2C channel strategy — which the stress test flags as the honest growth path [2]."
+    ],
+    buildStack: [
+      "**v1 wedge:** bank-connection (Plaid-class) + eligibility catalog (public IRS Publication 502 base + LMN expansion rules) + claims-packet generation; receipts vault on standard infrastructure. A focused, unglamorous build well inside AI-assisted-dev range.",
+      "Clean regulatory surface — IRS substantiation rules are the content, not a barrier; FTC HBNR applies to purchase-derived health inferences (no ad pixels)."
+    ],
+    moat: [
+      "**Decades-long receipts lock-in:** HSA substantiation archives are the rare consumer asset users genuinely cannot afford to lose — retention physics no chat app touches.",
+      "**Eligibility catalog + plan-filing integrations:** compound with coverage; every plan integration is a small barrier a copycat must repeat.",
+      "Honest cap: Silver's 150+ integrations head start [2], FSA administrators (WEX, HealthEquity) able to bundle auto-substantiation natively, and thin per-user economics. ChatGPT verdict: **survives cleanly** — bank connections, claims filing, and a receipts vault are not chat jobs — but survival isn't scale."
+    ],
+    market: { rows: [
+      { label: "TAM", value: "$3–4B/yr forfeited", why: "The sourced forfeiture pool itself [1] — the money this product exists to recover — plus HSA admin across ~35M accounts (est.)." },
+      { label: "SAM", value: "$150–400M/yr (est.)", why: "Account holders willing to pay $40/yr or 3–4% of recovered claims, plus employer-paid seats (est.)." },
+      { label: "SOM", value: "$5–15M ARR (est.)", why: "$40/yr × 250k payers = 0.7% of accounts — modest and honestly labeled; the likely endgame is acquisition by an FSA administrator (est.)." }
+    ], note: "The portfolio-balance pick: lowest ChatGPT-absorption risk in the set, clean build, real recurring anchor — and a deliberately modest ceiling, kept for founders who value durability over upside." },
+    whyNow: [
+      "Forfeitures hit national news in 2024–25 [1] and the LMN/wellness-eligibility expansion (TrueMed wave) widened what counts as eligible spend [3] — both awareness and the recoverable pool grew.",
+      "The category remains pre-brand: Silver is early-stage, administrators haven't bundled, and open enrollment gives a natural annual acquisition ritual."
+    ],
+    businessModel: [
+      "**Pricing:** $30–50/yr flat (pays for itself ~10x against the $422 average forfeiture [1]) or 3–4% of recovered claims; employer-paid seats at $2–4/employee/mo later.",
+      "**Margins:** 75%+ after banking-API costs (est.); expect 55–70% annual churn on the consumer tier (low-engagement utility) offset by the HSA-vault cohort's multi-year stickiness (est.).",
+      "**Path to $10M:** 250k consumer payers is the hard road; the honest route is B2B2C through benefits brokers at open enrollment — a sales motion, flagged as such."
+    ],
+    competitors: [
+      { name: "Silver", what: "50+ retailer connections, 100+ plan filings, 4%-of-claims pricing [2]", win: "Flat pricing, HSA-vault retention anchor, and broker-channel focus — but Silver's head start is real and the dossier says so." },
+      { name: "FSA administrators (WEX, HealthEquity, Inspira)", what: "Hold the accounts; could bundle auto-substantiation", win: "Their bundling is the kill risk AND the exit: a working consumer product with plan integrations is a natural tuck-in." },
+      { name: "FSA Store / TrueMed", what: "Commerce and LMN rails [3]", win: "Complementary — affiliate/LMN partnerships extend the eligibility catalog rather than compete with it." }
+    ],
+    gtm: [
+      "Open-enrollment-season content (October–December), HR/benefits-broker partnerships, and personal-finance communities where the forfeiture stat sells itself.",
+      "Free 'forfeiture check' ('here's what you left on the table last year') as the acquisition wedge — found money, consumer edition."
+    ],
+    risks: [
+      "**Administrator bundling** deletes the standalone category (also the exit path).",
+      "**Silver's compounding head start** on integrations [2].",
+      "**Thin unit economics:** $15–30 effective revenue per light user never clears paid CAC — organic/B2B2C or nothing."
+    ],
+    scores: {
+      market: { score: 3, why: "A sourced multi-billion forfeiture pool [1] but a $5–15M honest product ceiling — smallest in the set, labeled plainly." },
+      moat: { score: 5, why: "Decades-long receipts lock-in is genuinely durable; integration coverage is a race an incumbent leads [2]." },
+      differentiation: { score: 5, why: "Flat pricing + HSA vault vs Silver's claims-first 4% model — real but incremental." },
+      feasibility: { score: 8, why: "Focused fintech-lite build with public rules as content; no licenses." },
+      timing: { score: 7, why: "Awareness and LMN expansion are fresh [1,3], but nothing dated forces adoption — a soft window." },
+      founder: { score: 8, why: "Open-enrollment content and broker partnerships are accessible channels; no credentials." }
+    },
+    bearCase: "HealthEquity ships auto-substantiation, Silver wins the integrations race, and consumer churn runs at utility norms — a $1–3M product. Mitigant: the build cost is the lowest in the set, the downside is a profitable micro-SaaS, and administrators acquiring their way to a consumer UX is a live exit pattern.",
+    sources: [
+      { title: "Americans forfeit $3–4B+/yr in FSA funds; ~47% forfeit, $422 average", url: "https://money.com/unspent-fsa-money-forfeit/", pub: "Money" },
+      { title: "Silver — automate your FSA/HSA: 50+ retailers, 100+ plans, 4% of claims", url: "https://www.withsilver.app/", pub: "Silver" },
+      { title: "TrueMed — LMN infrastructure expanding FSA/HSA-eligible wellness spend", url: "https://www.truemed.com/", pub: "TrueMed" }
+    ]
+  },
+
+  /* ----------------------------------------------------------------- */
+  { id: "b2c-pet", defaultTab: "b2c",
+    name: "Pet Health Wallet — Vet-Bill & Insurance-Claim Copilot",
+    pitch: "The consumer advocate pet insurance doesn't want you to have: itemized vet-bill second opinions, policy decoding, and claim/appeal filing — in a lane where every claims tool is owned by the insurers themselves.",
+    category: "Pets", moatLevel: "Moderate", scaleCeiling: "$10M ARR: stretch · $5–15M",
+    model: "Per-incident fees + annual plan", tamShort: "90M pet households", tamNum: 0.009, tamSourced: false,
+    timeToMarket: "4–7 months", startupCost: "$10–25k",
+    problem: [
+      "Emergency vet care runs $2,000–5,000+, lifetime costs $30–60k for two pets, and **only 20% of owners can afford a $5,000 emergency bill** [1]; 30% of vets alter treatment plans over cost weekly [2]. Insurance (~$56/mo dog) is mainstreaming — which creates, for the first time, a claims-friction population with nobody on its side.",
+      "The structural gap the stress test verified: **every claims tool is insurer-owned** (Fetch, Figo, Lemonade, Pets Best apps) — no independent consumer advocate product exists [3]. The honest caveats, also verified: pet triage is already ChatGPT-absorbed (photo the rash into chat), there's no price-transparency mandate to build on (unlike hospital MRFs), and insured pets are only ~4–7% of the population (est.)."
+    ],
+    product: [
+      "The money layer, not the triage layer: itemized vet-bill second opinions against a crowdsourced local price database, insurance-policy decoding ('what will this actually cover?'), claim preparation and denial-appeal filing, and a per-pet health-spend wallet. Free triage-lite content as acquisition only.",
+      "Differentiation: independence — insurer apps process claims in the insurer's interest; this is the policyholder's advocate. Every bill uploaded builds the price database that doesn't exist anywhere [3]."
+    ],
+    buildStack: [
+      "**v1 wedge:** bill-review service (upload the itemized bill + policy → findings memo + claim/appeal package) run founder-in-the-loop; the crowdsourced price DB accumulates from case one.",
+      "Two regulatory notes from the stress test: keep triage as 'information, see a vet' (veterinary practice acts); and pet insurance IS property/casualty, so paid claims assistance could brush public-adjuster statutes in some states — flat-fee document prep with the owner filing avoids the line, but state review is required kit [4]."
+    ],
+    moat: [
+      "**Crowdsourced price + denial-outcome data:** the only compounding assets available — regional procedure prices and per-insurer appeal outcomes, neither of which exists publicly. Slow to build (the honest weakness vs the medical-bill product's government-mandated corpus).",
+      "**Advocate brand in an insurer-owned lane:** independence is defensible positioning insurers structurally can't copy.",
+      "Honest cap: no data substrate to bootstrap from, a small insured base today, and the licensing asterisk [4]. ChatGPT verdict: triage absorbed; the money layer survives but thin."
+    ],
+    market: { rows: [
+      { label: "TAM", value: "$1–2B/yr (est.)", why: "90M pet households (est., APPA) × shock-bill and claims-friction events priced at advocacy rates; grows with insurance penetration [1] (est.)." },
+      { label: "SAM", value: "$100–300M/yr (est.)", why: "3–5M annual events (est.) intersecting insurance + shock bills, at $25–150 per incident (est.)." },
+      { label: "SOM", value: "$5–15M ARR (est.)", why: "125k paying households = 2.5–4% event capture — aggressive for a solo brand; honestly a stretch that grows with insurance penetration (est.)." }
+    ], note: "Kept in the ten for the genuinely unoccupied advocate lane and superb TikTok demo-ability ('I got $900 back from my pet insurer'); ranked ninth for the missing data substrate and licensing asterisk — the dossier hides neither." },
+    whyNow: [
+      "Vet costs rise >5%/yr [2] and pet insurance is mainstreaming from a low base — the claims-friction population is new and growing; social anger at denials ports directly from human health insurance.",
+      "Pet TikTok is enormous and recovery stories demo perfectly — the channel exists before the product does."
+    ],
+    businessModel: [
+      "**Pricing:** $25 bill review, $50–150 claim/appeal package, or 10–15% of recovered claim value where state rules allow; $60–100/yr wallet plan for multi-pet insured households (expect 60%+ annual churn on the subscription; per-incident is the safer spine, est.).",
+      "**Margins:** 75%+ on document work (est.).",
+      "**Path to $10M:** 125k paying households or ~80k incidents/yr — requires category-brand status on pet social; the honest ceiling is $5–15M until insurance penetration doubles (est.)."
+    ],
+    competitors: [
+      { name: "Insurer apps (Fetch, Figo, Lemonade, Pets Best)", what: "Claims processing in the insurer's interest [3]", win: "Structural independence — the advocate position is unavailable to them by definition." },
+      { name: "Free AI pet chatbots / ChatGPT triage", what: "Symptom Q&A at $0", win: "Concede triage entirely; the product is bills, policies, claims, and recovered dollars — not diagnosis." },
+      { name: "Pawlicy / comparison sites", what: "Insurance shopping, broker-paid", win: "They sell policies; this services the policyholder after purchase — complementary channel, potential partner." }
+    ],
+    gtm: [
+      "Pet TikTok/Instagram recovery stories (the most demo-able content in the B2C set), r/pets and breed communities, and pet-insurance comparison sites as referral partners.",
+      "Free policy decoder as the wedge ('what does my policy actually cover?') converting to paid bill reviews and claim packages."
+    ],
+    risks: [
+      "**No data substrate:** the price DB cold-start is the whole moat and takes years of volume.",
+      "**Insurer UX improvement** deletes the friction the product monetizes.",
+      "**Public-adjuster licensing** in some states forces awkward flat-fee-only design [4]."
+    ],
+    scores: {
+      market: { score: 4, why: "Huge household base but the paying-event intersection (insured + shock bill) is small today (est.); grows with penetration." },
+      moat: { score: 4, why: "Crowdsourced data + advocate brand are real but slow and thin vs the substrate-backed picks — scored honestly." },
+      differentiation: { score: 6, why: "The independent-advocate position is structurally unavailable to every incumbent in the lane [3]." },
+      feasibility: { score: 7, why: "Documents-in, memo-out service start; the licensing review is required homework [4]." },
+      timing: { score: 7, why: "Insurance mainstreaming + cost anger are rising but undated — a drifting-open window, not a deadline." },
+      founder: { score: 7, why: "Pet social is a wide-open channel; no substrate means the founder builds the data with their own case volume." }
+    },
+    bearCase: "Insured penetration stays under 7%, the price DB never reaches critical mass, and insurers smooth their claims UX — a $1–2M advocacy boutique. Mitigant: minimal build cost, a TikTok-native acquisition story, and the accumulated denial-outcome data has partnership value to comparison sites and reinsurers.",
+    sources: [
+      { title: "Veterinary cost statistics — emergency bills, lifetime costs, affordability gap", url: "https://busypetparent.com/veterinary-cost-statistics-2026/", pub: "Busy Pet Parent" },
+      { title: "Is pet insurance worth it — vets altering treatment over cost; cost trend", url: "https://www.pawlicy.com/blog/is-pet-insurance-worth-it/", pub: "Pawlicy" },
+      { title: "Fetch claims app — the insurer-owned claims tooling pattern", url: "https://www.fetchpet.com/claims/app", pub: "Fetch" },
+      { title: "NAIC adjuster licensing handbook — where paid claims assistance meets P&C licensing", url: "https://content.naic.org/sites/default/files/inline-files/Chapter%2018%20-%20Adjuster%20Licensing.pdf", pub: "NAIC" }
+    ]
+  },
+
+  /* ----------------------------------------------------------------- */
+  { id: "b2c-custody", defaultTab: "b2c",
+    name: "Custody Copilot — Pro-Se Evidence Layer",
+    pitch: "Court-ready chronologies, expense ledgers, and violation logs assembled from years of messages — for the self-represented majority of family-court litigants that OurFamilyWizard's messaging monopoly ignores.",
+    category: "Family Law", moatLevel: "Moderate", scaleCeiling: "$10M ARR: stretch · $5–15M",
+    model: "Monthly during active case (~$30/mo)", tamShort: "700k divorces/yr + mods", tamNum: 0.007, tamSourced: false,
+    timeToMarket: "5–8 months", startupCost: "$10–25k",
+    problem: [
+      "Family-court outcomes turn on documentation — message histories, expense records, violation patterns — and attorneys bill $250–500/hr (est.) largely for evidence assembly. Meanwhile **72%+ of family-law litigants are pro se in many states** (est.), facing that work alone; courts in all 50 states order parents onto OurFamilyWizard at $99–216/parent/yr for messaging, but OFW doesn't build the evidence case [1].",
+      "The gap the stress test salvaged from Tier 3: not another co-parenting messenger (crowded: OFW, TalkingParents, AppClose) — the **evidence layer**: chronology, exhibits, ledgers, prepared per court format [1,2]."
+    ],
+    product: [
+      "Ingest texts/emails/OFW exports → AI builds court-ready chronologies with exhibit formatting per court, expense ledgers, violation logs against the custody order, and declaration outlines for the self-represented — with chain-of-custody-conscious data handling and deadline tracking for the case calendar.",
+      "Strictly clerical by design: document preparation and organization, not legal advice — the UPL line that self-help precedent protects and the DoNotPay order polices [2,3]. Attorney-referral for judgment calls; unbundled-services attorneys become a channel, not a competitor."
+    ],
+    buildStack: [
+      "**v1 wedge:** message-export parsing + chronology/exhibit generation for 2–3 states' court formats, run with a family-law attorney advisor reviewing templates. Documents-and-deadlines work squarely in a non-technical founder's range.",
+      "Marketing discipline is part of the build: no 'court-admissible' guarantees, no lawyer-equivalence claims — the FTC's DoNotPay order is the compliance map [3]."
+    ],
+    moat: [
+      "**Court-format corpus per state** + the case record itself: months of organized evidence create real switching costs mid-case, and the corpus compounds state by state.",
+      "**Attorney/advocate referral network:** unbundled family-law attorneys and domestic-violence advocates refer pro se litigants they can't fully serve — a slow-building but durable channel (OFW's real moat is its judge network; this builds the pro-se equivalent [1]).",
+      "Honest cap: trust accrues at court speed, the buyer pool is definitionally cash-constrained, drafting itself is ChatGPT-absorbed, and OFW could bolt an AI evidence layer onto its court-installed base [1]. ChatGPT verdict: **survives on workflow** (chain-of-custody handling, exhibit formatting, structured multi-year chronology), loses on prose."
+    ],
+    market: { rows: [
+      { label: "TAM", value: "$1B+/yr (est.)", why: "~700k US divorces/yr plus ongoing custody modifications (est.) × evidence-assembly spend currently going to attorneys at $250–500/hr or nowhere (est.)." },
+      { label: "SAM", value: "$100–250M/yr (est.)", why: "Pro-se and partially-represented litigants in active cases, at $30/mo case-duration pricing (est.)." },
+      { label: "SOM", value: "$5–15M ARR (est.)", why: "$300/case-year × 33k simultaneous active users — plausible against the case volume, slow against the trust curve (est.)." }
+    ], note: "Ranked last in the ten deliberately: a real workflow moat ChatGPT won't hold and an ignored population — but trust builds at court speed, payers are cash-constrained, and churn is structural (cases end). Build only with a family-law advisor attached, per the stress test." },
+    whyNow: [
+      "Courts normalized *mandating* paid co-parenting tech (OFW's judge-ordered installs prove institutional willingness [1]) while pro-se rates climb with legal costs — the evidence-prep gap widens every year.",
+      "LLMs made multi-year message-history structuring practical in 2024–25; the incumbents stayed messaging-first, leaving the evidence lane open [1,2]."
+    ],
+    businessModel: [
+      "**Pricing:** $30/mo during active cases (~10-month average = ~$300 LTV, est.), exhibit-package one-time fees, attorney-referral revenue. 100% structural churn at case end — an acquisition treadmill priced per case.",
+      "**Margins:** 75%+ on document work (est.).",
+      "**Path to $10M:** 33k simultaneous active payers against ~700k+ annual case starts (est.) — requires becoming the default in pro-se communities and advocate referral networks; honest ceiling $5–15M."
+    ],
+    competitors: [
+      { name: "OurFamilyWizard / TalkingParents / AppClose", what: "Court-ordered co-parenting messaging; $99–216/parent/yr [1]", win: "They own the messages; this builds the case — complementary today, OFW-bolt-on risk tomorrow, and the dossier says so." },
+      { name: "Family-law attorneys ($250–500/hr)", what: "Full representation incl. evidence assembly", win: "Unbundled attorneys become the referral channel: clients arrive with organized evidence, attorneys bill for judgment instead of collation." },
+      { name: "ChatGPT / DIY documents", what: "Free drafting from pasted excerpts", win: "A chat window can't hold two years of exports, maintain chain-of-custody discipline, or format exhibits per court — the workflow is the product." }
+    ],
+    gtm: [
+      "Divorce/custody TikTok and r/Custody (large, raw, advice-hungry), domestic-violence advocate organizations, and unbundled family-law attorneys who serve exactly this population.",
+      "Free chronology preview from an uploaded export ('here's your last six months, organized') as the conversion wedge."
+    ],
+    risks: [
+      "**Trust at court speed:** family-court credibility takes years; one misformatted exhibit story travels fast.",
+      "**UPL line-drawing:** declaration drafting must stay clerical; state-by-state review with the attorney advisor is mandatory [2,3].",
+      "**OFW bolt-on:** the incumbent adds AI evidence tooling to its judge-installed base [1]."
+    ],
+    scores: {
+      market: { score: 4, why: "Large case volume (est.) but cash-constrained payers and per-case churn bound the honest ceiling at $5–15M." },
+      moat: { score: 5, why: "Court-format corpus + mid-case switching costs + referral network are real; slow accrual and OFW risk cap it." },
+      differentiation: { score: 6, why: "Evidence-layer positioning in a messaging-crowded category — the one lane verifiably open [1,2]." },
+      feasibility: { score: 6, why: "Technically simple, but UPL discipline and court-format correctness demand an attached family-law advisor from day one." },
+      timing: { score: 6, why: "Structural tailwinds (pro-se rates, LLM capability) without any dated driver — the softest why-now in the set." },
+      founder: { score: 7, why: "Divorce communities and advocate networks are open channels; the advisor requirement is the main dependency." }
+    },
+    bearCase: "Trust never compounds past a niche, OFW ships an evidence layer to its captive base, and UPL caution keeps the product too thin to price — a $1–2M outcome. Mitigant: minimal build cost, genuine social-channel demand, and the court-format corpus plus advocate network hold value to any family-law platform that wants the pro-se market.",
+    sources: [
+      { title: "OurFamilyWizard — court-ordered co-parenting platform; pricing and judge network", url: "https://www.ourfamilywizard.com/plans-and-pricing", pub: "OurFamilyWizard" },
+      { title: "UPL and self-help legal software — the clerical-vs-advice line", url: "https://prismlegal.com/unauthorized-practice-of-law-upl-suit-and-implications-for-online-services/", pub: "Prism Legal" },
+      { title: "FTC DoNotPay order — marketing rules for consumer legal AI", url: "https://www.ftc.gov/news-events/news/press-releases/2025/02/ftc-finalizes-order-donotpay-prohibits-deceptive-ai-lawyer-claims-imposes-monetary-relief-requires", pub: "FTC" }
+    ]
   }
   ] };
 
@@ -1149,6 +1843,7 @@ const rankedIdeas = () => [...DATA.ideas].sort((a, b) => weightedTotal(b) - weig
    ===================================================================== */
 const TABS = [
   { key: "home", label: "Home" },
+  { key: "b2c", label: "B2C" },
   { key: "high", label: "High" },
   { key: "med", label: "Med" },
   { key: "low", label: "Low" }
@@ -1157,10 +1852,14 @@ const LS = { assign: "tva.assignments", custom: "tva.customIdeas", key: "tva.api
 let activeTab = "home";
 function loadJSON(k, fallback) { try { return JSON.parse(localStorage.getItem(k)) || fallback; } catch (e) { return fallback; } }
 let assignments = loadJSON(LS.assign, {});
-function assignmentOf(id) { return assignments[id] || "home"; }
+function defaultTabOf(id) {
+  const idea = DATA.ideas.find(i => i.id === id);
+  return (idea && idea.defaultTab) || "home";
+}
+function assignmentOf(id) { return assignments[id] || defaultTabOf(id); }
 function saveAssignments() { try { localStorage.setItem(LS.assign, JSON.stringify(assignments)); } catch (e) {} }
 function setAssignment(id, bucket) {
-  if (bucket === "home") delete assignments[id]; else assignments[id] = bucket;
+  if (bucket === defaultTabOf(id)) delete assignments[id]; else assignments[id] = bucket;
   saveAssignments();
   renderTabs(); renderCards(); renderTable();
 }
@@ -1211,12 +1910,12 @@ function onTabDrop(ev, bucket) {
 }
 
 function resetTriage() {
-  if (!confirm("Move all ideas back to Home? This clears your High/Med/Low buckets (AI-generated ideas are kept).")) return;
+  if (!confirm("Move all ideas back to their home tabs (B2B → Home, B2C → B2C)? This clears your High/Med/Low buckets (AI-generated ideas are kept).")) return;
   assignments = {};
   saveAssignments();
   activeTab = "home"; activeCat = "All";
   renderTabs(); renderChips(); renderCards(); renderTable();
-  setStatus("Triage reset — all ideas are back in Home.", "ok");
+  setStatus("Triage reset — all ideas are back in their home tabs.", "ok");
 }
 
 /* =====================================================================

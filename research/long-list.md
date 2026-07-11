@@ -99,3 +99,63 @@ Relativity aiR) · CSRD tooling (Omnibus cut in-scope companies ~90%).
    driver is demographic/economic (labor scarcity, tariff chaos), which can't be lobbied away.
 5. In cyclical industries, sell tools to operators; don't take cycle exposure (Convoy) → freight and
    construction picks price on recovered dollars / completed billing, not volume ownership.
+
+---
+
+# B2C Expansion — July 2026 (v3.1)
+
+New brief: a **B2C tab** of consumer product ideas, each with **≥$10M ARR honestly plausible** (a
+deliberately lower bar than the B2B set's $100M), same founder constraint, same rubric. Research:
+`agent5-b2c.md` (19 candidates, ~26 sourced searches) + `agent6-b2c-stresstest.md` (14 memos, 20
+searches — churn, CAC, licensing, ChatGPT-absorption verdicts).
+
+## The B2C synthesis
+
+RevenueCat's 115k-app dataset frames the physics: the median subscription app earns $492/mo, the
+top 10% take 94.5% of revenue, and AI-labeled apps retain 30% worse (21.1% annual). So the solo
+path is NOT $40/yr utilities needing 10M downloads — it's **$100–500 per-incident or high-ACV
+money/bureaucracy tools (20–35k payers/yr = $10M)** that replace $100–300/hr human services
+(the Huckleberry/Cal-AI pattern), acquired through free channels (programmatic SEO on proprietary
+data, communities, professional referral). Anything "paste text, get answer" is Chegg 2.0
+(ChatGPT food); what survives absorption: proprietary datasets, longitudinal records + deadlines,
+filings on your behalf, and human-in-the-loop review.
+
+## B2C finalists (scores on the shared rubric; global-rank honesty: the best B2C ideas rank with the bottom of the B2B ten)
+
+| # | Idea | Category | Moat | Mkt | Moat | Diff | Build | Time | Fndr | Total |
+|---|------|----------|------|-----|------|------|-------|------|------|-------|
+| 1 | Medical Bill Auditor + Negotiation Copilot | Health & Money | Solid | 5 | 7 | 8 | 8 | 9 | 8 | 73.1 |
+| 2 | Executor OS (after-death admin) | Death & Estate | Solid | 5 | 6 | 7 | 8 | 8 | 8 | 67.9 |
+| 3 | IEP Ally (special-ed navigator) | Special Education | Solid | 4 | 6 | 7 | 8 | 8 | 9 | 67.2 |
+| 4 | Eldercare Navigator | Eldercare | Solid | 6 | 6 | 6 | 7 | 8 | 8 | 66.9 |
+| 5 | Aid Optimizer (college money copilot) | College Money | Moderate | 4 | 5 | 7 | 8 | 8 | 8 | 63.8 |
+| 6 | Denial Appeal Engine (best bundled w/ #1) | Health Insurance | Moderate | 5 | 4 | 5 | 8 | 8 | 8 | 60.3 |
+| 7 | Gig/Reseller Tax Copilot (needs audience) | Consumer Tax | Moderate | 5 | 4 | 5 | 7 | 9 | 6 | 57.6 |
+| 8 | FSA/HSA Maximizer | Benefits & FSA | Moderate | 3 | 5 | 5 | 8 | 7 | 8 | 56.9 |
+| 9 | Pet Health Wallet (claims/money wedge) | Pets | Moderate | 4 | 4 | 6 | 7 | 7 | 7 | 55.9 |
+| 10 | Custody Copilot (pro-se evidence layer) | Family Law | Moderate | 4 | 5 | 6 | 6 | 6 | 7 | 55.2 |
+
+## Killed at the B2C stress test (9) — with the evidence
+
+| Candidate | Kill reason |
+|-----------|-------------|
+| Medicare Plan Optimizer | Insurance-producer licensing wall for enrollment help + Chapter (free-to-senior, >$100M ARR, $1.5B+ val) + CMS-public-data simulation is next for frontier absorption. |
+| GLP-1 Companion | 242 tracked competitors, free alternatives for every feature, worst-in-class AI-app churn; photo meal logging is already a frontier-app feature. |
+| Renovation Guardian | Purest "paste docs, get analysis" = Chegg-pattern ChatGPT kill; free lead-gen competitors; decade-long purchase cycle starves the data flywheel. |
+| Grade Scout (card pre-grading) | 5+ AI pre-grading apps shipped 2025–26; PSA owns ground truth (19.2M cards/yr); custom CV pipeline mismatches a non-technical founder. |
+| Menopause Companion | Flo (420M users) launched perimenopause mode July 2025; Balance owns the free niche. |
+| Deposit Defender | The demand letter is ChatGPT-native; $69 one-time volume treadmill can't honestly reach $10M. |
+| Bill Autopilot | Rocket Money/Arbor incumbency + maximum exposure to lab-built "agent that calls businesses." |
+| Ancestor AI (genealogy) | Highest direct ChatGPT absorption on the list; platforms own the records and ship AI. |
+| Immigration Forms Copilot | Policy volatility can delete a form category overnight; UPL sensitivity; crowded flagships (Boundless). |
+
+## B2C lessons encoded in the dossiers
+
+1. **Per-incident pricing beats subscriptions** for consumer AI (first annual renewals median 23–40%;
+   annual reactivation ~5%) — medbill/executor/aid/denial/pet are per-incident by design.
+2. **Recurring calendars rescue subscriptions**: school years (IEP), care journeys (eldercare),
+   tax quarters (gig tax), enrollment seasons (FSA).
+3. **Paid CAC is dead below ~$150 first-year revenue** ($100–230 per payer at 2.6% conversion);
+   every pick has a free channel: proprietary-data SEO, communities, or professional referral.
+4. **ChatGPT-absorption is a scoring dimension in practice**: every dossier carries an explicit
+   survive/absorb verdict; three kills were pure absorption calls.

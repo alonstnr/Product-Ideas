@@ -159,3 +159,50 @@ filings on your behalf, and human-in-the-loop review.
    every pick has a free channel: proprietary-data SEO, communities, or professional referral.
 4. **ChatGPT-absorption is a scoring dimension in practice**: every dossier carries an explicit
    survive/absorb verdict; three kills were pure absorption calls.
+
+---
+
+# B2C Round 2 — July 2026 (v3.2): 10 more consumer ideas (B2C tab → 20)
+
+Fresh-territory scan explicitly excluding the 19 round-1 candidates: `agent7-b2c2.md` (21 new
+candidates, ~28 sourced searches) + `agent8-b2c2-stresstest.md` (13 memos, 18 searches). Key round-2
+finding: "no funded competitor" ≠ "no competitor" — solo AI tools now appear within months in every
+angry-consumer niche, so the moat must be corpus + workflow + outcomes, never the letter. The best
+2026 niches sit where **enforcement is clearing out predatory human industries** (timeshare exits,
+VA claim sharks) or where **government-program chaos defeats ChatGPT's training lag** (SAVE
+migration, ESA rollouts, SSA rules).
+
+## Round-2 finalists (shared rubric)
+
+| # | Idea | Category | Mkt | Moat | Diff | Build | Time | Fndr | Total |
+|---|------|----------|-----|------|------|-------|------|------|-------|
+| 1 | Student-Loan Strategy Copilot | Student Loans | 5 | 5 | 7 | 8 | 10 | 8 | 68.6 |
+| 2 | HOA Defense Navigator | HOA & Housing | 5 | 5 | 7 | 8 | 7 | 8 | 64.5 |
+| 3 | Fertility Money Navigator | Fertility Money | 5 | 5 | 7 | 7 | 8 | 7 | 63.1 |
+| 4 | Property-Tax Appeal Copilot | Property Tax | 5 | 5 | 5 | 8 | 7 | 8 | 61.0 |
+| 5 | Storm/Roof Claim Copilot | Home Insurance | 5 | 5 | 7 | 6 | 7 | 7 | 60.3 |
+| 6 | Homeschool OS (ESA era) | Homeschool & ESA | 3 | 5 | 6 | 8 | 7 | 8 | 58.6 |
+| 7 | VA Claims Self-Prep (legal-gated) | Veterans Benefits | 5 | 4 | 6 | 6 | 7 | 7 | 56.6 |
+| 8 | SSDI Prep Kit (legal-gated) | Disability Benefits | 5 | 4 | 5 | 6 | 7 | 7 | 54.8 |
+| 9 | Household-Employer Autopilot | Household Payroll | 3 | 5 | 5 | 7 | 6 | 8 | 54.1 |
+| 10 | Timeshare Exit Kit ($3–8M honest ceiling) | Timeshare & Travel | 2 | 4 | 6 | 8 | 7 | 7 | 53.1 |
+
+Notes surfaced in the dossiers: student loans is deliberately windowed (7M borrowers on personal
+90-day clocks through May 2027); property tax has a 6–12-month corpus race (Ownwell shipped a DIY
+packet); VA and SSDI are legal-opinion-gated before build; timeshare's badge admits it may miss
+$10M. Housing-adjacent picks held to three.
+
+## Round-2 kills (with the evidence)
+
+| Candidate | Kill reason |
+|-----------|-------------|
+| Lemon-Law & Warranty Router | Lane occupied: Easy Lemon (attorney-partnered, "97% resolution") + Lemon Law Connect run the exact AI-qualifier→firm play; impure lead-gen revenue; $2–5M ceiling. |
+| Senior Scam Shield | Carefull is now FREE to ~9M Edward Jones clients and distributed via CSI's bank network — the Chapter pattern strikes again; ChatGPT absorbs the checker; duplicates the eldercare pick's buyer. Folded a scam-alert feature into Eldercare Navigator instead. |
+| Solar Contract Shield | Solar Bid Analyzer already free; consumer press literally recommends ChatGPT for the task; 25D credit expiry shrinking the install funnel; never cleared $10M honestly. |
+| Class-action claim filing | ClaimClam controversy + hostile settlement administrators. |
+| Flight refunds/compensation | DOT rule mandates refunds not compensation; AirHelp owns EU261. |
+| Unclaimed property recovery | 5–30% state finder-fee caps + free official search sites. |
+| Medical-records PHR | PicnicHealth's pivot proves no consumer WTP. |
+| Car-buying negotiation | CarEdge owns it. |
+| Wedding vendor contracts | Pure "paste docs, get analysis" — ChatGPT food. |
+| SS claiming optimizer / 401k finder / credit disputes / digital-afterlife vault | Sub-$4M ceiling / free incumbent (SECURE 2.0 database) / CROA licensing / Everplans plateau. |

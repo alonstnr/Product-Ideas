@@ -272,7 +272,7 @@
   <header class="site">
     <div class="kicker">Venture-Grade Opportunity Research · July 2026</div>
     <h1>Venture-Grade Tech Opportunities</h1>
-    <div class="sub">Ten B2B ideas held to a top-tier-investor bar — meaningful differentiation, a durable compounding moat, a plausible path to $100M+ ARR, a hard "why now" — plus ten consumer (B2C) ideas in their own tab at an honest ≥$10M-ARR bar. All buildable by a single non-technical founder shipping a v1 wedge in 12–24 months with AI-assisted development and off-the-shelf models. Distilled from ~50 researched candidates via six parallel research agents (~135 sourced searches) and brutal moat/business-model stress tests that killed 29 of them.</div>
+    <div class="sub">Ten B2B ideas held to a top-tier-investor bar — meaningful differentiation, a durable compounding moat, a plausible path to $100M+ ARR, a hard "why now" — plus ten consumer (B2C) ideas in their own tab at an honest ≥$10M-ARR bar. All buildable by a single non-technical founder shipping a v1 wedge in 12–24 months with AI-assisted development and off-the-shelf models. Distilled from ~70 researched candidates via eight parallel research agents (~180 sourced searches) and brutal moat/business-model stress tests that killed 32 of them.</div>
     <div class="meta" id="meta-line"></div>
     <div class="legend-note" id="legend-note">
       <b>How to read this report.</b> Cards are ranked by weighted score (market &amp; moat ×1.5, differentiation ×1.25). Each idea carries a purple <span class="badge scale" style="padding:1px 7px">$100M path</span> badge — the honest verdict on whether $100M ARR is plausible, a stretch, or contested. Click any card or row for the full dossier: the problem and buyer, moat mechanics and <b>how they compound</b>, TAM/SAM/SOM with the reasoning, why-now, path-to-$100M math, named competitors, GTM wedge, risks, bear case, scoring, and clickable sources. Figures marked <span class="est">est.</span> are estimates; everything else links to a source. The recurring pattern: money workflows in verticals with no modern system of record, priced against labor — several use zero-risk "found money" audits as the go-to-market. The <b>B2C</b> tab holds a separate consumer set researched to a deliberately lower bar — ≥$10M ARR plausible rather than $100M — with moats and ChatGPT-absorption risk graded just as honestly; its badges show the "$10M ARR" verdict instead.
@@ -1798,6 +1798,698 @@ const DATA = { generated: "July 3, 2026", weights: { market: 1.5, moat: 1.5, dif
       { title: "OurFamilyWizard — court-ordered co-parenting platform; pricing and judge network", url: "https://www.ourfamilywizard.com/plans-and-pricing", pub: "OurFamilyWizard" },
       { title: "UPL and self-help legal software — the clerical-vs-advice line", url: "https://prismlegal.com/unauthorized-practice-of-law-upl-suit-and-implications-for-online-services/", pub: "Prism Legal" },
       { title: "FTC DoNotPay order — marketing rules for consumer legal AI", url: "https://www.ftc.gov/news-events/news/press-releases/2025/02/ftc-finalizes-order-donotpay-prohibits-deceptive-ai-lawyer-claims-imposes-monetary-relief-requires", pub: "FTC" }
+    ]
+  },
+
+  /* ======================= B2C SET — ROUND 2 ======================= */
+  { id: "b2c2-loans", defaultTab: "b2c",
+    name: "Student-Loan Strategy Copilot (Post-SAVE Triage)",
+    pitch: "A plan-simulator and deadline guardian for the 7 million borrowers being forced off the SAVE plan on staggered personal 90-day clocks through May 2027 — the government's own Loan Simulator can't even model the new RAP plan.",
+    category: "Student Loans", moatLevel: "Moderate", scaleCeiling: "$10M ARR: clear · windowed",
+    model: "Per-incident triage ($99–149) + annual guardian ($49/yr)", tamShort: "7M forced switchers", tamNum: 0.02, tamSourced: true,
+    timeToMarket: "2–4 months (ship for the wave)", startupCost: "$5–15k",
+    problem: [
+      "The SAVE plan's court-ordered death puts ~7M borrowers on **staggered personal 90-day decision clocks running July 2026 through May 2027** — do nothing and you're auto-enrolled into amended-IBR/Standard, often the wrong plan by thousands of dollars [1]. The rules have changed 4+ times in 24 months, and the government's own Loan Simulator has documented accuracy problems and **does not model RAP at all**; official guidance points borrowers to a nonprofit's spreadsheet [1,2].",
+      "What people pay today: human student-loan consultants charge $100–600, with the category leader at ~$500 per individual plan [3]. ChatGPT is confidently wrong here — its training lag during live rule churn is exactly the failure mode — and it won't track anyone's personal 90-day deadline."
+    ],
+    product: [
+      "Upload the StudentAid.gov loan file → a rules engine (kept current through the litigation churn) simulates every plan against the borrower's real balances, family size, and PSLF payment counts; outputs the ranked decision with dollar deltas and the filing walkthrough; then the **guardian** tracks the personal migration deadline, annual recertification dates, and PSLF counts year-round.",
+      "Strictly self-help by design: the borrower files everything, no power of attorney, no servicer contact, flat transparent fee — the compliance posture (state debt-adjuster statutes have real teeth [4]) is also the trust positioning in a category crawling with scams."
+    ],
+    buildStack: [
+      "**v1 in months, not quarters:** the plan rules are public; the build is a calculation engine + file parser + deadline calendar — squarely AI-assisted-dev territory, and speed matters more than polish because the migration wave is running now [1].",
+      "Marketing discipline per the FTC's DoNotPay order (no outcome guarantees); no advance-fee debt-relief framing; stay out of NJ/OR-style debt-adjuster registration by never intermediating [4]."
+    ],
+    moat: [
+      "**Regulatory-churn currency:** the moat is being *right this week* — rules changed 4+ times in 24 months and each change breaks every stale calculator and every LLM's training data. The maintenance treadmill is the barrier.",
+      "**Longitudinal lock-in via the guardian:** parsed loan files, PSLF payment-count history, and recertification calendars compound per borrower-year — the annual recert ritual gives renewal physics well above the consumer floor (45–55% est.).",
+      "Honest cap: the simulator is copyable in a quarter by a funded fintech, and free tools (TISLA, EDCAP, servicers) own part of the panic [1,2]. This is a **windfall-shaped business** — the plan is to bank the 18-month surge and convert survivors into the guardian annuity, and the dossier says so."
+    ],
+    market: { rows: [
+      { label: "TAM", value: "43M federal borrowers (est.)", why: "The full federal portfolio needs plan decisions eventually; 7M SAVE borrowers are forced to act by May 2027 [1]." },
+      { label: "SAM", value: "$300–800M surge (est.)", why: "Forced switchers × $119 triage + ongoing recert/PSLF complexity, against $500 human anchors [3] (est.)." },
+      { label: "SOM", value: "$10M = 0.9% of the wave (est.)", why: "60k triages × $119 + 60k guardians × $49 ≈ $10M; surge ceiling $15–25M, decaying to $5–10M steady-state on guardian/recert revenue (est.)." }
+    ], note: "The best dated why-now in consumer fintech right now — and honestly windowed: by mid-2027 the migration is done, and the business must already be standing on guardian subscriptions." },
+    whyNow: [
+      "The forced-migration clock is verified and personal: notices run July 2026–March 2027, each starting a 90-day window, everyone out by ~May 30, 2027 [1]. Panic + deadline + dollar stakes + broken official tooling [2] is as clean as consumer timing gets.",
+      "r/StudentLoans is in a rolling panic cycle and 'SAVE is ending' content converts — the organic channel exists at peak intensity exactly now (est.)."
+    ],
+    businessModel: [
+      "**Pricing:** $99–149 one-time triage (vs $500 humans [3]); $49/yr guardian (recert calendar + PSLF tracking + rule-change alerts).",
+      "**Margins:** 85%+ — a rules engine with document parsing; the cost is editorial vigilance on rule churn.",
+      "**Path to $10M+:** 0.9% of the displaced 7M during the wave [1]; then the guardian base carries steady-state. CAC $10–40 organic via Reddit/TikTok/programmatic plan×servicer pages (est.)."
+    ],
+    competitors: [
+      { name: "Student Loan Planner + human consultants", what: "$100–600 per consult [3]", win: "Software price at consultant quality for the 95% who won't pay $500; humans become the referral tier for complex cases." },
+      { name: "Free tools (TISLA, EDCAP, Loan Simulator)", what: "Nonprofit calculators and the broken official simulator [1,2]", win: "Free tools don't parse your file, don't model RAP [2], and don't track your personal deadline — the guardian is the product." },
+      { name: "ChatGPT", what: "Generic plan advice with training lag", win: "Confidently wrong during live rule churn — and every wrong viral ChatGPT answer is this product's marketing." }
+    ],
+    gtm: [
+      "Ride the panic honestly: r/StudentLoans, student-debt TikTok/YouTube, and programmatic pages per plan×servicer×scenario ('SAVE to what? [servicer] timeline') built on maintained rule data.",
+      "PSLF-heavy professions (teachers, nurses, government) via their unions/associations — concentrated, deadline-aware, high-WTP pockets."
+    ],
+    risks: [
+      "**Window decay:** the migration ends by mid-2027; if guardian conversion underperforms, revenue cliff follows — designed for from day one.",
+      "**Free-content capture:** mass-press walkthroughs and nonprofit calculators cap conversion of the panicked-but-broke majority.",
+      "**Mid-build rule change:** another court order torches simulator credibility for a news cycle; the churn that creates the moat also creates the risk."
+    ],
+    scores: {
+      market: { score: 5, why: "7M forced actors now, 43M eventually [1] — big wave, but per-incident pricing and window decay bound the honest ceiling at $15–25M surge." },
+      moat: { score: 5, why: "Churn-currency + guardian lock-in are real; the simulator itself is quarter-copyable by any funded fintech." },
+      differentiation: { score: 7, why: "File-parsing + RAP modeling + personal deadline tracking vs broken official tooling and stale free calculators [2]." },
+      feasibility: { score: 8, why: "Public rules + calculation engine + calendar — one of the fastest builds in the entire report, which the window demands." },
+      timing: { score: 10, why: "A verified, dated, personal-deadline forced migration of 7M people that started this month [1] — the cleanest why-now in either B2C round." },
+      founder: { score: 8, why: "The organic channel is at peak intensity and open; no credentials; compliance posture is a design choice [4]." }
+    },
+    bearCase: "Free tools and press absorb the panic, guardian renewals land at the consumer floor, and post-wave revenue settles under $3M. Mitigant: the build is weeks-cheap, the surge economics work even at modest capture, and a maintained rules engine plus borrower base is an obvious tuck-in for a consumer-fintech (Chime/SoFi-class) wanting a student-loan wedge.",
+    sources: [
+      { title: "SAVE forced-migration timeline — staggered 90-day notices July 2026–March 2027, all out by May 2027", url: "https://thecollegeinvestor.com/58271/save-student-loan-plan-timeline-estimates/", pub: "The College Investor" },
+      { title: "TISLA SAVE litigation FAQ — Loan Simulator accuracy problems; RAP not modeled", url: "https://freestudentloanadvice.org/repayment-plan/save-litigation-updates-and-faq/", pub: "TISLA" },
+      { title: "Student-loan consultant pricing — $100–600, category leader ~$500/plan", url: "https://www.tateesq.com/learn/student-loan-consultant", pub: "Tate Law" },
+      { title: "WA AG $418k judgment vs student-loan adjustment firm — the debt-adjuster statute perimeter", url: "https://www.atg.wa.gov/news/news-releases/after-ag-lawsuit-student-loan-adjustment-firm-pay-418000-judgment-illegal-actions", pub: "Washington AG" },
+      { title: "FTC DoNotPay order — marketing rules for consumer financial/legal AI", url: "https://www.ftc.gov/news-events/news/press-releases/2025/02/ftc-finalizes-order-donotpay-prohibits-deceptive-ai-lawyer-claims-imposes-monetary-relief-requires", pub: "FTC" }
+    ]
+  },
+
+  /* ----------------------------------------------------------------- */
+  { id: "b2c2-hoa", defaultTab: "b2c",
+    name: "HOA Defense Navigator",
+    pitch: "A statute-and-CC&R engine for the 40 million US households under HOA rule: procedural-defect detection on fines, records-request and hearing workflows, and escalation tracking through the months-long fine-to-lien machinery — per-incident priced.",
+    category: "HOA & Housing", moatLevel: "Moderate", scaleCeiling: "$10M ARR: plausible · volume game",
+    model: "Per-incident ($49–99) + guardian ($79/yr)", tamShort: "78M Americans in HOAs", tamNum: 0.015, tamSourced: true,
+    timeToMarket: "4–6 months", startupCost: "$8–20k",
+    problem: [
+      "**78.1M Americans live in ~373,000 HOAs** [1] with private fine-to-lien escalation machinery: a violation notice becomes fines, fines become liens, liens can become foreclosure — and boards routinely skip their own required procedures. Homeowners face this alone against management companies with counsel on retainer; attorneys quote four figures for what is usually a procedural fight.",
+      "The competitive lane is verified open at the funded level: only unfunded letter micro-tools exist (FightHOAFines, FixMyHOA, HomeStand AI) [2], all one-shot letter generators. Nobody does the actual job — parsing the homeowner's own CC&Rs against state statute, catching the procedural defects, and running the multi-round dispute."
+    ],
+    product: [
+      "Upload the violation notice + your CC&Rs → the engine checks the HOA's own rules and the state's notice/hearing/fine-cap requirements (legislatures are actively rewriting these — CA fine caps, foreclosure thresholds [3]), flags procedural defects, generates the response with statute citations, and then **tracks the escalation**: hearing prep, records requests, fine-ledger audits, lien-threat playbooks.",
+      "Workflow-first on purpose: the letter is already commoditized by micro-tools and ChatGPT [2] — the product is the statute corpus, the CC&R parser, and the months-long dispute tracker, priced per incident so consumer churn is irrelevant."
+    ],
+    buildStack: [
+      "**v1 wedge:** 10 biggest HOA states' statute corpus (editorial grind) + CC&R parsing + response generation, run founder-reviewed for the first hundred cases. Documents-and-deadlines — squarely non-technical-founder shaped.",
+      "UPL-safe clerical posture per the self-help precedents: forms, procedure, statute information; refer judgment calls to attorneys [4]."
+    ],
+    moat: [
+      "**50-state statute + CC&R-parsing corpus:** HOA law churns yearly in state legislatures [3], making the corpus a maintenance moat; thousands of parsed governing documents tune defect-detection no one-shot tool has.",
+      "**Outcome data by management company:** which defects made which management companies fold — practice IP that compounds with case volume.",
+      "Honest cap: letters are free everywhere; the $10M math is a genuine volume game (~145k paid actions/yr); and a board-side incumbent could bolt on a homeowner tier. The channel is the counterweight — HOA rage is one of the most viral consumer genres on Reddit/TikTok (est.)."
+    ],
+    market: { rows: [
+      { label: "TAM", value: "40M HOA households", why: "Sourced household count [5]; ~5%/yr with an active dispute (est.) = ~2M incidents annually." },
+      { label: "SAM", value: "$150–400M/yr (est.)", why: "Disputants who'd pay $49–99 to fight a fine that averages far more, plus chronic-combatant guardians (est.)." },
+      { label: "SOM", value: "$10–20M ARR (est.)", why: "100k incidents ($6.9M) + 40k guardians ($3.2M) ≈ $10M = ~7% of the annual dispute pool — real volume required, stated plainly (est.)." }
+    ], note: "The stress test's verdict: best combination of uncrowded-at-the-funded-level, per-incident pricing, statute-corpus moat, and channel virality in the round-2 cohort." },
+    whyNow: [
+      "State legislatures are actively rewriting HOA law (fine caps, foreclosure thresholds, records rights [3]) — every session makes the statute engine more valuable and DIY knowledge more stale.",
+      "The micro-tool wave [2] proves demand and simultaneously commoditizes the shallow version — the window is for the workflow product, now, before anyone funds one."
+    ],
+    businessModel: [
+      "**Pricing:** $49–99 per incident (notice response, hearing prep, records request, fine audit); $79/yr guardian for chronic combatants and board-watchers.",
+      "**Margins:** 80%+ on document work.",
+      "**Path to $10M+:** the blend above at ~7% of annual disputes; expansion into board-transparency tools (budget/reserve audits for owners) widens the wallet (est.)."
+    ],
+    competitors: [
+      { name: "Letter micro-tools (FightHOAFines, FixMyHOA, HomeStand)", what: "Unfunded one-shot AI letter generators [2]", win: "They end where the dispute begins; statute engine + CC&R parsing + escalation tracking is the actual fight." },
+      { name: "HOA attorneys", what: "Four-figure retainers for procedural fights", win: "1/20th the price for the 90% of disputes that are procedural; attorneys become the referral tier for lien/foreclosure stakes." },
+      { name: "ChatGPT", what: "Free generic dispute letters", win: "No state statute currency, no CC&R cross-reference, no escalation memory — the letter was never the product." }
+    ],
+    gtm: [
+      "The most viral channel in consumer legal: HOA-rage Reddit (r/fuckHOA) and TikTok horror stories (est.), plus programmatic SEO per state ('can my HOA fine me for X in [state]') on statute data.",
+      "Free 'notice checker' (upload notice → instant procedural-defect scan) as the conversion wedge."
+    ],
+    risks: [
+      "**Volume dependence:** $10M needs ~145k paid actions/yr; rage-scroll → $69 purchase conversion is unproven at that scale.",
+      "**$0 letter anchor:** free tools force the harder workflow sell.",
+      "**Platform entry:** an AppFolio-scale board-side vendor or legal marketplace adds homeowner defense."
+    ],
+    scores: {
+      market: { score: 5, why: "Huge sourced base (78M people [1]) but per-incident economics at $69 make $10M a genuine volume game." },
+      moat: { score: 5, why: "Statute/CC&R corpus + outcome data are real and maintenance-heavy; the visible artifact (letters) is already free." },
+      differentiation: { score: 7, why: "Only workflow-first, escalation-tracking position in a lane of one-shot letter tools [2]." },
+      feasibility: { score: 8, why: "Editorial corpus + document parsing + calendar; founder-reviewable from case one; UPL posture is settled design [4]." },
+      timing: { score: 7, why: "Legislative churn + micro-tool demand proof; no hard date — a structural window, not a deadline." },
+      founder: { score: 8, why: "The rage channel is open, enormous, and free; no credentials required." }
+    },
+    bearCase: "Conversion from viral anger to paid incidents stalls, free tools absorb the simple cases, and the product plateaus as a $2–4M niche. Mitigant: near-zero CAC keeps even that profitable, and the statute corpus + management-company outcome data is exactly what a legal marketplace or insurtech would buy to enter the category.",
+    sources: [
+      { title: "HOA statistics — 78.1M Americans, ~373k associations", url: "https://www.hopb.co/hoa-statistics/", pub: "HOPB" },
+      { title: "FightHOAFines — the unfunded letter micro-tool wave ('65% of HOA fines have legal errors')", url: "https://fighthoafines.com/", pub: "FightHOAFines" },
+      { title: "Fees, fines and foreclosures — what HOAs legally can and can't do (CA caps, thresholds)", url: "https://www.lscarlsonlaw.com/articles/fees-fines-and-foreclosures-what-your-hoa-legally-can-and-cant-do", pub: "LS Carlson Law" },
+      { title: "UPL and self-help legal software — the clerical line", url: "https://prismlegal.com/unauthorized-practice-of-law-upl-suit-and-implications-for-online-services/", pub: "Prism Legal" },
+      { title: "HOA household counts (40M households)", url: "https://ipropertymanagement.com/research/hoa-statistics", pub: "iPropertyManagement" }
+    ]
+  },
+
+  /* ----------------------------------------------------------------- */
+  { id: "b2c2-fertility", defaultTab: "b2c",
+    name: "Fertility Money Navigator",
+    pitch: "An unconflicted financial copilot for the $23,000-per-cycle IVF journey: decode your employer's fertility benefits, simulate plan-vs-cash-vs-shared-risk, match grants, and fight coverage denials — $299 against a $40,000+ spend.",
+    category: "Fertility Money", moatLevel: "Moderate", scaleCeiling: "$10M ARR: plausible · $8–15M",
+    model: "Per-journey fee ($199–399) + benefit-decode tier ($99)", tamShort: "$23.5k/cycle × 390k cycles", tamNum: 0.012, tamSourced: true,
+    timeToMarket: "4–7 months", startupCost: "$10–25k",
+    problem: [
+      "IVF runs **~$23,474 per cycle** and usually takes multiple cycles [1] — the largest un-navigated consumer health spend in America. Roughly **half of large employers now cover IVF, but most workers don't know what their plan actually covers** [2]; grant programs have deadlines nobody tracks; shared-risk/refund packages are actuarial puzzles sold by clinics with an interest in the answer.",
+      "The incumbent set is structurally conflicted: Sunfish (the only real financial-navigation player) monetizes **loans up to $100k at 6.99–35.99% APR and clinic packages** [3] — its incentives point at 'borrow and buy.' Free resources (RESOLVE, AllPaths) are checklists, not tools [4]. The unconflicted, patient-paid navigator does not exist."
+    ],
+    product: [
+      "Upload the plan documents → decode fertility coverage against a **crowdsourced employer-benefit database** (the unbuilt Glassdoor of fertility benefits [2]); simulate plan-vs-cash-vs-shared-risk economics per clinic; match and deadline-track grants; and generate coverage-denial appeal packets with clinical citations.",
+      "The positioning IS the differentiation: patient-paid, no loans sold, no clinic deals — the fiduciary posture Sunfish's business model can't copy [3]."
+    ],
+    buildStack: [
+      "**v1 wedge:** benefit-decode + grant matcher for the 50 biggest employers' plans (crowdsourced doc collection starts at customer one), plus the appeal-packet generator — documents-in, memos-out, founder-reviewable.",
+      "FTC Health Breach Notification hygiene is mandatory on fertility data (the Premom precedent [5]): no ad pixels, clean handling, from day one."
+    ],
+    moat: [
+      "**Crowdsourced employer-plan database:** what each employer's plan actually covers, built from user-submitted docs — nobody has it, it compounds with every user, and it's programmatic-SEO-able per employer ('does [company] cover IVF 2026').",
+      "**Grant corpus + denial-outcome data:** deadlines and which appeals worked per insurer — practice IP the checklist nonprofits never accumulate.",
+      "Honest cap: cold-start on the plan database is the whole game early, and Progyny/Carrot/Sunfish could bolt on decoders with employer/clinic distribution [3]. The unconflicted posture is durable; the feature surface is not."
+    ],
+    market: { rows: [
+      { label: "TAM", value: "$9B+/yr patient spend (est.)", why: "~390k IVF cycles/yr (est.) × $23.5k [1], plus egg freezing and adoption-financing adjacents (est.)." },
+      { label: "SAM", value: "$80–200M/yr (est.)", why: "250–300k patient journeys/yr (est.) × $299 navigation + the wider $99 benefit-decode funnel (est.)." },
+      { label: "SOM", value: "$8–15M ARR (est.)", why: "33k journeys × $299 = $10M = ~11% of journeys — honestly aggressive; the $99 decode tier widens the funnel to anyone with coverage questions (est.)." }
+    ], note: "Highest ACV-to-price headroom in round 2: $299 against a $40k+ decision is rounding-error pricing, and 'I found $25k of coverage I didn't know I had' is elite UGC." },
+    whyNow: [
+      "Employer fertility coverage crossed 50% of large employers [2] — creating, very recently, a massive decode-my-benefits problem that didn't exist when coverage was rare. Policy momentum (federal IVF initiatives, state mandates) keeps expanding and reshuffling coverage [6].",
+      "The fertility community (Reddit, TTC TikTok) is among the most engaged health communities anywhere (est.), and the money conversation is its most under-served thread."
+    ],
+    businessModel: [
+      "**Pricing:** $99 benefit decode (funnel) → $299 full journey navigation (simulation + grants + appeals) → denial-appeal packets per incident. Per-journey pricing; churn is moot.",
+      "**Margins:** 80%+ with founder/expert review on appeal packets.",
+      "**Path to $10M+:** ~33k journeys or a wider decode-tier blend; clinic-independent financial counselors and TTC communities as channels; employer-DB SEO as the compounding acquisition asset (est.)."
+    ],
+    competitors: [
+      { name: "Sunfish", what: "IVF financial planning monetized via loans (to 35.99% APR) and clinic packages [3]", win: "The unconflicted, patient-paid posture — structurally unavailable to a financing marketplace." },
+      { name: "Progyny / Carrot", what: "Employer fertility-benefit platforms", win: "They serve employers who bought benefits; this serves the patient decoding whatever they have — including no benefits (grants/cash path)." },
+      { name: "RESOLVE / AllPaths (free)", what: "Advocacy checklists and appeal templates [4]", win: "Checklists don't parse your plan doc, simulate your options, or track your grant deadlines — free content is the funnel, not the competition." }
+    ],
+    gtm: [
+      "Fertility Reddit/Facebook/TTC-TikTok with found-money stories; programmatic employer-benefit pages on the crowdsourced DB; independent fertility financial counselors and clinic-agnostic coaches as referrers.",
+      "Free 'coverage checker lite' (answer 5 questions, get a coverage likelihood read) as the viral wedge feeding the plan-doc upload."
+    ],
+    risks: [
+      "**Database cold-start:** the moat needs hundreds of plan docs before it's a moat; year one is a service with a thesis.",
+      "**Incumbent bolt-on:** Sunfish/Carrot ship a decoder with distribution this product lacks.",
+      "**Policy reshuffle:** IVF coverage mandates in flux [6] — the indexed landscape churns (also sustains demand)."
+    ],
+    scores: {
+      market: { score: 5, why: "Sourced $23.5k/cycle spend [1] and a recent coverage boom [2]; journey-count bounds the honest ceiling at $8–15M." },
+      moat: { score: 5, why: "The employer-plan DB is a genuine unbuilt flywheel — that doesn't exist yet; conflicted incumbents can't copy the posture but can copy features [3]." },
+      differentiation: { score: 7, why: "Only unconflicted, patient-paid position in a lane owned by financing and employer-benefit sellers." },
+      feasibility: { score: 7, why: "Documents + simulation + deadlines; HBNR hygiene is a known checklist [5]; appeal packets need expert review." },
+      timing: { score: 8, why: "Employer coverage just crossed 50% [2] and policy momentum keeps the decode problem growing." },
+      founder: { score: 7, why: "TTC communities are open and hungry; the plan-doc crowdsourcing requires patient trust-building." }
+    },
+    bearCase: "The plan database never reaches critical mass, Carrot ships a decoder, and the product settles as a $2–4M appeals-and-grants service. Mitigant: per-journey economics are profitable early, and a crowdsourced fertility-benefits dataset has standalone acquisition value to every player in the category.",
+    sources: [
+      { title: "IVF cycle costs — ~$23,474 average", url: "https://www.get-carrot.com/blog/ivf-cost-understanding-the-expenses-of-in-vitro-fertilization", pub: "Carrot" },
+      { title: "Half of large employers now cover IVF; workers often don't know", url: "https://moneywise.com/insurance/health/ivf-employer-coverage-cost-benefits-2026", pub: "Moneywise" },
+      { title: "Sunfish — IVF financial planning via loan marketplace (6.99–35.99% APR) and clinic packages", url: "https://www.joinsunfish.com/", pub: "Sunfish" },
+      { title: "RESOLVE — navigating insurance coverage for fertility care (the free-checklist tier)", url: "https://resolve.org/navigating-insurance-coverage-for-fertility-care-what-you-need-to-know/", pub: "RESOLVE" },
+      { title: "FTC Premom order — fertility-data privacy enforcement precedent", url: "https://www.ftc.gov/news-events/news/press-releases/2023/05/ovulation-tracking-app-premom-will-be-barred-sharing-health-data-advertising-under-proposed-ftc", pub: "FTC" },
+      { title: "Evaluating the federal IVF initiative — coverage-policy flux", url: "https://www.asrm.org/advocacy-and-policy/fact-sheets-and-one-pagers/evaluating-the-trump-administrations-initiative-on-ivf/", pub: "ASRM" }
+    ]
+  },
+
+  /* ----------------------------------------------------------------- */
+  { id: "b2c2-proptax", defaultTab: "b2c",
+    name: "Property-Tax Appeal Copilot (Flat-Fee DIY)",
+    pitch: "County-formatted assessment-appeal evidence packets at a flat $79 — under Ownwell's 25% contingency umbrella — with the best recurrence physics in consumer money tools: assessments re-fire every year.",
+    category: "Property Tax", moatLevel: "Moderate", scaleCeiling: "$10M ARR: plausible · move fast",
+    model: "Flat per-packet ($49–99) + annual re-check ($49–79/yr)", tamShort: "85M owner homes (est.)", tamNum: 0.013, tamSourced: false,
+    timeToMarket: "3–5 months", startupCost: "$8–20k",
+    problem: [
+      "Homeowners systematically overpay property taxes on wrong assessments, and organized DIY appeals win **40–60% of the time** [1] — but each county has its own deadlines, forms, evidence formats, and comps conventions across ~3,000 jurisdictions. The human fix, Ownwell, takes **25% of savings** on contingency and just raised $50M with Intuit Ventures [2].",
+      "Stated plainly per the stress test: this lane is **narrowing fast** — Ownwell has already launched a DIY 'National Appeals Packet,' and flat-fee anchors exist at $49–100 (AppealDesk, AppealSeal, TaxAppealKit) [1,3]. The window is 6–12 months: move fast on the county corpus or skip."
+    ],
+    product: [
+      "Enter the address → the engine pulls the assessment, runs comps, checks the county's specific deadline/form/evidence requirements, and produces a ready-to-file packet the homeowner submits themselves — plus the **annual re-check subscription**: every reassessment cycle, the engine re-evaluates and pings when an appeal is worth filing.",
+      "Differentiation against the $49 anchors: county-corpus depth (deadlines/forms/win-rate data per jurisdiction) and the recurrence product — competitors sell packets; this sells 'never overpay again.'"
+    ],
+    buildStack: [
+      "**v1 wedge:** 20 high-churn counties (TX/IL/NJ/GA metros), public assessment + comps data pipelines, packet generation with founder QA — a data-pipeline-plus-documents build inside AI-assisted-dev range.",
+      "Stay self-help: homeowner files and attends; avoids the states that register paid tax consultants/representatives who appear at hearings (TX) — no licensing on flat-fee evidence packets [4]."
+    ],
+    moat: [
+      "**3,000-county procedure corpus + per-county win-rate outcomes:** 12–18 months of grind — which is exactly why it must start now, before Ownwell's DIY packet umbrella-prices the lane [2,3].",
+      "**Annual reassessment calendar:** the best recurrence physics in either B2C round — the trigger re-fires yearly with zero re-acquisition cost; expect 50–60% renewal (est.), far above the consumer floor.",
+      "Honest cap: the valuation layer is commodity, $49 anchors box the price, and Ownwell's funding + Intuit distribution is a live umbrella threat. Scored as the conditional pick it is."
+    ],
+    market: { rows: [
+      { label: "TAM", value: "~85M owner-occupied homes (est.)", why: "Every over-assessed home is a candidate; DIY appeal win rates 40–60% when organized [1] (est.)." },
+      { label: "SAM", value: "$300–800M/yr (est.)", why: "Homes in reassessment-active counties where a $79 packet against a four-figure overpayment converts (est.)." },
+      { label: "SOM", value: "$10–30M ARR (est.)", why: "$79 × 127k packets = $10M; with renewals, a 60k base + 90k new/yr sustains it by year 3–4 — a volume game won on county SEO (est.)." }
+    ], note: "The stress test downgraded this from round 2's #2: recurrence physics are the cohort's best, but Ownwell's DIY entry means 6–12 months to build the corpus position or concede the lane." },
+    whyNow: [
+      "Post-2021 price appreciation is still washing through reassessments, cost-of-ownership anger is a permanent press beat, and Ownwell's $50M raise [2] validates the category while its 25% contingency leaves the flat-fee lane priced 10x under it.",
+      "The window logic is explicit: the county corpus takes a year to grind; the DIY anchors are $49 and multiplying [3] — the corpus race is now or never."
+    ],
+    businessModel: [
+      "**Pricing:** $49–99 per packet (boxed by anchors [3]); $49–79/yr auto re-check (the real product); hearing-prep add-on where allowed.",
+      "**Margins:** 75%+ after data-pipeline costs (est.).",
+      "**Path to $10M+:** 127k packets/yr or the renewal-stacked equivalent; programmatic county SEO ('appeal property taxes [county] 2027 deadline') on proprietary deadline/form data is the channel that survives AI Overviews (est.)."
+    ],
+    competitors: [
+      { name: "Ownwell", what: "25% contingency service; $50M raised; now shipping a DIY packet [2]", win: "Flat $79 vs 25% of savings for confident homeowners; but their umbrella is the kill risk and the dossier prices it in." },
+      { name: "AppealDesk / AppealSeal / TaxAppealKit", what: "$49–100 flat DIY packets [1,3]", win: "County-corpus depth + annual re-check recurrence vs one-shot packet sellers." },
+      { name: "ChatGPT / DIY", what: "Generic appeal advice", win: "No parcel data, no county comps, no deadline monitoring — the data pipeline is the product." }
+    ],
+    gtm: [
+      "Programmatic SEO per county on deadlines/forms/win rates — the proprietary-data pattern; reassessment-notice season press cycles; realtor/mortgage-broker referrals (they field the 'my taxes jumped' call first).",
+      "Free instant 'over-assessment check' by address as the wedge."
+    ],
+    risks: [
+      "**Ownwell umbrella:** a $29–49 funded DIY packet with Intuit distribution before the corpus is built — the primary risk, explicitly clocked.",
+      "**Volume at $49–79 anchors:** $10M needs 125k+ annual transactions against well-funded SEO competition.",
+      "**Long-tail county variance:** 'ready-to-file' breaking in small jurisdictions → refunds and review damage."
+    ],
+    scores: {
+      market: { score: 5, why: "Universal homeowner pain with sourced win rates [1], but $49–99 anchors make the math a volume game." },
+      moat: { score: 5, why: "County corpus + annual recurrence are real; valuation is commodity and the corpus race is contested [2,3]." },
+      differentiation: { score: 5, why: "Depth + recurrence vs packet sellers is real but incremental — the honest lowest diff score of the round-2 top five." },
+      feasibility: { score: 8, why: "Public data pipelines + document generation; 20-county v1 in a quarter." },
+      timing: { score: 7, why: "Category validated and lane still open — but visibly closing (Ownwell DIY, $49 anchors); a 6–12-month window, scored as such." },
+      founder: { score: 8, why: "County SEO and press are open channels; no licenses in the self-help posture [4]." }
+    },
+    bearCase: "Ownwell prices its DIY packet at $29 and takes the lane before the corpus exists — the product plateaus as a $1–3M regional tool. Mitigant: cheap build, profitable at small scale, and a county-procedure corpus with win-rate data is acquirable by any proptech/tax player — including Ownwell itself.",
+    sources: [
+      { title: "DIY property-tax appeal win rates 40–60% (NTUF); DIY-vs-service comparison landscape", url: "https://www.appealdesk.com/compare/appealdesk-vs-diy", pub: "AppealDesk" },
+      { title: "Ownwell raises $50M (incl. Intuit Ventures) and launches national appeals service", url: "https://www.prnewswire.com/news-releases/ownwell-raises-50m-launches-national-service-to-streamline-property-tax-appeals-and-make-home-ownership-more-affordable-302692103.html", pub: "PRNewswire" },
+      { title: "Flat-fee DIY anchors — AppealDesk $49, AppealSeal $100, TaxAppealKit $79.99; Ownwell DIY packet", url: "https://www.appealdesk.com/blog/ownwell-pricing-review", pub: "AppealDesk" },
+      { title: "Property-tax appeal category funding coverage", url: "https://www.housingwire.com/articles/ownwell-property-tax-appeal-funding/", pub: "HousingWire" }
+    ]
+  },
+
+  /* ----------------------------------------------------------------- */
+  { id: "b2c2-storm", defaultTab: "b2c",
+    name: "Storm/Roof Claim Copilot (Homeowner-Side)",
+    pitch: "A pre-storm condition vault and claim-documentation engine for homeowners facing carriers that closed more than 44% of claims without payment in 2025 — documentation-only by design, with licensed public adjusters as the referral tier.",
+    category: "Home Insurance", moatLevel: "Moderate", scaleCeiling: "$10M ARR: plausible · seasonal",
+    model: "Vault sub ($49/yr) + per-claim kit ($199–299)", tamShort: ">44% claims unpaid (top-5)", tamNum: 0.011, tamSourced: true,
+    timeToMarket: "4–7 months", startupCost: "$10–25k",
+    problem: [
+      "Homeowner property claims are being denied at industrial scale: the top-5 carriers **closed more than 44% of claims without payment in 2025** (Florida ~46.7%) [1], while carriers deploy AI for aerial roof scoring and denial drafting [2]. The homeowner's counter-tooling: a phone camera and a prayer — industry content now literally advises 'build your own documentation before you need it' [3].",
+      "The consumer-software lane is verified empty — and the emptiness has a reason: **public-adjuster licensing**. 30+ states license PAs; negotiating a claim for compensation without a license is illegal [4]. The buildable product is documentation and self-help artifacts, never negotiation — designed to that perimeter from day one."
+    ],
+    product: [
+      "**Pre-storm:** a timestamped condition vault (guided annual photo/video walkthroughs of roof, siding, interiors) — evidence that must exist before the dispute, the strongest anti-ChatGPT wedge pattern in the set. **Post-storm:** a claim kit — damage documentation protocols, line-item estimate cross-checks against the carrier's estimate, deadline tracking, and self-help response artifacts the homeowner submits.",
+      "Monetize the perimeter honestly: when a claim needs negotiation, route to a **vetted licensed-PA network** for referral revenue — the licensing wall becomes a revenue line instead of a violation."
+    ],
+    buildStack: [
+      "**v1 wedge:** the vault app (guided capture + secure storage + timestamps) plus the documentation kit for wind/hail claims in 3–5 storm states, with a licensed-PA advisor reviewing every artifact template.",
+      "The design rule is absolute: document, inform, prepare — never value the claim for a contingent fee, never contact the carrier on the homeowner's behalf [4]."
+    ],
+    moat: [
+      "**The pre-dispute vault:** condition evidence only has value if captured before the storm — a product ChatGPT structurally cannot retroactively provide, and a hard-calendar renewal ritual (storm season) with 50–60% expected retention (est.).",
+      "**Carrier-behavior outcome DB:** which documentation moved which carriers, by region and storm event — compounds per claim kit sold.",
+      "Honest cap: letters are commoditized; revenue is catastrophically seasonal (Q3–Q4 storm corridors); and one regulator reading the kit as unlicensed adjusting chills the category — the top kill risk, stated plainly [4]."
+    ],
+    market: { rows: [
+      { label: "TAM", value: "Millions of wind/hail/hurricane claims/yr (est.)", why: "Against a >44% closed-without-payment rate at top carriers [1], every denied or lowballed claim is a candidate (est.)." },
+      { label: "SAM", value: "$200–500M/yr (est.)", why: "Storm-corridor homeowners buying vault subs pre-season and claim kits post-event (est.)." },
+      { label: "SOM", value: "$10–25M in active years (est.)", why: "40k kits × $249 = $10M plus vault subs; materially less in quiet weather years — cash planning required (est.)." }
+    ], note: "BORDERLINE-IN per the stress test: the open lane and vault wedge are real, but the licensing perimeter must be engineered in from day one and the revenue is weather-cyclical." },
+    whyNow: [
+      "Carrier AI escalated the asymmetry in 2025–26 (aerial scoring, automated denials [2]) exactly as denial rates hit record visibility [1] — homeowner counter-documentation is newly urgent and newly buildable.",
+      "Post-storm SEO and local-news cycles are event-triggered acquisition moments a solo founder can own regionally; roofers and contractors (who want claims paid) are aligned referrers."
+    ],
+    businessModel: [
+      "**Pricing:** $49/yr vault (sold on fear before season); $199–299 claim kit per incident; PA-referral revenue on negotiation-stage cases.",
+      "**Margins:** 80%+ on software/documents; storage costs trivial.",
+      "**Path to $10M+:** 40k kits + a vault base across hail-corridor and hurricane states; feast-famine seasonality means multi-year cash discipline (est.)."
+    ],
+    competitors: [
+      { name: "Carrier apps & AI claims UX", what: "The insurer's own documentation flows [2]", win: "Structurally adverse — the carrier's tooling serves the carrier's loss ratio; independence is the product." },
+      { name: "Public adjusters (10–20% of claim, est.)", what: "Licensed negotiation for large claims", win: "Complementary by design: the kit serves claims too small for PA economics; the referral network monetizes the rest." },
+      { name: "ChatGPT / DIY documentation", what: "Generic checklists and letters", win: "Cannot supply pre-storm timestamped evidence or line-item estimate cross-checks against carrier data — the vault is unabsorbable." }
+    ],
+    gtm: [
+      "Pre-season: vault campaigns via local news, roofer partnerships, and hurricane/hail-prep content. Post-event: event-triggered SEO ('[storm name] claim denied') and community presence in affected zips.",
+      "PA network recruitment doubles as credibility: 'documentation by us, negotiation by licensed professionals.'"
+    ],
+    risks: [
+      "**Regulatory read:** one state consent order construing the kit as unlicensed adjusting — mitigated by documentation-only design + PA partnership, never eliminated [4].",
+      "**Seasonality:** revenue concentrates in storm quarters; quiet years starve a solo founder without vault-base discipline.",
+      "**Carrier UX improvement:** AI fast-track payouts shrinking the documented-dispute wedge."
+    ],
+    scores: {
+      market: { score: 5, why: "Sourced >44% closed-without-payment rates [1] over millions of annual claims; seasonal concentration bounds it." },
+      moat: { score: 5, why: "The pre-dispute vault is genuinely unabsorbable and calendar-anchored; artifacts are copyable; regulatory chill risk caps it." },
+      differentiation: { score: 7, why: "Only independent homeowner-side documentation product in a verified-empty lane — empty for a licensing reason this design respects [4]." },
+      feasibility: { score: 6, why: "The build is easy; the compliance engineering and PA-network assembly are the real work — docked accordingly." },
+      timing: { score: 7, why: "Carrier-AI asymmetry and record denial visibility are fresh [1,2]; no hard date, but the arms race is accelerating." },
+      founder: { score: 7, why: "Event-SEO and roofer channels are open; the PA advisor/network is a build dependency." }
+    },
+    bearCase: "A hostile regulatory read or two quiet weather years stall the company at $1–3M. Mitigant: vault subscriptions smooth the trough, the build is cheap, and the carrier-behavior dataset plus PA network is acquisition-relevant to legal marketplaces and PA roll-ups.",
+    sources: [
+      { title: "Top-5 carriers closed >44% of claims without payment (2025); FL ~46.7%", url: "https://blackdiamondclaimssolutions.com/florida-insurance-law-changes-2026/", pub: "Black Diamond Claims" },
+      { title: "Carrier-side AI claims stack — aerial scoring, automated denial drafting (2026)", url: "https://www.insurancethoughtleadership.com/ai-machine-learning/agentic-ai-transforms-insurance-claims-2026", pub: "Insurance Thought Leadership" },
+      { title: "'Build your own documentation before you need it' — industry guidance to homeowners", url: "https://eliteroofpro.com/why-more-roof-insurance-claims-are-being-denied-in-2026-what-property-owners-need-to-know-before-the-next-storm/", pub: "Elite Roofing" },
+      { title: "NAIC adjuster-licensing handbook — the public-adjuster perimeter (30+ states)", url: "https://content.naic.org/sites/default/files/inline-files/Chapter%2018%20-%20Adjuster%20Licensing.pdf", pub: "NAIC" }
+    ]
+  },
+
+  /* ----------------------------------------------------------------- */
+  { id: "b2c2-homeschool", defaultTab: "b2c",
+    name: "Homeschool OS — Compliance, Records & ESA Money",
+    pitch: "The compliance-and-money system for the ESA era: state filing requirements, audit-proof receipt vaults for education-savings-account dollars, and transcripts that survive college admissions — with up-to-13-year per-child lock-in.",
+    category: "Homeschool & ESA", moatLevel: "Moderate", scaleCeiling: "$10M ARR: plausible · $10–15M",
+    model: "Family subscription ($99–149/yr)", tamShort: "~2M homeschool households (est.)", tamNum: 0.01, tamSourced: false,
+    timeToMarket: "4–6 months", startupCost: "$8–20k",
+    problem: [
+      "School-choice programs turned homeschooling into a regulated financial activity: Texas's ESA program drew **274,000 applications and funded ~73,000 accounts in its first round (July 2026)** [1] — and every ESA dollar carries receipt/compliance strings (invoices, curriculum statements, lesson plans, clawback exposure for rejected expenses) that no family tool handles [2]. Meanwhile the base compliance job (state filing, hours, transcripts) persists across ~2M homeschool households (est.).",
+      "Honest market note from the stress test: record-keeping alone is now crowded (a 2026 AI-tool wave: Homeschool Moment, Homeschool Fox, Homeschoolio [3]) and Texas homeschoolers get only **$2,000/child/yr** vs $10,474 for private-school ESA students [1] — the money module's depth is state-dependent. The unbuilt product is the **integrated compliance + ESA money** system, not another planner."
+    ],
+    product: [
+      "Per-state compliance engine (filing deadlines, hour tracking, portfolio requirements), audit-grade ESA receipt vault with per-program eligible-expense checking and reimbursement packets [2], transcript/diploma builder that compounds across years, and clawback-defense documentation.",
+      "The wedge is the money: 'keep every ESA dollar' — eligible-expense checking against each program's live rules (30+ programs, all different, all churning) is the corpus nobody has built [2,3]."
+    ],
+    buildStack: [
+      "**v1 wedge:** the 5 biggest ESA states' program rules + receipt vault + reimbursement packets, plus base compliance for the 15 most-regulated homeschool states — editorial corpus + documents, the established founder-shaped pattern.",
+      "Child-data hygiene throughout; refer truancy/legal disputes to HSLDA rather than advising [4]."
+    ],
+    moat: [
+      "**Per-program ESA rules corpus:** 30+ state programs with different eligible-expense rules, churning yearly — the same maintenance-moat class as the HOA statute engine, and unbuilt [2].",
+      "**Longest lock-in in either B2C round:** records compound per child for up to 13 years; transcripts and audit trails make leaving irrational; school-year calendar gives 55–65% expected renewal (est., anchored by HSLDA's $150/yr fear-driven membership scale [4]).",
+      "Honest cap: smallest Tier-1 TAM of round 2; ESA administrators (ClassWallet/Odyssey) could ship family-side tools and absorb the money module [2]; record-keeping price pressure from the hobby-tool wave [3]."
+    ],
+    market: { rows: [
+      { label: "TAM", value: "~2M homeschool households + ESA families (est.)", why: "3.4–4M homeschooled students (est.) plus the new ESA-participating population (TX alone funded ~73k accounts year one [1])." },
+      { label: "SAM", value: "$150–300M/yr (est.)", why: "Compliance-anxious + ESA-participating households at $99–149/yr, HSLDA-anchored [4] (est.)." },
+      { label: "SOM", value: "$10–15M ARR (est.)", why: "$119 × 84k families ≈ $10M = ~4% of homeschool households or ~2.5% of the blended pool — aggressive but HSLDA-scale-comparable (est.)." }
+    ], note: "Lower Tier-1 per the stress test: the integrated compliance+ESA product is unbuilt and the lock-in is the longest anywhere in this report — but the ceiling is honest at $10–15M and ESA politics are the swing variable." },
+    whyNow: [
+      "ESA programs crossed from policy to payroll in 2025–26: Texas's first funding round just landed [1], a dozen states run live programs, and every funded family inherited a receipts-and-compliance job that didn't exist two years ago [2].",
+      "The homeschool population remains post-COVID elevated, and the 2026 record-keeping tool wave [3] validates software demand while leaving the money layer unclaimed."
+    ],
+    businessModel: [
+      "**Pricing:** $99–149/yr family plan (HSLDA anchor [4]); ESA-module-only tier for voucher/microschool families; transcript one-times.",
+      "**Margins:** 80%+; corpus maintenance is the cost.",
+      "**Path to $10M+:** 84k families via co-op/Facebook/state-group communities (enormous, high-trust) and per-program SEO ('what can I buy with [state] ESA 2026') on proprietary rules data (est.)."
+    ],
+    competitors: [
+      { name: "Record-keeping apps (Homeschool Moment, Fox, Homeschoolio, Planet)", what: "Planners/loggers; 2026 AI wave [3]", win: "They log activities; this keeps families legal and funded — compliance + ESA money is a different job at a different price." },
+      { name: "HSLDA ($150/yr)", what: "Legal-defense membership + advice [4]", win: "Complementary: HSLDA insures against the worst case; this prevents it daily — and HSLDA's scale proves the WTP." },
+      { name: "ClassWallet / Odyssey (ESA administrators)", what: "State-contracted disbursement platforms [2]", win: "They serve the state; families need their own audit trail and expense-checking — though administrator tooling is the live absorption risk, stated plainly." }
+    ],
+    gtm: [
+      "Homeschool co-ops, state Facebook groups, and convention circuits — the highest-trust consumer communities in the report (est.); ESA-program SEO on rules data.",
+      "Free 'ESA expense checker' per program as the wedge ('will this purchase be approved?')."
+    ],
+    risks: [
+      "**Administrator absorption:** ClassWallet-class platforms shipping family-side receipt tools deletes the money module's pain [2].",
+      "**Commoditized records layer:** hobby-tool pricing drags the base subscription toward $5–10/mo.",
+      "**ESA politics:** program freezes or clawback-rule changes (TX already capped and oversubscribed [1]) reshape the money module state by state."
+    ],
+    scores: {
+      market: { score: 3, why: "Smallest Tier-1 TAM (est. ~2M households) with a state-dependent money layer — honest ceiling $10–15M." },
+      moat: { score: 5, why: "ESA rules corpus + 13-year records lock-in are real; records layer is commoditizing and administrators loom [2,3]." },
+      differentiation: { score: 6, why: "Only integrated compliance+money position against planners and disbursement platforms." },
+      feasibility: { score: 8, why: "Editorial corpus + vault + documents; nothing technically hard; communities reachable directly." },
+      timing: { score: 7, why: "ESA money just started flowing at scale [1] — fresh, but politically contingent rather than dated." },
+      founder: { score: 8, why: "Co-op/convention/Facebook channels are open and high-trust; no credentials needed." }
+    },
+    bearCase: "ESA administrators ship family tools, the records layer stays a $8/mo commodity, and the product settles at $2–4M. Mitigant: multi-year per-child lock-in retains every family won, and the per-program rules corpus is a natural acquisition for HSLDA, an administrator, or a curriculum platform entering the ESA era.",
+    sources: [
+      { title: "Texas ESA first funding round — 274k applications, ~73k funded accounts; homeschoolers capped at $2,000/yr", url: "https://spectrumlocalnews.com/tx/south-texas-el-paso/news/2026/07/09/first-round-of-funding-hits-texas-school-voucher-accounts", pub: "Spectrum News" },
+      { title: "ESA compliance reality — receipts, invoices, curriculum statements, clawback exposure", url: "https://www.kaipodlearning.com/microschool-funding-sources/", pub: "KaiPod Learning" },
+      { title: "2026 homeschool record-keeping software wave — the commoditizing base layer", url: "https://learnspark.io/blog/homeschool-record-keeping-software-2026-guide/", pub: "LearnSpark" },
+      { title: "HSLDA membership pricing (~$150/yr) — the compliance-anxiety WTP anchor", url: "https://hslda.org/about/faqs/membership-pricing", pub: "HSLDA" }
+    ]
+  },
+
+  /* ----------------------------------------------------------------- */
+  { id: "b2c2-va", defaultTab: "b2c",
+    name: "VA Claims Self-Prep (Compliant Lane)",
+    pitch: "Flat-fee self-preparation software for VA disability claims — rating-schedule engine, C&P exam prep, secondary-condition discovery — in a market where predatory 'claim sharks' proved five-figure willingness to pay and Congress is stalled in exactly the configuration that keeps the compliant lane open.",
+    category: "Veterans Benefits", moatLevel: "Moderate", scaleCeiling: "$10M ARR: plausible · legal-gated",
+    model: "Flat per-claim ($99–149)", tamShort: "~2.4M claims/yr (est.)", tamNum: 0.012, tamSourced: false,
+    timeToMarket: "5–8 months (incl. legal opinion)", startupCost: "$15–35k (incl. legal)",
+    problem: [
+      "Veterans preparing disability claims face a rating system (38 CFR Part 4) nobody explains, C&P exams nobody preps them for, and secondary conditions nobody surfaces. The unaccredited 'claim shark' industry — VA Claims Insider up to $15k, Trajector auto-billing to $20k — proved massive willingness to pay while drawing lawsuits and state crackdowns [1,2]. Free VSOs are excellent but overloaded.",
+      "The legislative map is verified and, oddly, favorable: the GUARD Act (criminalize unaccredited fees) is stalled in committee; the PLUS/CHOICE approach (legalize with a $12,500 cap) advanced but is also stuck — 'grounded indefinitely' [3]. Every outcome except a broad ban that sweeps in publishing (unlikely under the First Amendment self-help precedent) preserves or expands the compliant flat-fee software lane [4]."
+    ],
+    product: [
+      "Pure self-help software that never touches the individual claim: a rating-schedule engine ('what does the schedule actually say about your condition'), C&P exam preparation workflows, secondary-condition discovery from the service-connection graph, decision-letter decoding, and evidence-organization checklists — the veteran files everything, ideally alongside their free VSO.",
+      "Positioning: the anti-shark — $129 flat, no percentage of back pay, 'prepare before you see your VSO.' In veteran communities that are openly hostile to sharks, the honest flat-fee posture is itself the brand [1]."
+    ],
+    buildStack: [
+      "**Build prerequisite, non-negotiable:** a specialist legal opinion on the 38 CFR 14.636 accreditation boundary (software self-help vs claim 'preparation' for compensation — the line is unlitigated; VACI's 'education not preparation' defense is being tested in court [2,4]), plus a legislation kill-switch plan.",
+      "The product itself is corpus + workflows: rating schedule, condition graphs, exam-prep content — founder-buildable with veteran advisors."
+    ],
+    moat: [
+      "**Rating-schedule corpus + secondary-condition graph:** 38 CFR Part 4 modeling and condition-relationship data that generic chat gets confidently wrong; compounds with outcome reports.",
+      "**Community trust as distribution moat:** veteran word-of-mouth (r/VeteransBenefits, unit Facebook groups) is the strongest referral demographic in consumer services (est.) — and it permanently locks out anyone smelling like a shark.",
+      "Honest cap: the legal line is unlitigated (the defining risk, gated before build); statements/letters are ChatGPT-absorbed; VSO/VA tooling could improve. Scored with the conditionality visible."
+    ],
+    market: { rows: [
+      { label: "TAM", value: "~2.4M disability claims/yr (est.)", why: "PACT-Act-elevated claim volume (est., VA-adjacent); sharks extracted $5k–20k per veteran from this population [1,2]." },
+      { label: "SAM", value: "$200–400M/yr (est.)", why: "Claims where the veteran would pay $99–149 for preparation — anchored between free VSOs and five-figure sharks (est.)." },
+      { label: "SOM", value: "$10–20M ARR (est.)", why: "$129 × 78k claims = $10M = ~3% of filers; if the PLUS/CHOICE fee-cap passes, an accredited-agent-partnered tier opens overnight (est.)." }
+    ], note: "BORDERLINE-IN, conditional: include as a legal-opinion-gated pick. The stalled-Congress status quo is the buildable scenario, and the demand the sharks proved is enormous [1,3]." },
+    whyNow: [
+      "The shark industry is being dismantled by lawsuits, NPR investigations, and state crackdowns [1,2] — clearing distribution space for an honest product exactly while PACT-Act claim volume runs at record levels (est.).",
+      "Both regulating bills are stalled [3], preserving the gray-zone-compliant lane; and the eventual fee-cap outcome converts the product into the licensed tier's software layer rather than killing it."
+    ],
+    businessModel: [
+      "**Pricing:** $99–149 flat per claim cycle (vs $5k–20k sharks [1,2], free VSOs); decision-letter decode as a $49 entry product.",
+      "**Margins:** 85% software; veteran-advisor review on content.",
+      "**Path to $10M+:** ~3% of annual filers through community endorsement — the channel where honest flat-fee pricing is shareable and shark pricing is a scarlet letter (est.)."
+    ],
+    competitors: [
+      { name: "Claim sharks (VACI, Trajector)", what: "$5k–20k unaccredited 'coaching'; under legal assault [1,2]", win: "1/100th the price, community-endorsable, and compliant by design — their collapse is this product's opening." },
+      { name: "Free VSOs", what: "Accredited, excellent, overloaded", win: "Complementary: 'prepare before you see your VSO' makes the free tier more effective, not obsolete." },
+      { name: "ChatGPT", what: "Generic VA claims Q&A", win: "No current rating-schedule engine, no secondary-condition graph, no exam-prep workflow — and wrong answers here cost veterans real money." }
+    ],
+    gtm: [
+      "r/VeteransBenefits and veteran Facebook/Discord communities — high-trust, shark-hostile, and enormous; transition-assistance (TAP) content SEO; base-adjacent veteran orgs.",
+      "Free decision-letter decoder as the wedge (every denied veteran holds one and understands none of it)."
+    ],
+    risks: [
+      "**The legal line:** VA OGC or a court reading individualized software outputs as unaccredited claim preparation — gated by pre-build legal opinion, monitored continuously [4].",
+      "**Legislative sweep:** a GUARD-style ban drafted broadly enough to chill software self-help (unlikely per the Dacey line, non-zero) [3].",
+      "**VSO/VA tooling improvement** shrinking the prep gap."
+    ],
+    scores: {
+      market: { score: 5, why: "Multi-million annual claim volume (est.) with five-figure WTP proven by the shark industry [1] — discounted for the legal gate." },
+      moat: { score: 4, why: "Corpus + community trust are real but the artifact layer is absorbable and the legal moat is unlitigated." },
+      differentiation: { score: 6, why: "The compliant flat-fee software position is structurally distinct from sharks, VSOs, and chat — if the line holds." },
+      feasibility: { score: 6, why: "Founder-shaped build, but the legal-opinion gate and kill-switch requirement are real costs and real drag." },
+      timing: { score: 7, why: "Shark collapse + PACT volume + stalled legislation is a genuine window — contingent, not dated." },
+      founder: { score: 7, why: "Veteran communities are open to honest entrants; the founder needs veteran advisors and legal counsel, not credentials." }
+    },
+    bearCase: "The legal opinion comes back hostile, or GUARD passes broad — the product never launches or dies in year one; short of that, ChatGPT absorbs enough prep Q&A to cap it at $2–4M. Mitigant: the gate is checked before significant capital is spent, and in the fee-cap scenario the corpus becomes the licensed industry's software layer — an acquisition, not an obituary.",
+    sources: [
+      { title: "Disabled-veterans claim-shark investigation — VACI/Trajector pricing and practices", url: "https://www.npr.org/2025/12/02/nx-s1-5507111/disabled-veterans-investigation", pub: "NPR" },
+      { title: "States go after 'claim sharks' charging vets for disability-claims help", url: "https://stateline.org/2024/12/06/states-go-after-claim-sharks-that-charge-vets-for-help-with-disability-claims/", pub: "Stateline" },
+      { title: "GUARD Act stalled; PLUS/CHOICE fee-cap advanced then stuck — the legislative map", url: "https://thewarhorse.org/congress-advances-bill-to-charge-veterans-for-va-help/", pub: "The War Horse" },
+      { title: "38 CFR 14.636 — the accreditation/fee boundary the product must be designed against", url: "https://www.ecfr.gov/current/title-38/chapter-I/part-14/subject-group-ECFRe2d861683c66a39/section-14.636", pub: "eCFR" }
+    ]
+  },
+
+  /* ----------------------------------------------------------------- */
+  { id: "b2c2-ssdi", defaultTab: "b2c",
+    name: "SSDI Application Prep Kit",
+    pitch: "Blue-Book-mapped application preparation for the ~2 million Americans who file Social Security disability claims each year — 65–70% are denied, most file alone, and no consumer software exists — conditional on a legal read of SSA's fee-authorization boundary.",
+    category: "Disability Benefits", moatLevel: "Moderate", scaleCeiling: "$10M ARR: conditional · legal-gated",
+    model: "Flat per-application ($99–199)", tamShort: "~2M applications/yr (est.)", tamNum: 0.01, tamSourced: false,
+    timeToMarket: "5–8 months (incl. legal opinion)", startupCost: "$15–30k (incl. legal)",
+    problem: [
+      "~2M initial SSDI/SSI applications are filed yearly (est.) and **65–70% are denied** — overwhelmingly for evidence and paperwork failures, not medical ineligibility. Representatives only engage at the hearing stage, where they take **25% of back pay up to $9,200** [1]; at the initial stage, applicants are alone with a function report that decides their case.",
+      "Verified: **no consumer self-help SSDI prep software exists** — the 2026 landscape is law firms blogging 'AI can help you get started, but hire us' and SSA building internal tooling [2]. The emptiness has a legal shape: 20 CFR 404.1720 requires SSA fee authorization before charging for 'services performed in connection with a claim' [3] — generic self-help publishing vs individualized prep-for-a-fee is an untested boundary, and a specialist legal opinion is a build prerequisite."
+    ],
+    product: [
+      "Blue-Book condition→evidence mapping ('for your condition, adjudicators look for exactly these findings'), function-report coaching (the most consequential and worst-completed form in the process), medical-evidence checklists, deadline tracking through reconsideration, and a referral flywheel to hearing-stage reps for denied claims.",
+      "Framed rigorously as self-help publishing (the Dacey line): general educational content + organizational tools; the applicant completes and files everything [3]."
+    ],
+    buildStack: [
+      "**Gate first:** legal opinion on the 404.1720 boundary for software (binds representatives; whether a self-help product 'performs services in connection with a claim' is the question) [3]. Then: Blue-Book corpus + form coaching + calendar — a documents-and-deadlines build.",
+      "Refund-tolerant pricing and gentle UX for a population that is, by definition, out of work and unwell."
+    ],
+    moat: [
+      "**Blue-Book evidence-mapping corpus + outcome data by condition/state:** the proprietary layer that makes function-report coaching specific instead of generic — and the only SEO that survives AI Overviews in this category.",
+      "**Referral flywheel:** denied initial applicants become hearing-stage referrals to reps (who take $9,200 cases [1]) — a revenue line and a distribution loop, since reps have no incentive to serve the initial stage themselves.",
+      "Honest cap: the legal gate is unresolved; WTP in a poverty population is thin with high refund pressure; SSA's own modernization could narrow the pro-se pain [2,3]."
+    ],
+    market: { rows: [
+      { label: "TAM", value: "~2M applications/yr (est.)", why: "Initial SSDI/SSI filings (est.); 65–70% denial rates concentrate the value in preparation quality (est.)." },
+      { label: "SAM", value: "$150–300M/yr (est.)", why: "Applicants (or their families — the realistic payer) who'd pay $99–199 to avoid a losable year of waiting (est.)." },
+      { label: "SOM", value: "$8–15M ARR if legal (est.)", why: "$149 × 67k = $10M = ~3% of filers, plausible only with category-owning SEO plus rep-referral revenue (est.)." }
+    ], note: "BORDERLINE-IN, conditional: the portfolio holds the option because the population is huge, the software competition is zero, and the gate is checkable for the cost of a legal opinion — the cheapest diligence in this report." },
+    whyNow: [
+      "Approval backlogs and denial rates sit at record public visibility (est.), LLMs made condition-mapped coaching buildable by one person, and the lane is verifiably empty [2] — for a legal reason that is testable rather than assumed.",
+      "SSA's 2024 representation-rule changes [3] renewed attention on who may charge for what — clarity (either way) is likelier in the next two years than the last twenty."
+    ],
+    businessModel: [
+      "**Pricing:** $99–199 flat per application cycle; family-payer framing; rep-referral revenue on denials.",
+      "**Margins:** 85% software; refund reserve priced in (est.).",
+      "**Path to $10M:** ~3% of filers via condition-specific long-tail SEO (unowned) + disability community groups + the rep-referral loop (est.)."
+    ],
+    competitors: [
+      { name: "Hearing-stage representatives", what: "25% of back pay to $9,200; won't touch initial stage [1]", win: "Complementary by design — the referral flywheel monetizes their economics instead of fighting them." },
+      { name: "Law-firm content + ChatGPT", what: "Free generic guidance [2]", win: "Generic Q&A doesn't map your condition to Blue-Book evidence or coach the function report line by line." },
+      { name: "SSA's own tooling", what: "Internal AI modernization [2]", win: "Agency tooling optimizes agency throughput, not applicant preparation — but it's the long-term wedge-shrinking risk, named honestly." }
+    ],
+    gtm: [
+      "Condition-specific SEO ('SSDI for [condition] — what evidence matters') on the mapping corpus; disability Reddit/Facebook communities; independent-living centers and patient-advocacy orgs as referrers.",
+      "Free function-report red-flag checker as the wedge."
+    ],
+    risks: [
+      "**The 404.1720 read:** SSA construing paid software prep as unauthorized fee-for-services — the gate, checked before build [3].",
+      "**Payer economics:** thin WTP + refund pressure in a hardship population caps conversion and margins.",
+      "**SSA modernization** narrowing the pro-se preparation gap over years [2]."
+    ],
+    scores: {
+      market: { score: 5, why: "~2M annual filers with life-changing stakes (est.) — discounted for payer poverty and the legal gate." },
+      moat: { score: 4, why: "Mapping corpus + referral flywheel are real but unproven; the legal boundary is the actual barrier and it's untested [3]." },
+      differentiation: { score: 5, why: "Zero software competition [2] is an opening, not a differentiation — the design must earn the rest." },
+      feasibility: { score: 6, why: "Cheap build, but gated on legal opinion and demanding refund-tolerant, trauma-aware product design." },
+      timing: { score: 7, why: "Record backlogs + empty lane + testable gate; contingent rather than dated." },
+      founder: { score: 7, why: "Condition-SEO and community channels are open; the legal opinion is the only real gatekeeper." }
+    },
+    bearCase: "The legal read is hostile, or WTP proves too thin even at $99 — the product stalls under $1M. Mitigant: total at-risk capital is a legal opinion plus a small build; the upside case (category-owning SEO in an empty 2M-filer lane) justifies holding the option; the corpus ports to the rep industry if the DTC lane closes.",
+    sources: [
+      { title: "SSA representative fee agreements — 25% of back pay, $9,200 cap", url: "https://www.ssa.gov/representation/fee_agreements.htm", pub: "SSA" },
+      { title: "The 2026 landscape — law firms on AI for SSDI ('get started, then hire us'); no software competitor", url: "https://www.broddisabilitylaw.com/blog/2025/05/ssdi-claims-using-ai-to-help-you-get-started/", pub: "Brod Disability Law" },
+      { title: "20 CFR 404.1720 — SSA fee-authorization boundary; 2024 representation-rule changes", url: "https://www.ssa.gov/OP_Home/cfr20/404/404-1720.htm", pub: "SSA / eCFR" }
+    ]
+  },
+
+  /* ----------------------------------------------------------------- */
+  { id: "b2c2-nanny", defaultTab: "b2c",
+    name: "Household-Employer Autopilot (Nanny Payroll)",
+    pitch: "Full nanny-payroll compliance — state registration, withholding, quarterly filings, W-2s — at $25–29/month on embedded-payroll rails, wedged between a $10 calculator and $59–75 incumbents, with the best churn physics in consumer software.",
+    category: "Household Payroll", moatLevel: "Moderate", scaleCeiling: "$10M ARR: stretch · ops-heavy",
+    model: "Monthly subscription ($25–29/mo)", tamShort: "190–300k Schedule H filers (est.)", tamNum: 0.009, tamSourced: false,
+    timeToMarket: "6–10 months", startupCost: "$25–60k",
+    problem: [
+      "Employing a nanny legally means becoming a household employer: state registration, workers' comp, withholding, quarterly filings, W-2/Schedule H — which is why most household employers simply don't comply (est.). The compliant pay $59–75/mo (HomePay) or $49/mo (Poppins) [1]; the price-sensitive get a $10–18/mo calculator (NannyKeeper) that computes but doesn't file [1].",
+      "The verified gap: **full autopilot (registration + filings + money movement) at $25–29/mo** — possible only now because embedded-payroll APIs (Check/Zeal-class) let a small company inherit the compliance infrastructure instead of building it [2]. Honest founder-fit note: this is the heaviest ops lift in the round, and the stress test slots it ninth for exactly that reason."
+    ],
+    product: [
+      "Onboard in one session ('make me legal' — the conversion wedge for the huge non-compliant population): automated state registration, workers'-comp partner hand-off, then autopilot — every pay run, withholding, quarterly filing, and year-end W-2/Schedule H handled on embedded rails [2].",
+      "Differentiation is the price-capability combination: NannyKeeper computes but you file; incumbents file but charge 2–3x; this files at calculator-adjacent pricing because the API rails changed the cost structure [1,2]."
+    ],
+    buildStack: [
+      "**Non-negotiable architecture:** built 100% on an embedded-payroll API (Check/Zeal) — money movement, tax engines, and filings inherited, not built [2]; the founder's build is onboarding UX, state-registration playbooks, and support.",
+      "Workers' comp via partner (licensure otherwise); support quality is the product in payroll — first support hire early."
+    ],
+    moat: [
+      "**Hard quarterly calendar + multi-year employment:** the best churn profile and the lowest ChatGPT exposure in round 2 — filings recur by law, nanny relationships run years, and leaving mid-year means migrating tax history.",
+      "**'Make me legal' onboarding corpus:** 50-state registration playbooks that convert the non-compliant majority — the growth story the incumbents (who serve the already-compliant) don't run.",
+      "Honest cap: thin product moat (the API does the hard part for everyone), NannyKeeper below and Poppins above squeeze the middle, and the embedded-API dependency is a single point of pricing failure [1,2]."
+    ],
+    market: { rows: [
+      { label: "TAM", value: "190–300k current Schedule H filers + 1M+ non-compliant (est.)", why: "The legal market is small; the expansion story is converting non-compliers (est.)." },
+      { label: "SAM", value: "$100–250M/yr (est.)", why: "Compliant + convertible households at $300–350/yr (est.)." },
+      { label: "SOM", value: "$10–15M ARR (est.)", why: "$330/yr × 30k = $10M = ~10–15% of current filers or ~2–3% of the expanded market — the expansion carries the math (est.)." }
+    ], note: "Last-slot pick by design: retention physics and ChatGPT-immunity earn it the slot; the founder-profile mismatch (payroll ops) is mitigated — not eliminated — by the embedded-API architecture." },
+    whyNow: [
+      "Embedded-payroll APIs matured into consumer-grade rails in 2024–26 [2], collapsing the infrastructure cost that justified $59–75/mo pricing — the $25–29 full-service tier became buildable by a small team for the first time.",
+      "Care costs and household employment keep rising post-pandemic (est.), and enforcement attention on gig/household misclassification nudges the non-compliant toward legality (est.)."
+    ],
+    businessModel: [
+      "**Pricing:** $25–29/mo all-in (vs HomePay $59–75 + year-end fees, Poppins $49, NannyKeeper $10–18 calculator [1]); setup fee for state registration.",
+      "**Margins:** 55–65% after API costs (est.) — payroll margins, not pure-software margins, stated plainly.",
+      "**Path to $10M:** 30k households via nanny-agency referrals, parenting communities, and 'nanny taxes [state]' SEO; churn structural when the nanny leaves (~30–40%/yr est.) but re-hire cycles return customers."
+    ],
+    competitors: [
+      { name: "HomePay (Care.com) / Poppins / Savvy Nanny", what: "$39–75/mo full-service incumbents [1]", win: "Same filings at half the price on modern rails; incumbents' cost structures can't follow without cannibalizing." },
+      { name: "NannyKeeper", what: "$10–18/mo self-service calculator [1]", win: "It computes; you still file everything — autopilot at $25 makes the $15 calculator the false economy." },
+      { name: "Doing nothing (the non-compliant majority)", what: "Paying cash, carrying audit/lawsuit risk", win: "'Make me legal in one session' converts fear at a price that doesn't feel like a penalty — the real growth market." }
+    ],
+    gtm: [
+      "Nanny agencies (every placement needs payroll — referral revenue aligns), parenting Facebook/Slack communities, and state-specific 'nanny tax' SEO contested but winnable on price queries.",
+      "January (W-2 panic) and September (new-nanny season) conversion sprints."
+    ],
+    risks: [
+      "**Ops swamp:** payroll support is unforgiving; a solo founder without an early support hire drowns — the founder-fit risk, named plainly.",
+      "**Squeeze:** NannyKeeper below, Poppins above; the middle must stay meaningfully better AND cheaper.",
+      "**API dependency:** embedded-payroll partner pricing or exit risk — single point of failure [2]."
+    ],
+    scores: {
+      market: { score: 3, why: "Small legal market (est. 190–300k filers); the honest ceiling ($10–15M) leans entirely on converting non-compliers." },
+      moat: { score: 5, why: "Calendar + tax-history lock-in give the round's best retention; the product moat itself is thin (the API is everyone's)." },
+      differentiation: { score: 5, why: "Price-capability wedge between calculator and incumbents — real, but a pricing position more than a structure [1]." },
+      feasibility: { score: 7, why: "The API architecture makes it buildable; the ops burden makes it the hardest to *run* in the round-2 set." },
+      timing: { score: 6, why: "Embedded rails are new-ish [2]; no dated driver — a structural cost-curve window." },
+      founder: { score: 8, why: "Agencies and parenting communities are open channels; no licenses with partner architecture." }
+    },
+    bearCase: "Support costs eat the margin, Poppins drops to $39, and the product stalls at $1–3M of hard-won payroll revenue. Mitigant: retention means every cohort compounds; household-employer books are classic tuck-in targets for payroll platforms; and the API architecture caps the downside capital at risk.",
+    sources: [
+      { title: "Nanny-payroll pricing map 2026 — HomePay $59–75, Poppins $49, Savvy $39, NannyKeeper $10–18 self-serve", url: "https://www.nannykeeper.com/compare", pub: "NannyKeeper" },
+      { title: "Best nanny payroll services — incumbent capability/pricing verification", url: "https://fitsmallbusiness.com/best-nanny-payroll-service/", pub: "Fit Small Business" },
+      { title: "Poppins Payroll pricing — the $49 all-in incumbent tier", url: "https://www.poppinspayroll.com/pricing", pub: "Poppins Payroll" }
+    ]
+  },
+
+  /* ----------------------------------------------------------------- */
+  { id: "b2c2-timeshare", defaultTab: "b2c",
+    name: "Timeshare Exit Self-Help Kit",
+    pitch: "An information-product exit kit — developer-by-developer deed-back eligibility, document templates, and negotiation playbooks — for the 9.6M timeshare-owning households whose 'exit industry' just got enforcement-cleared after taking $5,000–$80,000 per victim.",
+    category: "Timeshare & Travel", moatLevel: "Moderate", scaleCeiling: "$10M ARR: at risk · $3–8M",
+    model: "One-time kit ($299–499)", tamShort: "9.6M owner households (est.)", tamNum: 0.006, tamSourced: false,
+    timeToMarket: "2–4 months", startupCost: "$5–12k",
+    problem: [
+      "Millions of timeshare owners want out of perpetual maintenance-fee contracts, and the 'exit industry' that preyed on them — charging **$5,000–$80,000** for exits that often never happened — is being enforcement-cleared (a $140M FTC judgment against one operation in April 2026) [1]. Exits are simultaneously getting harder: Forbes calls 2026 the toughest exit environment yet [2].",
+      "The honest framing, per the stress test: this is the round's **cheap option, ranked last** — free authoritative content (ARDA's ResponsibleExit, AARP) covers the general playbook [3], and the ceiling likely lands at $3–8M. It earns its slot on chronic demand, proven WTP, a near-zero build cost, and strict information-product framing."
+    ],
+    product: [
+      "The kit: a maintained **developer-by-developer deed-back database** (eligibility rules, real costs — free to $2,000 — and process quirks per developer, shifting constantly [3,4]), state-specific rescission and defense playbooks, document templates for hardship/deed-back requests, and scam-avoidance guidance built from the enforcement record.",
+      "Strictly knowledge + templates: never 'we get you out,' no outcome promises (the FTC tripwire), no intermediation (MN reads exit *services* as debt settlement requiring licensure [5]) — the information-product framing is both the compliance posture and the trust position in a scorched-trust category."
+    ],
+    buildStack: [
+      "**The cheapest build in this report:** editorial database + templates + guides, maintainable by the founder alone; ship in weeks.",
+      "Compliance checklist: MN-style debt-settlement statutes, FL resale-fee rules, FTC substantiation on every claim [5]."
+    ],
+    moat: [
+      "**The live deed-back database:** developer programs' eligibility and costs shift constantly and are documented nowhere centrally [3,4] — a maintained corpus with user-reported outcomes is the only compounding asset available, and it's real but thin.",
+      "Honest cap — the weakest moat kept in either B2C round: the general playbook is free (ARDA/AARP [3]) and ChatGPT-absorbed; the burned distrust ALL paid help; and the not-yet-burned find free content first. Scored at the bottom accordingly."
+    ],
+    market: { rows: [
+      { label: "TAM", value: "~9.6M owner households (est.)", why: "US timeshare ownership base (est.); chronic exit demand with maintenance fees rising annually." },
+      { label: "SAM", value: "$100–250M/yr (est.)", why: "Owners actively seeking exit each year × information-product pricing (est.)." },
+      { label: "SOM", value: "$3–8M ARR (est.)", why: "$399 × 25k kits = $10M = 0.26% of owners annually — small-looking but requires out-converting free authoritative content with a new brand; the honest read is $3–8M (est.)." }
+    ], note: "Kept as the portfolio's cheap option with its at-risk verdict displayed: weeks to build, high-intent SEO demand, proven WTP — and an honest chance it never clears $10M." },
+    whyNow: [
+      "The FTC/state enforcement wave [1,5] just cleared the predatory incumbents out of the paid-help lane, leaving high-intent demand ('get out of [brand] timeshare') without a trusted paid answer.",
+      "Exits are getting harder [2] and maintenance fees keep climbing — demand is chronic and rising while the supply of help collapsed."
+    ],
+    businessModel: [
+      "**Pricing:** $299–499 one-time kit (vs $5k–80k the scammers extracted [1]); developer-specific mini-kits at $99; affiliate referrals to vetted licensed resale/legal help where states allow.",
+      "**Margins:** 90%+ — an information product.",
+      "**Path to $10M (honest):** 25k kits/yr requires category-owning SEO against ARDA/AARP; the likelier outcome is a profitable $3–8M content business — stated on the card (est.)."
+    ],
+    competitors: [
+      { name: "ARDA ResponsibleExit / AARP (free)", what: "Authoritative general exit guidance [3]", win: "They publish the playbook; the kit maintains the live developer database and the documents — the specifics free content won't keep current." },
+      { name: "Surviving exit firms & law firms", what: "$3k–10k+ service models in a distrusted category", win: "100x cheaper with no outcome promises — the only posture that converts in a post-scam market." },
+      { name: "ChatGPT", what: "Free generic exit advice", win: "Stale developer rules and no outcome reports; the database is the product, and it's honestly thin — the dossier says so." }
+    ],
+    gtm: [
+      "High-intent SEO ('exit [developer] timeshare', 'deed back [brand]') on the developer database; timeshare-owner forums and Facebook groups; press riding the enforcement wave.",
+      "Free 'deed-back eligibility checker' per developer as the wedge."
+    ],
+    risks: [
+      "**Free-content absorption:** ARDA/AARP/AI answers cover the 80% case — the kit must win on the developer-specific 20%.",
+      "**Scorched trust:** even honest paid help converts poorly post-scam; the $140M judgment cuts both ways [1].",
+      "**Statutory read:** hostile states treating a $399 kit as an exit service [5] — information-product discipline required."
+    ],
+    scores: {
+      market: { score: 2, why: "Chronic but narrow annual exit demand; the honest ceiling ($3–8M) likely misses the bar and the card says so." },
+      moat: { score: 4, why: "The live deed-back DB is the only compounding asset — real, thin, and racing free content." },
+      differentiation: { score: 6, why: "The only trusted-paid-help posture in an enforcement-cleared lane; framing IS the differentiation." },
+      feasibility: { score: 8, why: "Weeks-cheap editorial build; the compliance checklist is short and known [5]." },
+      timing: { score: 7, why: "Enforcement just cleared the lane [1] and exits are hardening [2] — a real, modest window." },
+      founder: { score: 7, why: "SEO + owner forums are open; zero credentials; the brand must be built from nothing in a distrustful market." }
+    },
+    bearCase: "Free content and AI answers absorb the playbook and the kit sells 3k copies a year — a $1M content business. Mitigant: the build cost rounds to zero, the SEO asset appreciates, and the developer-outcome database has partnership value to legal-help marketplaces; the downside is a profitable niche, not a loss.",
+    sources: [
+      { title: "FTC $140M judgment against timeshare-exit scheme (April 2026) — the enforcement clearing", url: "https://www.ftc.gov/news-events/news/press-releases/2026/04/court-orders-operator-timeshare-exit-scheme-pay-140-million-related-ftc-allegations-scheme-took", pub: "FTC" },
+      { title: "Getting out of a timeshare in 2026 will be harder than ever — what works", url: "https://www.forbes.com/sites/christopherelliott/2025/11/15/getting-out-of-a-timeshare-in-2026-will-be-harder-than-ever-heres-what-works/", pub: "Forbes" },
+      { title: "ResponsibleExit (ARDA) — deed-back guides and cost breakdowns (the free-content tier)", url: "https://responsibleexit.com/news-and-updates/cost-to-exit-timeshare/", pub: "ResponsibleExit" },
+      { title: "Understanding developer deed-back programs — eligibility and cost variance", url: "https://timesharespecialists.com/understanding-timeshare-deed-back-programs/", pub: "Timeshare Specialists" },
+      { title: "MN AG — timeshare-exit services as debt settlement requiring licensure", url: "https://www.ag.state.mn.us/Office/Communications/2025/01/23_TimeshareExit.asp", pub: "Minnesota AG" }
     ]
   }
   ] };

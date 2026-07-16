@@ -275,7 +275,7 @@
     <div class="sub">Ten B2B ideas held to a top-tier-investor bar — meaningful differentiation, a durable compounding moat, a plausible path to $100M+ ARR, a hard "why now" — plus ten consumer (B2C) ideas in their own tab at an honest ≥$10M-ARR bar. All buildable by a single non-technical founder shipping a v1 wedge in 12–24 months with AI-assisted development and off-the-shelf models. Distilled from ~70 researched candidates via eight parallel research agents (~180 sourced searches) and brutal moat/business-model stress tests that killed 32 of them.</div>
     <div class="meta" id="meta-line"></div>
     <div class="legend-note" id="legend-note">
-      <b>How to read this report.</b> Cards are ranked by weighted score (market &amp; moat ×1.5, differentiation ×1.25). Each idea carries a purple <span class="badge scale" style="padding:1px 7px">$100M path</span> badge — the honest verdict on whether $100M ARR is plausible, a stretch, or contested. Click any card or row for the full dossier: the problem and buyer, moat mechanics and <b>how they compound</b>, TAM/SAM/SOM with the reasoning, why-now, path-to-$100M math, named competitors, GTM wedge, risks, bear case, scoring, and clickable sources. Figures marked <span class="est">est.</span> are estimates; everything else links to a source. The recurring pattern: money workflows in verticals with no modern system of record, priced against labor — several use zero-risk "found money" audits as the go-to-market. The <b>B2C</b> tab holds a separate consumer set researched to a deliberately lower bar — ≥$10M ARR plausible rather than $100M — with moats and ChatGPT-absorption risk graded just as honestly; its badges show the "$10M ARR" verdict instead.
+      <b>How to read this report.</b> Cards are ranked by weighted score (market &amp; moat ×1.5, differentiation ×1.25) and describe each idea in plain language, with the scoring and dollar figures left for the full dossier. Click any card or row to open it: the problem and buyer, moat mechanics and <b>how they compound</b>, market-size reasoning, why-now, the business model and revenue math, named competitors, go-to-market plan, risks, bear case, the numeric scoring breakdown, and clickable sources. Figures marked <span class="est">est.</span> are estimates; everything else links to a source. The recurring pattern: money workflows in verticals with no modern system of record, priced against labor — several use zero-risk "found money" audits as the go-to-market. The <b>B2C</b> tab holds a separate consumer set researched to a deliberately lower bar — plausible revenue of at least $10 million a year, rather than $100 million — with moats and risk of being replaced by a general AI chat tool graded just as honestly.
     </div>
   </header>
 
@@ -2494,6 +2494,45 @@ const DATA = { generated: "July 3, 2026", weights: { market: 1.5, moat: 1.5, dif
   }
   ] };
 
+/* =====================================================================
+   PLAIN — plain-language, no-abbreviation summaries shown on the cards.
+   (The detail view, table, and Word export still use each idea's `pitch`.)
+   ===================================================================== */
+const PLAIN = {
+  // --- Business ideas (Home tab) ---
+  "subro": "Helps insurance companies get back money they are owed after paying a claim. The software reads through finished claim files to find cases where another party should have paid, then handles the paperwork to recover the money — and only takes a share of what it collects.",
+  "cmmc": "Helps small companies that sell to the military pass the new government cybersecurity checks. It gathers the required proof, writes the security documents, and keeps everything current so they can keep winning defense work.",
+  "subbill": "Runs the monthly billing paperwork for construction subcontractors — the payment requests, sign-off forms, and compliance documents that decide whether they get paid on time. It fills everything out correctly for each builder and chases the approvals.",
+  "fundadmin": "Keeps the official books and records for small investment funds — investor statements, cash-call letters, tax paperwork, and account values — doing the accounting work faster and cheaper than the old outsourcing firms.",
+  "cam": "Checks the shared-building charges that landlords pass on to business tenants against what the lease actually allows. It finds overcharges for tenants and missed charges for landlords, and only takes a share of the money it recovers.",
+  "dental": "Makes the phone calls to insurers to confirm a dental patient's coverage before the visit. Every call adds to a growing record of plan details, so over time fewer calls are needed and billing gets easier for the office.",
+  "customs": "Handles the paperwork to bring imported goods through customs — sorting products into the right categories, filing the entries, and updating them when import taxes change. It is a licensed broker, so it takes on the legal responsibility, not just the software.",
+  "freightaudit": "Reviews shipping invoices against the shipping contracts to catch billing mistakes and overcharges, then claims the money back — taking a share of whatever it recovers for the company.",
+  "estate": "Helps everyday lawyers create wills and trusts for middle-income families more affordably, by drafting the documents and handling the client intake so each lawyer can serve more people at a lower price.",
+  "commrecon": "Sorts out the commission statements that insurance agencies receive from many carriers, each in a different format, and checks that the agency was paid correctly. It can also run the agency's bookkeeping as a service.",
+
+  // --- Consumer ideas (B2C tab) ---
+  "b2c-medbill": "Checks a hospital bill against the hospital's own published prices and financial-help rules to find errors and overcharges, then writes the dispute and follows it through. People pay a flat fee or a share of what is saved.",
+  "b2c-executor": "Guides someone through settling a loved one's affairs after a death — the court steps for their county, the forms to file, and the letters to close bank, utility, and online accounts — turning a long, confusing job into a clear checklist.",
+  "b2c-iep": "Helps parents of children in special education understand their child's school plan, spot what is missing, write letters to the school, and keep track of important dates across the school year.",
+  "b2c-eldercare": "A shared place for adult children caring for an aging parent to keep documents, medicines, and appointments, and to find benefits the parent qualifies for — so the whole family can coordinate instead of leaving it to one person.",
+  "b2c-aid": "Helps families paying for college read their financial-aid letters, compare offers, and write letters asking each college for more money — based on the fact that most families who ask do receive more.",
+  "b2c-denial": "Writes and files appeals when a health insurer turns down a claim, backing them with the medical evidence and rules and tracking the deadlines. It works best paired with the hospital-bill checker.",
+  "b2c-gigtax": "Helps self-employed people in one line of work — such as online resellers or online creators — track expenses, set money aside for taxes each quarter, and file their return, tailored to the deductions their work allows.",
+  "b2c-fsa": "Connects to a person's card and flags purchases that qualify for their health spending account, files the claims, and stores the receipts they need to keep — so they stop losing money they set aside for health costs.",
+  "b2c-pet": "Gives pet owners a second opinion on vet bills, explains what their pet insurance actually covers, and files and appeals claims for them — an independent helper in a market where the tools are otherwise owned by the insurers.",
+  "b2c-custody": "Helps parents who are representing themselves in family court turn years of messages and records into clear timelines and exhibits for their case, and keeps track of court deadlines.",
+  "b2c2-loans": "Helps people with government student loans choose the right repayment plan now that a major plan is ending, by reading their loan details and showing which choice costs the least — then reminding them of their personal deadline.",
+  "b2c2-hoa": "Helps homeowners push back on unfair fines and notices from their neighborhood association by checking the association's own rules and state law, writing the response, and tracking the dispute as it escalates.",
+  "b2c2-fertility": "Helps people paying for fertility treatment figure out what their employer's health plan covers, compare ways to pay, find grants, and appeal denials — without steering them into loans, unlike the companies that profit from lending.",
+  "b2c2-proptax": "Helps homeowners challenge a property-tax bill that is too high by building the evidence packet their county needs, and re-checks the assessment every year so they never overpay.",
+  "b2c2-storm": "Helps homeowners document storm damage — before and after — and put together a strong insurance claim, then connects them with licensed adjusters when a claim needs to be negotiated.",
+  "b2c2-homeschool": "Helps families who teach their children at home follow their state's rules, keep tidy records of how they spend new state education money, and build transcripts for college — all in one place, for years.",
+  "b2c2-va": "Helps military veterans prepare their own disability-benefit claims — understanding the rating rules, getting ready for exams, and finding related conditions — as an honest, low-cost alternative to the companies that charge thousands.",
+  "b2c2-ssdi": "Helps people applying for Social Security disability benefits put together a stronger application, by showing what medical evidence matters for their condition and coaching them through the most important forms.",
+  "b2c2-nanny": "Handles all the tax and paperwork of legally employing a nanny or in-home caregiver — registration, withholding, filings, and year-end forms — for a low monthly fee.",
+  "b2c2-timeshare": "Gives timeshare owners honest, do-it-yourself guidance to get out of their contract — which resorts allow returns, the steps to take, and how to avoid the scams — instead of paying thousands to an exit company."
+};
 
 /* =====================================================================
    Helpers
@@ -2639,17 +2678,11 @@ function renderCards() {
     <div class="card" draggable="true" ondragstart="onCardDragStart(event,'${i.id}')" ondragend="onCardDragEnd(event)" onclick="location.hash='#/idea/${i.id}'">
       <div class="rank">#${rank}</div>
       <h3>${esc(i.name)}</h3>
-      <div class="pitch">${esc(i.pitch)}</div>
+      <div class="pitch">${esc(PLAIN[i.id] || i.pitch)}</div>
       <div class="tags">
         <span class="tag">${esc(i.category)}</span>
         ${moatBadge(i.moatLevel)}
-        <span class="badge scale">${esc(i.scaleCeiling)}</span>
         ${i.generated ? '<span class="badge gen">AI · unverified</span>' : ""}
-      </div>
-      <div class="stats">
-        <div class="stat"><div class="v score-pill">${weightedTotal(i).toFixed(1)}</div><div class="k">Score /100</div></div>
-        <div class="stat"><div class="v">${esc(i.tamShort)}</div><div class="k">TAM ${i.tamSourced ? "" : "(est.)"}</div></div>
-        <div class="stat"><div class="v">${esc(i.startupCost)}</div><div class="k">Build cost (est.)</div></div>
       </div>
       ${moveSelect(i)}
       <button class="card-dl" onclick="event.stopPropagation();downloadDocxById('${i.id}')" title="Download this idea as a Word document">⬇ Download as Word (.docx)</button>
